@@ -1,0 +1,65 @@
+{
+  "root": true,
+  "env": {
+    "browser": true,
+    "node": true,
+    "es6": true
+  },
+  "extends": ["airbnb", "prettier"],
+  "overrides": [
+    {
+      "files": ["*.jsx", "*.js"]
+    }
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2020
+  },
+  "rules": {
+    "no-param-reassign": [
+      "warn",
+      {
+        "props": true,
+        "ignorePropertyModificationsForRegex": ["^state|config"]
+      }
+    ],
+    "import/order": [
+      2,
+      {
+        "groups": ["external", "builtin", "index", "sibling", "parent", "internal", "type"],
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        },
+        "newlines-between": "always-and-inside-groups"
+      }
+    ],
+    "import/prefer-default-export": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/function-component-definition": "off",
+    "react/prop-types": "off",
+    "camelcase": "off",
+    "consistent-return": "off",
+    "react/no-array-index-key": "warn",
+    "react/jsx-no-constructed-context-values": "warn",
+    "react/jsx-curly-brace-presence": "warn",
+    "jsx-a11y/label-has-associated-control": "warn",
+    "jsx-a11y/anchor-is-valid": "warn",
+    "import/no-cycle": "warn",
+    "import/no-named-as-default": "warn",
+    "import/no-named-as-default-member": "warn",
+    "no-underscore-dangle": "warn",
+    "no-empty": "warn",
+    "no-await-in-loop": "warn",
+    "no-restricted-syntax": "warn",
+    "prefer-regex-literals": "warn",
+    "eqeqeq": "warn",
+    "no-use-before-define": "warn",
+    "radix": "warn",
+    "no-shadow": "warn",
+    "no-unused-vars": "warn",
+    "react/react-in-jsx-scope": "warn",
+    "react/jsx-filename-extension": "warn",
+    "react/destructuring-assignment": "warn",
+    "import/no-extraneous-dependencies": "warn"
+  }
+}

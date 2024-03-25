@@ -1,0 +1,117 @@
+# Semantic Versioning Changelog
+
+## [1.5.1](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.5.0...v1.5.1) (2023-11-27)
+
+
+### Bug Fixes
+
+* download artefact link ([f9d8c3f](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/f9d8c3f984b1d60e6905a0d99f721d9f0bba83ae))
+* download artefact link ([ec8f3c6](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/ec8f3c6b761654b971943850c1fa5a49343ba4b5))
+
+# [1.5.0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.4.4...v1.5.0) (2023-11-26)
+
+
+### Bug Fixes
+
+* ingress ([b16386f](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/b16386fd0c6a19886a44e3835aa244ab940b92f1))
+
+
+### Features
+
+* new artefacts for mrms ([2c11a1d](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/2c11a1d39155ba9e828e40e1ebf25c62038d2fe8))
+
+## [1.4.4](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.4.3...v1.4.4) (2023-11-21)
+
+## [1.4.3](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.4.2...v1.4.3) (2023-11-07)
+
+
+### Bug Fixes
+
+* **nginx:** change project fs folder in image ([cb1dab4](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/cb1dab43ff8c927c26eb11e7d2047cb243c53cef))
+
+## [1.4.2](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.4.1...v1.4.2) (2023-10-17)
+
+## [1.4.1](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.4.0...v1.4.1) (2023-10-12)
+
+# [1.4.0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.3.1...v1.4.0) (2023-10-10)
+
+
+### Features
+
+* move providers to shell app, rmv store ([c787c03](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/c787c0399e1f8ab47c59e705b29be368b6a9a8c3))
+* update version to fix staging ([9f62fa0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/9f62fa0ce8e73923cf84395e9198d23445c73bb5))
+
+## [1.3.1](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.3.0...v1.3.1) (2023-07-27)
+
+# [1.3.0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.5...v1.3.0) (2023-07-05)
+
+
+### Features
+
+* add user tasks report ([107fb0e](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/107fb0e676268c155a9aca16c097384924d114f2))
+* Архивные модели в отчет Модели ([bf61544](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/bf61544aeba69b6e2e81aaef52ff08834878fd6a))
+* Новые артефакты ([695732a](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/695732a8b2d627845a477e4e868424bd4340dd45))
+* Отчет Активные задачи пользователей ([d43191c](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/d43191ca8c6257d1531a2f45cd625a4f0fb37642))
+* Редактирование полей с карточки создания модели ([b5fd61f](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/b5fd61fc48fc8c362b45f63f3f3ad20f20ad060f))
+* Ролевая модель. Доступ к риск-шкалам для MLOps ([82332da](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/82332da0fdc9fa87b0646773f65f6a2baa2243c6))
+* Ролевая модель. Откат модели для БП ([3e7759e](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/3e7759ec5848f2838076f151134c04c3bf42dc3b))
+
+## [1.2.5](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.4...v1.2.5) (2023-04-13)
+
+## [1.2.4](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.3...v1.2.4) (2023-04-12)
+
+## [1.2.3](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.2...v1.2.3) (2023-04-11)
+
+## [1.2.2](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.1...v1.2.2) (2023-04-06)
+
+## [1.2.1](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.2.0...v1.2.1) (2023-03-13)
+
+
+### Bug Fixes
+
+* update user name ([9092fa9](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/9092fa907c6e3e187506c12cf24a2f27e5839d55))
+
+# [1.2.0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.1.8...v1.2.0) (2023-02-12)
+
+
+### Bug Fixes
+
+* fix risk scale rangs ([beeb029](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/beeb02953252792d2cc06c8453775dd3ee50f9a0))
+
+
+### Features
+
+* fix risk scale rangs ([0a4a373](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/0a4a373c7999c85ac107dbcaa5e9796a5a4795ac))
+
+## [1.1.8](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.1.7...v1.1.8) (2023-01-30)
+
+
+### Bug Fixes
+
+* fix risk scale rangs ([d1578f6](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/d1578f6640dcb9d11f3bf3386e08797392065c6c))
+* fix risk scale rangs ([78346fb](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/78346fba5da5acedee0852a5860f67def3146839))
+
+## [1.1.7](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.1.6...v1.1.7) (2023-01-23)
+
+
+### Bug Fixes
+
+* edit configs ([5da44e2](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/5da44e20f5317ea85120d14384cfb08773c78bca))
+* fix bug with editing risk scale ([c63b54c](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/c63b54c1ceb70de1c4ec5ccce170598004c8ce82))
+* fix bug with scales operations ([82a61df](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/82a61dfd80818018c3a1518fba8592fb504d9abd))
+
+## [1.1.2](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.1.1...v1.1.2) (2022-05-12)
+
+
+### Bug Fixes
+
+* add readines probe ([a1fadfa](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/a1fadfa93a26386fa074715d6abf58906964798f))
+
+## [1.1.1](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.1.0...v1.1.1) (2022-05-11)
+
+# [1.1.0](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.0.0...v1.1.0) (2022-04-18)
+
+
+### Features
+
+* add horizontal scroll for page content; ([a234fd4](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/commit/a234fd4715ef3ebace53a96860ede53d40372a8f))

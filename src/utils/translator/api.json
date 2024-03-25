@@ -1,0 +1,1476 @@
+[
+  {
+    "ARTEFACT_ID": 6,
+    "ARTEFACT_TECH_LABEL": "business_customer_departament",
+    "ARTEFACT_LABEL": "Подразделение бизнес-заказчика / Вадельца модели",
+    "ARTEFACT_DESC": "Выбрать Подразделение бизнес-заказчика / Вадельца модели",
+    "ARTEFACT_HINT": "Выбирается одно из значений списка. Соответствует пункту «Подразделение-инициатор/заказчик модели» Заявки на разработку модели. <br />  <b>Важно!</b> Значение входит в первичный ключ карточки модели и не может быть изменено на следующих шагах.",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 0,
+    "ARTEFACT_TYPE_DESC": "multi-dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 237,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент брокерского обслуживания"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 238,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент инвестиционных продуктов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 239,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент координации и анализа бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 240,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент операций на рынке акций"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 241,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с клиентами базовых отраслей"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 242,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с клиентами рыночных отраслей"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 243,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент транзакционного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 244,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Кредитный департамент"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 245,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление координации строительных проектов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 246,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление обслуживания приоритетных клиентов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 247,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление структурных продуктов и структурирования"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 248,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Депозитарий"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 249,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Группа по развитию и координации международного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 250,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент анализа, координации и продуктового развития"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 251,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент корпоративного цифрового бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 252,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент кредитования регионального бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 253,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент регионального корпоративного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 254,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление по работе с залоговыми активами и урегулирования задолженности"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 255,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент администрирования региональной сети"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 256,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент клиентского обслуживания"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 257,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с обращениями клиентов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 258,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с премиальными клиентами"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 259,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с состоятельными клиентами"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 260,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент развития и координации розничного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 261,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент розничного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 262,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент финансового урегулирования"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 263,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент розничного CRM"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 264,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент розничных продуктов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 265,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент цифрового бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 266,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент эквайринга"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 267,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление развития розничного бизнеса в дочерних компаниях"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 268,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Автокредитование»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 269,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Дебетовые карты и счета»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 270,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Зарплатные проекты»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 271,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Ипотечное кредитование»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 272,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Кредитные карты»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 273,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Потребительское кредитование»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 274,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Сбережения»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 275,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Аппарат президента - председателя правления"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 276,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Административный департамент"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 277,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по обеспечению безопасности"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 278,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент внутреннего аудита"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 279,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент залогов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 280,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент комплаенс-контроля и финансового мониторинга"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 281,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент маркетинга и рекламы"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 282,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент непрофильных и проблемных активов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 283,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент операционной поддержки бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 284,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с персоналом"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 285,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе со СМИ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 286,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент корпоративных кредитных рисков"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 287,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент розничных кредитных рисков"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 288,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент интегрированного управления рисками"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 289,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент стратегии и корпоративного развития"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 290,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент учета и отчетности"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 291,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление сопровождения маркетинга и коммуникаций"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 292,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление специального информационного обеспечения"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 293,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Финансовый департамент"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 294,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Юридический департамент"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 295,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Группа контролера профессионального участника рынка ценных бумаг"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 296,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление корпоративной социальной ответственности и событийного маркетинга"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 297,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Центр качества клиентского опыта»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 298,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Специальный отдел"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 299,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление «Центр инноваций»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 300,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент анализа данных и моделирования"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 301,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент технологического развития корпоративного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 302,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент технологического развития общебанковских систем"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 303,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент технологического развития розничного бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 304,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент технологического развития систем поддержки бизнеса"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 305,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент управления и координации технологических изменений"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 306,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент поддержки прикладных систем и сервисов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 307,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент развития инфраструктуры"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 308,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент ИТ-архитектуры"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 571,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент по работе с массовым сегментом"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 572,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Департамент операционной модели цифрового развития"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 7,
+    "ARTEFACT_TECH_LABEL": "Departament",
+    "ARTEFACT_LABEL": "Стрим-исполнитель",
+    "ARTEFACT_DESC": "Выберите стрим-исполнитель",
+    "ARTEFACT_HINT": "Выбирается управление DS, отвечающее за разработку модели.",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 0,
+    "ARTEFACT_TYPE_DESC": "multi-dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 1,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление моделирования РБ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 2,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление моделирования КИБ и СМБ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 3,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление перспективных алгоритмов машинного обучения"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 4,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление процессных и финансовых моделей"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 566,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Управление моделирования партнерств и ИТ-процессов"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 57,
+    "ARTEFACT_TECH_LABEL": "product_name",
+    "ARTEFACT_LABEL": "Продукт и область применения модели",
+    "ARTEFACT_DESC": "Выберите продукт и область применения модели",
+    "ARTEFACT_HINT": "Выбирается значение из выпадающего списка. Соответствует пункту «Продукт» из «Заявки на разработку модели».",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 1,
+    "ARTEFACT_TYPE_DESC": "dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 144,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Розница"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 145,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "СМБ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 146,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "КИБ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 147,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Иное"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 148,
+        "ARTEFACT_PARENT_VALUE_ID": 144,
+        "ARTEFACT_VALUE": "Кредиты наличными"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 149,
+        "ARTEFACT_PARENT_VALUE_ID": 144,
+        "ARTEFACT_VALUE": "Кредитные карты"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 150,
+        "ARTEFACT_PARENT_VALUE_ID": 144,
+        "ARTEFACT_VALUE": "Ипотека"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 151,
+        "ARTEFACT_PARENT_VALUE_ID": 144,
+        "ARTEFACT_VALUE": "Авто"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 152,
+        "ARTEFACT_PARENT_VALUE_ID": 144,
+        "ARTEFACT_VALUE": "Иное"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 153,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Корпоративный канал"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 154,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Открытый канал"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 155,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Предодобренные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 156,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Рефинансирование"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 157,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Реструктуризация"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 158,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Зарплатный проект"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 159,
+        "ARTEFACT_PARENT_VALUE_ID": 148,
+        "ARTEFACT_VALUE": "Иное"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 160,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Стандарт"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 161,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Лайт"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 162,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Экспресс"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 163,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Предодобренные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 164,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Цессия"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 165,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Реструктуризация"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 167,
+        "ARTEFACT_PARENT_VALUE_ID": 151,
+        "ARTEFACT_VALUE": "Иное"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 168,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Стандарт"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 169,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Победа над формальностями"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 170,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Цессия"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 171,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Ипотека для военных"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 172,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Реструктуризация"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 173,
+        "ARTEFACT_PARENT_VALUE_ID": 150,
+        "ARTEFACT_VALUE": "Иное"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 69,
+    "ARTEFACT_TECH_LABEL": "developing_model_reason",
+    "ARTEFACT_LABEL": "Основание для разработки модели",
+    "ARTEFACT_DESC": "Причина разработки модели",
+    "ARTEFACT_HINT": "Выбирается одно из значений списка, соответствующее основанию для разработки модели из «Заявки на разработку модели».",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 0,
+    "ARTEFACT_TYPE_DESC": "dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 139,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Новая модель"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 140,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Переработка по инициативе заказчика/DS"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 141,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Переработка для устранения замечаний валидации/ДВА"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 142,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Переработка для устранения замечаний регулятора"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 143,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Рекалибровка"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 73,
+    "ARTEFACT_TECH_LABEL": "group_company",
+    "ARTEFACT_LABEL": "Компания группы",
+    "ARTEFACT_DESC": "Укажите компанию группы",
+    "ARTEFACT_HINT": "Выбирается значения ЮЛ группы ВТБ.",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 1,
+    "ARTEFACT_TYPE_DESC": "dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 309,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Дочерние компании в России"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 310,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО «БМ-банк»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 311,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО «СитиБайк»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 312,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Банк ВТБ(ПАО)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 316,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО «Управляющая компания «Динамо»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 318,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО ВТБ Регистратор"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 319,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО ВТБ Специализированный депозитарий"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 320,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО Негосударственный пенсионный фонд ВТБ Пенсионный фонд"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 321,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО Холдинг ВТБ Капитал"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 322,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО «Почта Банк»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 323,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "АО ВТБ Девелопмент"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 324,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ВТБ Лизинг (АО)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 325,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО «ВБ-Сервис»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 326,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО «МультиКарта»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 327,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО «РиэлтСити»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 328,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО «Эстейт Менеджмент»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 329,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ ДЦ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 330,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ Медицинское страхование"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 331,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ Недвижимость»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 332,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ Пенсионный администратор"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 333,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ Проект"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 334,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ Факторинг"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 335,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО «ФинансБизнесГрупп»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 336,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "ООО ВТБ «Форекс»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 337,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "Открытое акционерное страховое и перестраховочное общество «Москва Ре»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 338,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "Публичное АО «СГ-Девелопмент»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 339,
+        "ARTEFACT_PARENT_VALUE_ID": 313,
+        "ARTEFACT_VALUE": "Система Лизинг 24 (АО)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 340,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Дочерние компании за рубежом"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 341,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "Vietnam-Russia Joint Venture Bank"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 342,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "АО «Банк ВТБ(Грузия)»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 343,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "Банко ВТБ Африка, С.А."
+      },
+      {
+        "ARTEFACT_VALUE_ID": 344,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ВТБ Банк (Европа) СЕ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 345,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "Дочерняя организация АО Банк ВТБ (Казахстан)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 346,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ЗАО «Банк ВТБ (Армения)»"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 347,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ЗАО Банк ВТБ (Беларусь)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 348,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ИТС Консултантс (Кипрус) Лимитед"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 349,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ООО «Компания Сити Лэнд Групп"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 350,
+        "ARTEFACT_PARENT_VALUE_ID": 340,
+        "ARTEFACT_VALUE": "ОАО «Банк ВТБ (Азербайджан)»"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 173,
+    "ARTEFACT_TECH_LABEL": "model_type_lev1",
+    "ARTEFACT_LABEL": "Тип / классификация Модели",
+    "ARTEFACT_DESC": "Выберите тип / классификацию модели",
+    "ARTEFACT_HINT": "Выбирается значение из списка, в зависимости от задачи, решаемой моделью.",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 0,
+    "ARTEFACT_TYPE_DESC": "dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 36,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Бизнес-модели"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 37,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "ВПОДК - не ПВР"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 38,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "ПВР"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 39,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Риск-модели (не ПВР - не ВПОДК)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 40,
+        "ARTEFACT_PARENT_VALUE_ID": 38,
+        "ARTEFACT_VALUE": "Не розничные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 41,
+        "ARTEFACT_PARENT_VALUE_ID": 38,
+        "ARTEFACT_VALUE": "Розничные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 42,
+        "ARTEFACT_PARENT_VALUE_ID": 39,
+        "ARTEFACT_VALUE": "Не розничные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 43,
+        "ARTEFACT_PARENT_VALUE_ID": 39,
+        "ARTEFACT_VALUE": "Розничные"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 44,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "CRM"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 45,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "HR-модели"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 46,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "Бухучет"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 47,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "Оптимизация"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 48,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "Прочие модели"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 49,
+        "ARTEFACT_PARENT_VALUE_ID": 36,
+        "ARTEFACT_VALUE": "Распознавание"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 50,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Контрагентский риск"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 51,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Ликвидность"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 52,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Недвижимость"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 53,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Операционный риск"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 54,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Оценка TTC"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 55,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Процентный риск"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 56,
+        "ARTEFACT_PARENT_VALUE_ID": 37,
+        "ARTEFACT_VALUE": "Рыночные риски"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 57,
+        "ARTEFACT_PARENT_VALUE_ID": 44,
+        "ARTEFACT_VALUE": "CRM-отток"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 58,
+        "ARTEFACT_PARENT_VALUE_ID": 44,
+        "ARTEFACT_VALUE": "Cross-Sell"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 59,
+        "ARTEFACT_PARENT_VALUE_ID": 44,
+        "ARTEFACT_VALUE": "Sell-Up"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 60,
+        "ARTEFACT_PARENT_VALUE_ID": 45,
+        "ARTEFACT_VALUE": "Задачи управления персоналом"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 61,
+        "ARTEFACT_PARENT_VALUE_ID": 46,
+        "ARTEFACT_VALUE": "Выявление аномалий в бухгалтерском учете"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 62,
+        "ARTEFACT_PARENT_VALUE_ID": 46,
+        "ARTEFACT_VALUE": "Улучшение бухгалтерского учета"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 63,
+        "ARTEFACT_PARENT_VALUE_ID": 47,
+        "ARTEFACT_VALUE": "Прогнозирование загрузки банкоматов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 64,
+        "ARTEFACT_PARENT_VALUE_ID": 48,
+        "ARTEFACT_VALUE": "Анализ Геолокации"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 65,
+        "ARTEFACT_PARENT_VALUE_ID": 48,
+        "ARTEFACT_VALUE": "Выявление аномального поведения участников торгов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 66,
+        "ARTEFACT_PARENT_VALUE_ID": 48,
+        "ARTEFACT_VALUE": "Голосовая биометрия в банке"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 67,
+        "ARTEFACT_PARENT_VALUE_ID": 48,
+        "ARTEFACT_VALUE": "Прогноз цен на подержанный автомобиль - как параметр LGD модели"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 68,
+        "ARTEFACT_PARENT_VALUE_ID": 48,
+        "ARTEFACT_VALUE": "Проект кластеризации отраслей по финансовым признакам"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 69,
+        "ARTEFACT_PARENT_VALUE_ID": 49,
+        "ARTEFACT_VALUE": "Распознавание документации"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 70,
+        "ARTEFACT_PARENT_VALUE_ID": 50,
+        "ARTEFACT_VALUE": "Сравнение EEPE и рассчитанного на основе MtM (фактический EAD)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 71,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модели гэпа ликвидности на все временные интервалы"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 72,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модели досрочного возврата срочных депозитов ФЛ и ЮЛ во временных бакетах свыше 3 месяцев от портфеля"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 73,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модели досрочного погашения кредитов ЮЛ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 74,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модели непогашений в контрактный срок кредитов ФЛ и ЮЛ в бакете до 3 месяцев"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 75,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модели пролонгаций депозитных портфелей ФЛ и ЮЛ (за исключением досрочно востребованных) с учетом стрессовых корректировок"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 76,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модель досрочных погашений кредитов ФЛ (препеймент)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 77,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модель расчета нестабильных долей и коэффициентов пролонгации для срочных клиентских ресурсов и денежных средств 'до востребования' для целей расчета краткосрочной ликвидности"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 78,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модель расчета нестабильных долей пассивов 'до востребования'"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 79,
+        "ARTEFACT_PARENT_VALUE_ID": 51,
+        "ARTEFACT_VALUE": "Модель учета встроенной опциональности в будущих потоках платежей для депозитов ЮЛ с возможностью досрочного погашения"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 80,
+        "ARTEFACT_PARENT_VALUE_ID": 52,
+        "ARTEFACT_VALUE": "Дисконтирующие коэффициенты под риск недвижимости"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 81,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Approximate Markov Functional"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 82,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Attenuated Futures Correlation"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 83,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Black Scholes Merton"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 84,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "CapFloor"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 85,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "CapFloorBpVol"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 86,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Credit Piece-wise Constant Hazard Rate"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 87,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Credit Valuation Adjustment"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 88,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Defaultl Table Asset with Stated Dependent Hazard"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 89,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Discounted cash flows"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 90,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "FXForward"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 91,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "FXSwap"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 92,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Gamma Hazard Model"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 93,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Linear Gauss Markov"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 94,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Local Volatility Model"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 95,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Model Credit Default Times Copula"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 96,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Static Inflation"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 97,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "Swap"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 98,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "VTBCommoditySwap2_GD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 99,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "VTBFXNDF"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 100,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "VTBSwaptionSABR"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 101,
+        "ARTEFACT_PARENT_VALUE_ID": 54,
+        "ARTEFACT_VALUE": "VTBXXCCySwap"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 102,
+        "ARTEFACT_PARENT_VALUE_ID": 55,
+        "ARTEFACT_VALUE": "Параметры стресс-тестирования (moderate stress)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 103,
+        "ARTEFACT_PARENT_VALUE_ID": 55,
+        "ARTEFACT_VALUE": "Параметры стресс-тестирования (severe stress)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 104,
+        "ARTEFACT_PARENT_VALUE_ID": 56,
+        "ARTEFACT_VALUE": "VAR методика оценки рыночного риска торговой книги"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 105,
+        "ARTEFACT_PARENT_VALUE_ID": 56,
+        "ARTEFACT_VALUE": "Параметры стресс-тестирования (moderate stress)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 106,
+        "ARTEFACT_PARENT_VALUE_ID": 56,
+        "ARTEFACT_VALUE": "Параметры стресс-тестирования (severe stress)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 107,
+        "ARTEFACT_PARENT_VALUE_ID": 40,
+        "ARTEFACT_VALUE": "CCF"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 108,
+        "ARTEFACT_PARENT_VALUE_ID": 40,
+        "ARTEFACT_VALUE": "EAD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 109,
+        "ARTEFACT_PARENT_VALUE_ID": 40,
+        "ARTEFACT_VALUE": "LGD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 110,
+        "ARTEFACT_PARENT_VALUE_ID": 40,
+        "ARTEFACT_VALUE": "PD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 111,
+        "ARTEFACT_PARENT_VALUE_ID": 41,
+        "ARTEFACT_VALUE": "CCF"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 112,
+        "ARTEFACT_PARENT_VALUE_ID": 41,
+        "ARTEFACT_VALUE": "EAD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 113,
+        "ARTEFACT_PARENT_VALUE_ID": 41,
+        "ARTEFACT_VALUE": "LGD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 114,
+        "ARTEFACT_PARENT_VALUE_ID": 41,
+        "ARTEFACT_VALUE": "PD app"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 115,
+        "ARTEFACT_PARENT_VALUE_ID": 41,
+        "ARTEFACT_VALUE": "PD beh"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 116,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Collection"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 117,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Анти-фрод"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 118,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Бизнес LGD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 119,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Бизнес PD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 120,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Бизнес-планирование резервов МСФО"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 121,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Делегирование полномочий "
+      },
+      {
+        "ARTEFACT_VALUE_ID": 122,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Идентификация клиентов ЮЛ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 123,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Казначейство"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 124,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Моделий выявления ФКР"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 125,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Резервы МСФО"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 126,
+        "ARTEFACT_PARENT_VALUE_ID": 42,
+        "ARTEFACT_VALUE": "Ценообразование корпоративных продуктов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 127,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Collection (hard)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 128,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Collection (soft)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 129,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Анти-фрод"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 130,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Бизнес LGD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 131,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Бизнес PD"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 132,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Бизнес-планирование резервов МСФО"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 133,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Делегирование полномочий"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 134,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Идентификация клиентов ФЛ"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 135,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Казначейство"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 136,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Модели выявления ФКР"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 137,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Резервы МСФО"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 138,
+        "ARTEFACT_PARENT_VALUE_ID": 43,
+        "ARTEFACT_VALUE": "Ценообразование розничных продуктов"
+      }
+    ]
+  },
+  {
+    "ARTEFACT_ID": 781,
+    "ARTEFACT_TECH_LABEL": "model_algorithm",
+    "ARTEFACT_LABEL": "Тип алгоритма",
+    "ARTEFACT_DESC": "Выберите тип алгоритма",
+    "ARTEFACT_HINT": "Выбирается значение из списка, в зависимости от алгоритма модели.",
+    "IS_CLASS_FLG": 1,
+    "IS_MULTI_FILL_FLG": 0,
+    "ARTEFACT_TYPE_DESC": "dropdown",
+    "VALUES": [
+      {
+        "ARTEFACT_VALUE_ID": 573,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Рекомендательные системы и анализ схожести"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 574,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Анализ временных рядов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 575,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Бустинг"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 576,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Ансамбль моделей"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 577,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Расчетный фактор/Анализ временных рядов"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 578,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Нейронная сеть"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 579,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Нейронная сеть/NLP"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 580,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Бустинг + Линейная (Линейная/Логистическая регрессия)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 581,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Дерево"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 582,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Расчетный фактор"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 583,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Ансамбль моделей + Линейная (Линейная/Логистическая регрессия) + РСА"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 584,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Кластеризация"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 585,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Линейная"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 586,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Ансамбль моделей + Линейная (Линейная/Логистическая регрессия) + Расчетный фактор"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 587,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Линейная (Линейная/Логистическая регрессия)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 588,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Линейная (Линейная/Логистическая регрессия) + NLP"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 589,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Нейронная сеть + Бустинг + Линейная (Линейная/Логистическая регрессия)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 590,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Оптимизационный алгоритм + нейронная сеть"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 591,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "NLP"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 592,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Оптимизационный алгоритм"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 593,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Оптимизационный алгоритм + Линейная (Линейная/Логистическая регрессия)"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 594,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Регрессия, модель Холта-Винтерся"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 595,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "Симуляционная модель Монте-Карло + Классификация + стохастические модели короткой ставки"
+      },
+      {
+        "ARTEFACT_VALUE_ID": 596,
+        "ARTEFACT_PARENT_VALUE_ID": null,
+        "ARTEFACT_VALUE": "BERT for token classification, SESTM"
+      }
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+apiVersion: v1
+description: A Helm chart defining new-frontend service.
+name: new-frontend
+version: 0.0.1

@@ -1,0 +1,225 @@
+{
+  "menu": {
+    "default": "Меню",
+    "home": "Дашборд",
+    "task": "Задачи",
+    "model": "Модели",
+    "registry": "Реестры",
+    "report": "Отчеты",
+    "account": "Аккаунт",
+    "admin": "Администратор",
+    "settings": "Настройки",
+    "logout": "Выйти",
+    "scale": "Шкалы",
+    "kab_val": "Кабинет валидатора",
+    "assignment": "Поручения",
+    "coefficient_m": "Коэффициент М"
+  },
+  "user": {
+    "family_name": "Фамилия",
+    "given_name": "Имя",
+    "email": "Email",
+    "groups": "Группы",
+    "roles": "Роли",
+    "session": "Сессия",
+    "mipm": "Бизнес Партнер",
+    "de": "DE",
+    "de_lead": "DE Lead",
+    "ds": "DS",
+    "ds_lead": "DS Lead",
+    "validator": "Валидаторы",
+    "validator_lead": "Валидатор Lead",
+    "modelops": "ModelOps",
+    "modelops_lead": "ModelOps Lead",
+    "id": "ID",
+    "firstname": "Имя",
+    "lastname": "Фамилия",
+    "username": "Пользователь",
+    "group": "Группа",
+    "business_customer": "Владелец Модели / Алгоритма",
+    "release_manager": "Релиз менеджер",
+    "data_expert": "Эксперт по данным",
+    "data_expert_lead": "Эксперт по данным Lead"
+  },
+  "task": {
+    "default": "Задачи",
+    "model_alias": "Идентификатор модели Разработчика",
+    "model_name": "Название Модели",
+    "task_name": "Название",
+    "task_desc": "Описание",
+    "name": "Название",
+    "desc": "Описание",
+    "assignee": "Исполнитель",
+    "created": "Дата создания",
+    "menu": {
+      "my": "Мои",
+      "all": "Все",
+      "open": "Открытые",
+      "control": "Команда"
+    },
+    "task_completed_by": "Задачу завершил",
+    "task_rolled_back_by": "Задачу откатил"
+  },
+  "model": {
+    "default": "Реестр Моделей",
+    "model_alias": "Идентификатор модели Разработчика",
+    "root_model_id": "Идентификатор модели",
+    "model_id": "Идентификатор версии модели",
+    "mipm": "Бизнес заказчик",
+    "model_version": "Версия",
+    "model_name": "Название Модели / Алгоритма",
+    "model_desc": "Описание Модели",
+    "model_creator": "Создатель модели",
+    "classificators": "Классификаторы",
+    "update_date": "Последние обновление",
+    "bpmn_instance_id": "Бизнес индентификатор",
+    "parent_model_id": "Модель родитель",
+    "models_is_active_flg": "Статус активности",
+    "BUSINESS_STATUS": "Этап ЖЦМ",
+    "business_status": "Этап ЖЦМ",
+    "automl_flg": "Признак AutoML",
+    "status": "Cтатус модели",
+    "create_date": "Дата создания",
+    "department_value": "Стрим-исполнитель",
+    "mipm_value": "Бизнес закачик",
+    "business_customer_departament": "Подразделение бизнес-заказчика / Вадельца модели",
+    "risk_scale": "Шкала",
+    "automl_model_customer": "Заказчик Модели",
+    "deployment_id": "Версия диаграмм",
+    "menu": {
+      "active": "Активные",
+      "history": "Архивированные",
+      "new": "Новая модель",
+      "main": "Основная информация",
+      "bpmn": "Бизнес Процесс",
+      "artefact": "Артефакты",
+      "action": "Управлeние Моделью",
+      "users": "Ответственные",
+      "mlflow": "Эксперименты",
+      "assignment": "Поручения",
+      "assignment_card": "Карточка поручения"
+    },
+    "instance": {
+      "main": "Процесс родитель",
+      "initialization": "Инициализация",
+      "data": "Данные",
+      "data_build": "Разработка витрины",
+      "data_search": "Поиск данных",
+      "model": "Разработка модели",
+      "monitoring": "Мониторинг",
+      "validation": "Плановая валидация",
+      "integration": "Внедрение",
+      "data_pilot": "Пилот данных",
+      "model_validation": "Первичная валидация",
+      "integration_datamart": "Разработка промышленной витрины",
+      "integration_env_conf": "Настройка среды применения",
+      "integration_test": "Тестирование ДИТ",
+      "integration_user": "Пользовательское тестирование",
+      "integration_prod": "Перенос на промышленный стенд",
+      "monitoring_auto_correct": "Автоматизированная корректировка",
+      "removal": "Вывод модели из эксплуатации",
+      "cancel": "Отмена разработки модели",
+      "jira": "Создание задачи Jira"
+    },
+    "element": {
+      "default": "Модель"
+    }
+  },
+  "registry": {
+    "default": "Реестр",
+    "menu": {
+      "data": "Данные",
+      "model": "Модели",
+      "integration": "Внедрение",
+      "validation": "Валидация",
+      "monitoring": "Мониторинг"
+    },
+    "element": {}
+  },
+  "scale": {
+    "default": "Шкалы",
+    "root_risk_scale_id": "Идентификатор шкалы",
+    "risk_scale_name": "Название шкалы",
+    "risk_scale_desc": "Описание шкалы",
+    "start_date": "Дата начала действия шкалы",
+    "end_date": "Дата окончания действия шкалы",
+    "version": "Версия шкалы",
+    "parent_scale": "Шкала родитель",
+    "menu": {
+      "active": "Активные",
+      "archived": "Архивированные",
+      "new": "Новая шкала"
+    }
+  },
+  "artefact": {
+    "artefact_label": "Название артефакта",
+    "artefact_value": "Значение",
+    "effective_from": "Дата добавления",
+    "action": "Действия",
+    "artefact_type_desc": "Тип"
+  },
+  "settings": {
+    "default": "Настройки",
+    "users": "Пользователи"
+  },
+  "bpmn": {
+    "steps": {
+      "main": "Процесс родитель",
+      "initialization": "Инициализация",
+      "model": "Модель",
+      "data": "Данные",
+      "data_build": "Разработка витрины",
+      "data_search": "Поиск данных",
+      "monitoring": "Мониторинг",
+      "validation": "Валидация",
+      "integration": "Внедрение",
+      "data_pilot": "Пилот данных",
+      "model_validation": "Валидация модели",
+      "integration_datamart": "Промышленная витрина",
+      "integration_env_conf": "Настройка среды применения",
+      "integration_test": "Тестирование ДИТ",
+      "integration_user": "Пользовательское тестирование",
+      "integration_prod": "Внедрение",
+      "monitoring_auto_correct": "Автоматическая корректировка",
+      "removal": "Вывод модели из эксплутации",
+      "cancel": "Отмена разработки модели",
+      "jira": "Создание задачи Jira"
+    }
+  },
+  "admin": {
+    "default": "Администратор",
+    "artefact": "Артефакты",
+    "hr": "SAP HR"
+  },
+  "assignment": {
+    "default": "Реестр поручений",
+    "root_assignment_id": "Номер поручения",
+    "assignment_uo_name": "Наименование УО",
+    "assignment_text": "Текст поручения",
+    "assignment_department": "Подразделение",
+    "assignment_initial_end_date": "Срок (первоначальный)",
+    "assignment_actual_end_date": "Срок (новый)",
+    "assignment_status": "Статус",
+    "assignment_model": "Модель",
+    "assignment_risk_type": "Вид риска",
+    "artefact_label": "Поле",
+    "artefact_value": "Значение",
+    "create_date": "Дата создания",
+    "effective_from": "Дата последнего изменения",
+    "menu": {
+      "card": "Карточка поручения",
+      "all": "Все поручения",
+      "new": "Новое поручение"
+    }
+  },
+  "coefficient_m": {
+    "effective_from": "Дата введения в действие",
+    "value": "Значение",
+    "author": "Автор изменений"
+  },
+  "tasks_operations_logs": {
+    "create_date": "Дата",
+    "task": "Задача",
+    "user": "Инициатор"
+  }
+}

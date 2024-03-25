@@ -1,0 +1,226 @@
+import { useQuery, useLazyQuery } from '@apollo/client';
+import React, { useCallback, useState, useContext } from 'react';
+import { useParams } from 'react-router-dom';
+
+import ModelModal from './Action';
+import ModelArtefact from './Artefact';
+import Assignments from './Assignments';
+import ModelBpmn from './Bpmn';
+
+import {
+  INSTANCES_FOR_REMOVE_MODEL,
+  USER_GROUPS_FOR_REMOVE_MODEL,
+  USER_GROUPS_FOR_EDIT_ARTEFACT,
+  USER_GROUPS_FOR_ROLLBACK_MODEL,
+} from './constants';
+
+import ModelHeader from './Header';
+
+import { checkForDateNotSet, getArtefactByName, checkUserForAccessGroups } from './helpers';
+
+import ModelMain from './Main';
+import MlFLow from './Mlflow';
+import { ModelCardContext } from './ModelCardContext';
+
+import { GET_MODEL, GET_TASK_ARTEFACTS } from './queries';
+
+import ModelTask from './Task';
+import ModelUsers from './Users';
+
+import { UserContext } from '../AppLayout/Layout/UserContext';
+
+const Model = () => {
+  const { id, version, content, card } = useParams();
+
+  const [artefacts, setArtefacts] = useState([]);
+  const [enableRollback, setEnableRollback] = useState(false);
+  const [enableRemove, setEnableRemove] = useState(false);
+  const [lastInstance, setLastInstance] = useState(null);
+
+  const [rollbackTree, setRollbackTree] = useState([]);
+  const [isRollbackSubmitted, setIsRollbackSubmitted] = useState(false);
+  const [modelAction, setModelAction] = useState(null);
+
+  const user = useContext(UserContext);
+
+  const toggleRollbackStatus = useCallback(() => {
+    setIsRollbackSubmitted(!isRollbackSubmitted);
+  }, [isRollbackSubmitted]);
+
+  const [loadTaskArtefacts] = useLazyQuery(GET_TASK_ARTEFACTS);
+
+  const getArtefacts = async ({ userGroups, modelArtefacts, isActiveModel }) => {
+    const modelIdArtefact = getArtefactByName(modelArtefacts, 'model_id');
+    const productNameArtefact = getArtefactByName(modelArtefacts, 'product_name');
+
+    const modelIsUsedArtefact = getArtefactByName(modelArtefacts, 'model_is_used');
+    const implementationDecisionArtefact = getArtefactByName(modelArtefacts, 'implementation_decision');
+
+    const isUserHasEditPermission = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_EDIT_ARTEFACT);
+
+    if (!modelIsUsedArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputModelIsUsedArtefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'model_is_used');
+
+      const newModelIsUsedArtefact = {
+        ...inputModelIsUsedArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        IS_MAIN_INFO_FLG: 1,
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newModelIsUsedArtefact];
+    }
+
+    if (!implementationDecisionArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputImplementationDecisionArtefact = getArtefactByName(
+        taskArtefacts.data.inputArtefacts,
+        'implementation_decision',
+      );
+
+      const newImplementationDecisionArtefact = {
+        ...inputImplementationDecisionArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        IS_MAIN_INFO_FLG: 1,
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newImplementationDecisionArtefact];
+    }
+
+    if (productNameArtefact && !modelIdArtefact) {
+      const response = await loadTaskArtefacts({ variables: { taskId: 'filling_information' } });
+
+      if (!response?.data?.inputArtefacts) {
+        return modelArtefacts;
+      }
+
+      const inputModelIdArtefact = getArtefactByName(response.data.inputArtefacts, 'model_id');
+
+      const newModelIdArtefact = {
+        ...inputModelIdArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        IS_MAIN_INFO_FLG: 1,
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      return [...modelArtefacts, newModelIdArtefact];
+    }
+
+    return modelArtefacts;
+  };
+
+  const getRollbackActionStatus = ({ userGroups, tasks }) => {
+    const userHasTasks = tasks.length;
+    const userFromDsDepartment = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_ROLLBACK_MODEL);
+
+    return Boolean(userHasTasks || userFromDsDepartment);
+  };
+
+  const getRemoveActionStatus = ({ userGroups, instances }) => {
+    const userHasAccess = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_REMOVE_MODEL);
+
+    const modelActiveInstances = instances
+      .filter(({ EFFECTIVE_TO }) => checkForDateNotSet(EFFECTIVE_TO))
+      .map(({ BPMN_KEY_DESC }) => BPMN_KEY_DESC);
+
+    const modelHasCorrectActiveInstance = modelActiveInstances.some((activeInstance) =>
+      INSTANCES_FOR_REMOVE_MODEL.includes(activeInstance),
+    );
+
+    return userHasAccess && modelHasCorrectActiveInstance;
+  };
+
+  const getLastInstance = ({ instances }) => {
+    const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
+
+    return sortedInstances[sortedInstances.length - 1];
+  };
+
+  const { data, refetch, loading } = useQuery(GET_MODEL, {
+    variables: {
+      id,
+      version,
+      card: card ? [card] : ['initialization', 'model', 'removal'],
+    },
+    onCompleted: async ({ card: { ARTEFACTS, MODELS_IS_ACTIVE_FLG, TASKS, INSTANCES } }) => {
+      if (user) {
+        const newArtefacts = await getArtefacts({
+          userGroups: user.groups,
+          modelArtefacts: ARTEFACTS,
+          isActiveModel: MODELS_IS_ACTIVE_FLG,
+        });
+        setArtefacts(newArtefacts);
+
+        const rollbackActionStatus = getRollbackActionStatus({ tasks: TASKS, userGroups: user.groups });
+        setEnableRollback(rollbackActionStatus);
+
+        const removeActionStatus = getRemoveActionStatus({ instances: INSTANCES, userGroups: user.groups });
+        setEnableRemove(removeActionStatus);
+
+        const newLastInstance = getLastInstance({ instances: INSTANCES });
+        setLastInstance(newLastInstance);
+      }
+    },
+  });
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!data?.card) {
+    return <div>Модель не найдена</div>;
+  }
+
+  // Render
+  return (
+    <div>
+      <ModelCardContext.Provider
+        value={{
+          rollbackTree,
+          isRollbackSubmitted,
+          setRollbackTree,
+          toggleRollbackStatus,
+        }}
+      >
+        <ModelModal modelAction={modelAction} setModelAction={setModelAction} data={data} />
+        <ModelHeader
+          setModelAction={setModelAction}
+          data={data.card.VERSIONS || []}
+          modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
+          enableRollback={enableRollback}
+          enableRemove={enableRemove}
+          {...useParams()}
+        />
+        <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={refetch} />
+        {(content === 'main' || !content) && <ModelMain data={data.card} artefacts={artefacts} mutate={refetch} />}
+        {content === 'users' && (
+          <ModelUsers data={data.card.USERS} model={data.card.MODEL_ID} tasks={data.card.TASKS} mutate={refetch} />
+        )}
+        {content === 'artefact' && (
+          <ModelArtefact id={data.card.ROOT_MODEL_ID} model={data.card.MODEL_ID} version={data.card.MODEL_VERSION} data={data.card.ARTEFACTS} mutate={refetch} />
+        )}
+        {content === 'bpmn' && lastInstance && (
+          <ModelBpmn instance={lastInstance} model={data.card.MODEL_ID} mutate={refetch} />
+        )}
+        {content === 'mlflow' && <MlFLow model={data.card.MODEL_ID} />}
+        {content === 'assignment' && <Assignments rootAssignments={data.card.ASSIGNMENTS} />}
+      </ModelCardContext.Provider>
+    </div>
+  );
+};
+
+export default Model;

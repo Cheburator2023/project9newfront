@@ -1,0 +1,25 @@
+.bpmn-active:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: #64b5f6 !important; /* color elements as green */
+  cursor: pointer;
+}
+
+.bpmn-complete:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: #81c784 !important; /* color elements as green */
+  cursor: pointer;
+}
+
+.bpmn-skip:not(.djs-connection) .djs-visual > :nth-child(1) {
+  fill: #bdbdbd !important; /* color elements as green */
+}
+
+.badge {
+  background: #ffffff;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #000000;
+}

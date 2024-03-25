@@ -1,0 +1,16 @@
+.operationsLogsTable {
+  margin-top: 50px;
+}
+
+.taskContent {
+  display: flex;
+  align-items: center;
+}
+
+.taskContent span:first-child {
+  margin-right: 10px;
+}
+
+.taskContent span:last-child {
+  margin-left: 10px;
+}

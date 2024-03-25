@@ -1,0 +1,53 @@
+.textFields {
+  display: flex;
+}
+
+.textField {
+  margin: 5px !important;
+}
+
+#artefactDesc {
+  margin: 5px !important;
+}
+
+#saveBtn {
+  margin: 5px !important;
+}
+
+.paper {
+  position: absolute;
+  width: 950px;
+  background-color: white;
+}
+
+.table {
+  width: 900px;
+}
+
+.artefactValuesTableCell {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.ListItemText {
+  padding-right: 100px;
+}
+
+.select {
+  min-width: 200px !important;
+  margin: 5px !important;
+}
+
+#list {
+  overflow-y: scroll;
+}
+
+#listItem {
+  background-color: #e0e0e0;
+  border-radius: 5px;
+  margin-bottom: 3px;
+}
+
+.formControl {
+  margin: 5px;
+}

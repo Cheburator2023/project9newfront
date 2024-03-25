@@ -1,0 +1,17 @@
+export const fields = [
+  'assignment_text',
+  'assignment_department',
+  'assignment_contractor',
+  'assignment_end_date_flg',
+  'assignment_end_date',
+  'assignment_end_date_text',
+  'assignment_status_reason_text',
+  'assignment_status_reason_file',
+  'assignment_model',
+  'assignment_model_risk',
+  'assignment_risk_type',
+  'assignment_number',
+  'assignment_protocol_details',
+  'assignment_uo_name',
+  'assignment_uo_question',
+].map((item) => item.toLowerCase());

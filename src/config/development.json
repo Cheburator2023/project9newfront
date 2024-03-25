@@ -1,0 +1,5 @@
+{
+  "UI_BACKEND_URL": "http://localhost:4000",
+  "KEYCLOAK_URL": "https://keycloak-ds1-lpad01-sumd-system.apps.ds1-lpad01.corp.dev.vtb",
+  "KABVAL_URL": "http://10.129.0.41:1508"
+}
