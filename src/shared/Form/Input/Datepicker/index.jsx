@@ -17,6 +17,7 @@ export function DatePicker({
   isClearable = false,
   selectsRange = false,
   disabled = false,
+  customInput = null
 }) {
   const startDate = selectsRange ? date[0] : null;
   const endDate = selectsRange ? date[1] : null;
@@ -25,7 +26,7 @@ export function DatePicker({
 
   return (
     <label htmlFor={id}>
-      <span className={classes.label}>{label}</span>
+      { label && <span className={classes.label}>{label}</span> }
       <ReactDatePicker
         id={id}
         popperModifiers={[
@@ -46,6 +47,7 @@ export function DatePicker({
         maxDate={maxDate}
         onChange={onChange}
         isClearable={isClearable}
+        customInput={customInput}
       />
     </label>
   );

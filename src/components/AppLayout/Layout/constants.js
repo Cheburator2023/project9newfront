@@ -201,6 +201,10 @@ export const modelMenuElement = (id, version) => [
     name: 'model.menu.assignment',
     to: `/model/${id}/${version}/assignment`,
   },
+  {
+    name: 'model.menu.allocation',
+    to: `/model/${id}/${version}/allocation`,
+  },
 ];
 
 export const modelMenuAssignmentElement = (modelId, modelVer, rootAssignmentId, assignmentId) => [

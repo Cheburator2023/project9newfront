@@ -3,6 +3,7 @@ import React, { useCallback, useState, useContext } from 'react';
 import { useParams } from 'react-router-dom';
 
 import ModelModal from './Action';
+import Allocation from './Allocation';
 import ModelArtefact from './Artefact';
 import Assignments from './Assignments';
 import ModelBpmn from './Bpmn';
@@ -197,15 +198,19 @@ const Model = () => {
         }}
       >
         <ModelModal modelAction={modelAction} setModelAction={setModelAction} data={data} />
-        <ModelHeader
-          setModelAction={setModelAction}
-          data={data.card.VERSIONS || []}
-          modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
-          enableRollback={enableRollback}
-          enableRemove={enableRemove}
-          {...useParams()}
-        />
-        <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={refetch} />
+        {content !== 'allocation' && (
+          <>
+            <ModelHeader
+              setModelAction={setModelAction}
+              data={data.card.VERSIONS || []}
+              modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
+              enableRollback={enableRollback}
+              enableRemove={enableRemove}
+              {...useParams()}
+            />
+            <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={refetch} />
+          </>
+        )}
         {(content === 'main' || !content) && <ModelMain data={data.card} artefacts={artefacts} mutate={refetch} />}
         {content === 'users' && (
           <ModelUsers data={data.card.USERS} model={data.card.MODEL_ID} tasks={data.card.TASKS} mutate={refetch} />
@@ -218,6 +223,7 @@ const Model = () => {
         )}
         {content === 'mlflow' && <MlFLow model={data.card.MODEL_ID} />}
         {content === 'assignment' && <Assignments rootAssignments={data.card.ASSIGNMENTS} />}
+        {content === 'allocation' && <Allocation model_id={data.card.MODEL_ID} model_alias={data.card.MODEL_ALIAS} users={data.card.USERS} />}
       </ModelCardContext.Provider>
     </div>
   );

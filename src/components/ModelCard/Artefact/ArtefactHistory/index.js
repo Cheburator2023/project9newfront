@@ -39,7 +39,7 @@ const ArtefactHistory = ({ id, model }) => {
         {sortedData.map((a, i) => (
           <ListItem key={`artefact.history.${a.ARTEFACT_ID}.${i}`}>
             <ListItemText
-              primary={a.ARTEFACT_STRING_VALUE || a.ARTEFACT_VALUE || 'Значение отсутсвует'}
+              primary={a.ARTEFACT_STRING_VALUE || a.ARTEFACT_VALUE || 'Значение отсутствует'}
               secondary={a.EFFECTIVE_FROM.dateFormatted.toString()}
             />
           </ListItem>

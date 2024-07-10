@@ -1,17 +1,28 @@
-FROM node:15.14-alpine as build-deps
+FROM docker push docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-frontned:v1.0.0 as build-deps
 
-WORKDIR /usr/src/app
-COPY package.json ./
+#ARG NPM_REGISTRY
+#ARG NPM_EMAIL
+#ARG NPM_AUTH
+#
+#WORKDIR /usr/src/app
+#RUN cp -r /node_modules /usr/src/app/node_modules
+#COPY package.json ./
+#
+#RUN npm config set always-auth true
+#RUN npm config set chromedriver_skip_download true
+#RUN npm config set email ${EMAIL}
+#RUN npm config set _auth ${NPM_AUTH}
+#RUN npm i --only-production --registry=${NPM_REGISTRY}
 
-RUN npm i --force
 COPY . ./
-ENV REACT_APP_UI_BACKEND_URL=http://10.129.0.31:9012
-ENV REACT_APP_KEYCLOAK_URL=http://10.129.0.41:8080
 RUN npm run build
 
-FROM nginx:1.12-alpine
-COPY --from=build-deps /usr/src/app/build /usr/share/nginx/html
-#COPY --from=build-deps /usr/src/app/template /usr/share/nginx/html/template
+FROM docker.repo-distr.sfera.inno.local/sumd-docker-lib/nginx:1.20.2
+COPY --from=build-deps /usr/src/app/dist /usr/share/nginx/html
+#COPY app/template /usr/share/nginx/html/template
 COPY default.conf /etc/nginx/conf.d/default.conf
+RUN chgrp -R root /var/cache/nginx /var/run /var/log/nginx && \
+    chmod -R 770 /var/cache/nginx /var/run /var/log/nginx
 EXPOSE 8080
+
 CMD ["nginx", "-g", "daemon off;"]

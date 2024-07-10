@@ -97,7 +97,8 @@
       "users": "Ответственные",
       "mlflow": "Эксперименты",
       "assignment": "Поручения",
-      "assignment_card": "Карточка поручения"
+      "assignment_card": "Карточка поручения",
+      "allocation": "Аллокация"
     },
     "instance": {
       "main": "Процесс родитель",
