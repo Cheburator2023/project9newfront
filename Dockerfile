@@ -1,4 +1,4 @@
-FROM docker push docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-frontned:v1.0.0 as build-deps
+FROM docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-frontned:v1.0.0 as build-deps
 
 #ARG NPM_REGISTRY
 #ARG NPM_EMAIL
@@ -17,7 +17,7 @@ FROM docker push docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-f
 COPY . ./
 RUN npm run build
 
-FROM docker.repo-distr.sfera.inno.local/sumd-docker-lib/nginx:1.20.2
+FROM docker.repo-ci.sfera.inno.local/sumd-docker-lib/nginx:1.20.2
 COPY --from=build-deps /usr/src/app/dist /usr/share/nginx/html
 #COPY app/template /usr/share/nginx/html/template
 COPY default.conf /etc/nginx/conf.d/default.conf
