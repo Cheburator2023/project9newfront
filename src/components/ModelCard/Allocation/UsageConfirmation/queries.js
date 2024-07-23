@@ -4,6 +4,7 @@ const GET_USAGE_CONFIRMATION = gql`
   query ($model_id: String!) {
     getModelUsageConfirmation(model_id: $model_id) {
       QUARTER
+      CONFIRMED
       ARTIFACT_LINK
       CONFIRMATION_DATE
       CONFIRMATION_YEAR

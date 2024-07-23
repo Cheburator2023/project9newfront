@@ -18,6 +18,7 @@ import BackupIcon from "@material-ui/icons/Backup";
 
 import React, { useEffect, useState } from "react";
 
+import ConfirmSelect from "./components/ConfirmSelect";
 import DateInput from "./components/DateInput";
 import HistoryButton from "./components/HistoryButton";
 import HistoryModal from "./components/HistoryModal";
@@ -73,8 +74,10 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
 
       const readyToSave = Object.keys(state).some(year =>
         Object.keys(state[year]).some(quarter =>
-          state[year][quarter].CONFIRMATION_DATE &&
-          state[year][quarter].ARTIFACT_LINK !== initialState[year][quarter].ARTIFACT_LINK
+            state[year][quarter].CONFIRMATION_DATE && (
+              !state[year][quarter].CONFIRMED ||
+              state[year][quarter].ARTIFACT_LINK !== initialState[year][quarter].ARTIFACT_LINK
+            )
         )
       );
       setIsReadyToSave(readyToSave);
@@ -124,7 +127,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
   };
 
   const saveForm = async () => {
-    const updatedData = [];
+    let updatedData = [];
     Object.keys(state).forEach(year => {
       Object.keys(state[year]).forEach(quarter => {
         const data = {
@@ -136,6 +139,9 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
         }
         if (state[year][quarter].CONFIRMATION_DATE !== initialState[year][quarter].CONFIRMATION_DATE) {
           data.CONFIRMATION_DATE = state[year][quarter].CONFIRMATION_DATE
+        }
+        if (state[year][quarter].CONFIRMED !== initialState[year][quarter].CONFIRMED) {
+          data.CONFIRMED = state[year][quarter].CONFIRMED
         }
 
         if (Object.keys(data).length > 2) {
@@ -155,24 +161,28 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
           return prepareFormData(model_alias, files.find(({ id }) => id === fileId).payload, fileName, fileId)
         });
 
+      updatedData = updatedData.map((data) => ({
+        ...data,
+        QUARTER: Number(data.QUARTER)
+      }));
+
       if (updatedFiles.length) {
         const uploadStatus = await uploadFiles(updatedFiles);
-        const preparedToSaveData = updatedData.map((data) => ({
+        updatedData = updatedData.map((data) => ({
           ...data,
-          QUARTER: Number(data.QUARTER),
           ARTIFACT_LINK: uploadStatus.find(item => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`).path
         }));
-
-        await updateModelUsageConfirmation({
-          variables: {
-            model_id,
-            data: preparedToSaveData
-          }
-        });
-
-        setIsSaved(true)
-        setIsLoading(false)
       }
+
+      await updateModelUsageConfirmation({
+        variables: {
+          model_id,
+          data: updatedData
+        }
+      });
+
+      setIsSaved(true)
+      setIsLoading(false)
     }
   };
 
@@ -183,7 +193,6 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
   return (
     <>
       <HistoryModal open={ historyData } handleClose={ () => setHistoryData(null) }/>
-
       <div style={ { display: "flex", justifyContent: "space-between", alignItems: "center", margin: '13px 0' } }>
         <div>
           <Box fontFamily="Roboto" fontSize="14px" fontWeight="500" lineHeight="17px" component="div" style={ { marginBottom: '4px' } }>Подтвердить
@@ -220,9 +229,10 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
               Object.keys(state[selectedYear]).map((index) => {
                 const itemQuarter = Number(index);
                 const current = state[selectedYear][itemQuarter];
-                const disabledAttach = !editable || !canEdit(itemQuarter, selectedYear);
+                const disabledAttach = !editable || !canEdit(itemQuarter, selectedYear) || !current.CONFIRMED;
                 const disabledDate = !editable || !canEdit(itemQuarter, selectedYear) || Boolean(initialState[selectedYear][itemQuarter].CONFIRMATION_DATE);
-                const disabledHistory = !initialState[selectedYear][itemQuarter].ARTIFACT_LINK;
+                const disabledHistory = !initialState[selectedYear][itemQuarter].CONFIRMATION_DATE;
+                const disabledDownload = !initialState[selectedYear][itemQuarter].ARTIFACT_LINK;
 
                 return (
                   <TableRow component="div" key={ `table.row.${ itemQuarter }` }>
@@ -243,18 +253,17 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                         quarter={ itemQuarter }
                         disabled={ disabledDate }
                         confirmation_date={ current.CONFIRMATION_DATE }
-                        onChange={ (value) => updateState(selectedYear, itemQuarter, "CONFIRMATION_DATE", value) }
+                        onChange={ (value) => {
+                          updateState(selectedYear, itemQuarter, "CONFIRMATION_DATE", value)
+                          updateState(selectedYear, itemQuarter, "CONFIRMED", true)
+                        } }
                       />
                     </TableCell>
                     <TableCell component="div">
-                      <TextField
-                        value={ current.CONFIRMATION_DATE ? 'Да' : 'Нет' }
-                        variant="outlined"
-                        classes={ {
-                          root: classes.inputRoot
-                        } }
-                        fullWidth
-                        disabled
+                      <ConfirmSelect
+                        disabled={ disabledDate }
+                        value={ current.CONFIRMED }
+                        onChange={ (value) => updateState(selectedYear, itemQuarter, "CONFIRMED", value) }
                       />
                     </TableCell>
                     <TableCell
@@ -323,9 +332,9 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                         <HistoryButton
                           disabled={ disabledHistory }
                           handleClick={ () => setHistoryData({ model_id, quarter: itemQuarter, effective_year: selectedYear }) }/>
-                        <Tooltip title={ disabledHistory ? 'Артефакт отсутствует' : 'Скачать артефакт' }>
+                        <Tooltip title={ disabledDownload ? 'Артефакт отсутствует' : 'Скачать артефакт' }>
                           <IconButton
-                            disabled={ disabledHistory }
+                            disabled={ disabledDownload }
                             component="span"
                             style={ { padding: `4px` } }
                             onClick={ () => {

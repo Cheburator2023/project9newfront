@@ -38,6 +38,7 @@ const prepareData = (data) => {
       if (!quarters[i] || Object.keys(quarters[i]).length === 0) {
         sortedQuarters.push({
           QUARTER: i + 1,
+          CONFIRMED: false,
           ARTIFACT_LINK: null,
           CONFIRMATION_DATE: undefined,
           CONFIRMATION_YEAR: year
@@ -50,6 +51,7 @@ const prepareData = (data) => {
     // Перенос данных в результирующий объект
     sortedQuarters.forEach(quarter => {
       result[year][quarter.QUARTER] = {
+        CONFIRMED: quarter.CONFIRMED,
         ARTIFACT_LINK: quarter.ARTIFACT_LINK,
         CONFIRMATION_DATE: quarter.CONFIRMATION_DATE
       };
