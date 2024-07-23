@@ -10,6 +10,7 @@ import EstimationInput from './Estimation';
 import FileInput from './FileInput';
 import FileLinkInput from './FileLink';
 import FrameInput from './Frame';
+import InputSearchDropdown from './InputSearchDropdown';
 import LinkInput from './Link';
 import ModelInput from './Model';
 import ModelAssignmentInput from './ModelAssignment';
@@ -103,6 +104,9 @@ const Input = (props) => {
       break;
     case 'estimation':
       input = <EstimationInput {...inputProps} requireClass={requireClass} />;
+      break;
+    case 'input-search-dropdown':
+      input = <InputSearchDropdown {...inputProps} requireClass={requireClass} />;
       break;
     default:
       if (inputProps.id_default_value_flg) input = <TextWithDefault {...inputProps} requireClass={requireClass} />;

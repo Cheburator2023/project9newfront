@@ -1,6 +1,6 @@
-const query = `
+export const activeQuery = `
     query {
-        cards {
+        cards(active: true) {
             MODEL_ALIAS
             MODEL_NAME
             MODEL_ID
@@ -32,4 +32,23 @@ const query = `
     }
 `;
 
-export default query;
+export const inactiveQuery = `
+    query {
+        cards(active: false) {
+            MODEL_ALIAS
+            MODEL_NAME
+            MODEL_ID
+            MODEL_DESC
+            CREATE_DATE {
+                dateFormatted
+                timestampt
+            }
+            ROOT_MODEL_ID
+            MODEL_VERSION
+            STATUS
+        }
+    }
+`;
+
+
+export default { activeQuery, inactiveQuery };

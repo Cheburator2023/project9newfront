@@ -23,8 +23,6 @@ export const fields = [
     label: 'Название Модели / Алгоритма',
     require: true,
     helperText: 'Введите название Модели / Алгоритма',
-    // eslint-disable-next-line no-dupe-keys
-    require: true,
     hint: `
             Краткое название Модели / Алгоритма, позволяющее однозначно идентифицировать модель. <br /><br />
             <b>Важно!</b> Значение входит в первичный ключ карточки модели и не может быть изменено на следующих шагах.
@@ -36,8 +34,6 @@ export const fields = [
     require: true,
     label: 'Описание Модели',
     helperText: 'Введите описание Модели',
-    // eslint-disable-next-line no-dupe-keys
-    require: true,
     hint: `
             Описание задачи на построение модели в свободной форме. Соответствует пункту «Постановка задачи и цель моделирования» из Заявки на разработку модели.
             <br /><br />
@@ -70,7 +66,7 @@ export const mipmField = {
 
 export const parentModel = (data) => ({
   id: 'PARENT_MODEL_ID',
-  type: 'dropdown',
+  type: 'input-search-dropdown',
   label: 'Модель родитель',
   helperText: 'Выбрать модель родитель',
   values: data.map((item) => ({

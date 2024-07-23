@@ -1,5 +1,5 @@
 import { Button, Typography, LinearProgress } from '@material-ui/core';
-import { Formik, Form } from 'formik';
+import { Formik, Form, FastField } from 'formik';
 import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import * as Yup from 'yup';
@@ -95,7 +95,13 @@ const NewModelForm = ({ data, graphql }) => {
               };
               inputProps.touched = touched[inputProps.id];
               inputProps.errors = errors[inputProps.id];
-              return <InputField key={inputProps.id} inputProps={inputProps} />;
+              return (
+                <FastField name={inputProps.id} key={inputProps.id}>
+                  {() => (
+                    <InputField key={inputProps.id} inputProps={inputProps} />
+                  )}
+                </FastField>
+              );
             })}
           {status === 'loading' && (
             <div>

@@ -2,14 +2,17 @@ import React from 'react';
 import useSWR from 'swr';
 
 import Form from './Form';
-import query from './query';
+import { activeQuery, inactiveQuery } from './query';
 
 const Home = () => {
-  const { data, error } = useSWR(query, { refreshInterval: 5000 });
+  const { data: activeData, error: activeError } = useSWR(activeQuery, { refreshInterval: 5000 });
+  const { data: inactiveData, error: inactiveError } = useSWR(inactiveQuery, { refreshInterval: 5000 });
 
-  if (!data) return <div>Loading ...</div>;
+  if (!activeData || !inactiveData) return <div>Loading ...</div>;
 
-  return <Form data={data} />;
+  if (activeError || inactiveError) return <div>Error occurred.</div>;
+
+  return <Form data={ { ...activeData, cards: [ ...activeData.cards, ...inactiveData.cards ] } }/>;
 };
 
 export default Home;

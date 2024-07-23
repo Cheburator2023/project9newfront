@@ -1,5 +1,7 @@
 # Semantic Versioning Changelog
 
+## [1.5.4](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.5.3...v1.5.4) (2024-07-12)
+
 ## [1.5.3](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.5.2...v1.5.3) (2024-06-07)
 
 ## [1.5.2](https://bitbucket.region.vtb.ru/scm/sumd/new-frontend/compare/v1.5.1...v1.5.2) (2024-05-31)
