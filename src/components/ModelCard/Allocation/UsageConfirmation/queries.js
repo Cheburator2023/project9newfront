@@ -16,6 +16,7 @@ const GET_USAGE_CONFIRMATION_HISTORY = gql`
   query ($model_id: String!, $quarter: Int!, $effective_year: Int!) {
     getModelUsageConfirmationHistory (model_id: $model_id, quarter: $quarter, effective_year: $effective_year) {
       QUARTER
+      CONFIRMED
       ARTIFACT_LINK
       EFFECTIVE_YEAR
       CREATOR_FULL_NAME

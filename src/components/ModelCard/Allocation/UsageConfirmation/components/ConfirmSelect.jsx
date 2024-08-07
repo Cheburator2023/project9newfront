@@ -5,7 +5,14 @@ import React, { useEffect, useState } from "react";
 const useStyles = makeStyles(() => ({
   root: {
     minWidth: '148px'
-  }
+  },
+  inputRoot: {
+    padding: '16px 12px',
+    fontSize: '14px',
+    '&.Mui-disabled': {
+      background: '#F7F7F7'
+    },
+  },
 }));
 
 const ConfirmSelect = ({ value, disabled, onChange }) => {
@@ -39,6 +46,10 @@ const ConfirmSelect = ({ value, disabled, onChange }) => {
         onChange={ (e) => {
           setConfirm(e.target.value)
         } }
+        classes={ {
+          root: classes.inputRoot
+        } }
+        variant="outlined"
       >
         { values.map((item) => (
           <MenuItem key={ `usage_confirmation_by_${ item.value }` } value={ item.value }>

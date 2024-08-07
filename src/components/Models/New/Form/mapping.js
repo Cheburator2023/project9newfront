@@ -58,7 +58,7 @@ export const mipmField = {
   key: 'mipm',
   type: 'user',
   context: ['mipm'],
-  require: true,
+  require: false,
   label: 'Бизнес партнер',
   helperText: 'Бизнес партнер',
   hint: 'Выбирается ФИО Бизнес-партнера, отвечающего за разработку модели.',

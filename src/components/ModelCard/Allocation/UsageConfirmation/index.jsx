@@ -16,7 +16,7 @@ import {
 import AttachFileIcon from "@material-ui/icons/AttachFile";
 import BackupIcon from "@material-ui/icons/Backup";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from 'react'
 
 import ConfirmSelect from "./components/ConfirmSelect";
 import DateInput from "./components/DateInput";
@@ -186,6 +186,41 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
     }
   };
 
+  const handleFileDownload = useCallback(
+    async (link) => {
+      const fileMeta = link.split('/');
+      const fileName = fileMeta[fileMeta.length - 1].split('?')[0];
+
+      await api({
+        path: `/download?model=${`${model_alias}`}&name=${fileName}`,
+        json: true,
+      })
+        .then((response) => {
+          if (response.status === 200) return response.blob();
+          throw new Error();
+        })
+        .then((d) => {
+          const url = window.URL.createObjectURL(new Blob([d]));
+          const a = document.createElement('a');
+          a.href = url;
+          a.setAttribute('target', '_blank');
+          a.setAttribute('download', fileName);
+          document.body.appendChild(a); // we need to append the element to the dom -> otherwise it will not work in firefox
+          a.click();
+          a.remove();
+        })
+        .catch(() => {
+          const a = document.createElement('a');
+          a.href = link;
+          a.setAttribute('target', '_blank');
+          document.body.appendChild(a); // we need to append the element to the dom -> otherwise it will not work in firefox
+          a.click();
+          a.remove();
+        });
+    },
+    [api, model_alias],
+  );
+
   if (!state) {
     return <div>Loading...</div>;
   }
@@ -210,13 +245,16 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
               <TableCell component="div" style={ { width: '6%' } }>
                 Квартал
               </TableCell>
-              <TableCell component="div" style={ { width: '12%' } }>
+              <TableCell component="div" style={ { width: '16%' } }>
                 Дата
               </TableCell>
-              <TableCell component="div" style={ { width: '12%' } }>
+              <TableCell component="div" style={ { width: '8%' } }>
                 Подтверждение
               </TableCell>
-              <TableCell component="div" style={ { width: '64%' } }>
+              <TableCell component="div" style={ { width: '4%', paddingLeft: 0 } }>
+                <div/>
+              </TableCell>
+              <TableCell component="div" style={ { width: '60%' } }>
                 Артефакт
               </TableCell>
               <TableCell component="div" style={ { width: '6%' } }>
@@ -266,6 +304,12 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                         onChange={ (value) => updateState(selectedYear, itemQuarter, "CONFIRMED", value) }
                       />
                     </TableCell>
+                    <TableCell component="div"
+                               style={ { paddingLeft: '0' } }>
+                      <HistoryButton
+                        disabled={ disabledHistory }
+                        handleClick={ () => setHistoryData({ model_id, quarter: itemQuarter, effective_year: selectedYear, show_confirm: true }) }/>
+                    </TableCell>
                     <TableCell
                       component="div"
                       classes={ {
@@ -282,9 +326,6 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                         fullWidth
                         inputProps={ {
                           readOnly: true
-                        } }
-                        onClick={ () => {
-                          // document.querySelector(`[for="upload.file.btn.${ selectedYear }.${ itemQuarter }"]`).click()
                         } }
                       />
                     </TableCell>
@@ -308,15 +349,6 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                           updateState(selectedYear, itemQuarter, "ARTIFACT_LINK", file.payload.name)
                           handleSetFile(file)
                         } }/>
-                      <a
-                        id={ `download.file.btn.${ selectedYear }.${ itemQuarter }` }
-                        href={ initialState[selectedYear][itemQuarter].ARTIFACT_LINK }
-                        target="_blank"
-                        download
-                        style={ { opacity: 0, visibility: 'hidden' } }
-                        rel="noreferrer"
-                      >
-                      </a>
                       <div className={ classes.buttonGroup }>
                         <Tooltip title={ disabledAttach ? 'Невозможно прикрепить артефакт' : 'Прикрепить артефакт' }>
                           <label htmlFor={ `upload.file.btn.${ selectedYear }.${ itemQuarter }` }>
@@ -338,7 +370,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                             component="span"
                             style={ { padding: `4px` } }
                             onClick={ () => {
-                              document.getElementById(`download.file.btn.${ selectedYear }.${ itemQuarter }`).click();
+                              handleFileDownload(initialState[selectedYear][itemQuarter].ARTIFACT_LINK)
                             } }
                           >
                             <BackupIcon/>
