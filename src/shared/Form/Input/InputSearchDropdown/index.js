@@ -12,7 +12,7 @@ const useStyles = makeStyles(() => ({
     top: 56,
     left: 0,
     zIndex: 10,
-    maxHeight: 500,
+    maxHeight: 400,
     overflowY: 'auto',
     right: hint ? 48 : 0,
   }),
@@ -77,7 +77,7 @@ const InputSearchDropdown = ({
         />
         { hint && <Hint title={ hint } select/> }
       </div>
-      <Collapse in={ open }>
+      <Collapse in={ open } unmountOnExit>
         <Paper className={ classes.users }>
           <List component="div" disablePadding>
             { filteredValues.length === 0 ? (

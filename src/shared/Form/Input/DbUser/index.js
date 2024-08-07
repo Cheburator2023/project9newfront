@@ -10,13 +10,15 @@ import Label from '../RequireLabel';
 
 const useStyles = makeStyles(() => ({
   root: {},
-  users: {
+  users: ({ hint }) => ({
     position: 'absolute',
-    width: '100%',
     top: 56,
     left: 0,
     zIndex: 10,
-  },
+    maxHeight: 400,
+    overflowY: 'auto',
+    right: hint ? 48 : 0,
+  }),
 }));
 
 const UserInput = ({
@@ -33,7 +35,7 @@ const UserInput = ({
   custom = false,
   hint = null,
 }) => {
-  const classes = useStyles();
+  const classes = useStyles({ hint });
   const [textValue, setTextValue] = React.useState(value);
   const [open, setOpen] = React.useState(null);
 
@@ -91,7 +93,7 @@ const UserInput = ({
         </div>
         {hint && <Hint title={hint} select />}
       </div>
-      <Collapse in={open}>
+      <Collapse in={open} unmountOnExit>
         <Paper className={classes.users}>
           <List component="div" disablePadding>
             {(data && data.users ? data.users.filter(filterDuplicate) : []).filter(filter).map((item) => (
