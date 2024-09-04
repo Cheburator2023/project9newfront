@@ -13,7 +13,6 @@ const statusRegExp = new RegExp('^[?!,.а-яА-ЯёЁ0-9s]* ');
 
 const classificatroMapping = (id) => (artefact) => ({
   id,
-  require: artefact.IS_REQUIRED_FLG,
   key: artefact.ARTEFACT_ID,
   tech: artefact.ARTEFACT_TECH_LABEL,
   label: artefact.ARTEFACT_DESC,
