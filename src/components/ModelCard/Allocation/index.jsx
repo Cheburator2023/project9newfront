@@ -149,9 +149,11 @@ const Allocation = ({ model_id, users, model_alias }) => {
 
     const allocationSum = allocationUsage
       .reduce((sum, usage) => sum + usage.PERCENTAGE, 0);
+    const initialAllocationSum = allocationUsageInitial
+      .reduce((sum, usage) => sum + usage.PERCENTAGE, 0);
 
-    // Проверяем, если новый процент превышает лимит в 100%
-    if (allocationSum > 100) {
+    // Проверяем, если новый процент не равен 100% по всем ГБЛ
+    if (allocationSum !== initialAllocationSum && allocationSum !== 100) {
       setError({
         message: 'Общая сумма процентного соотношения по всем ГБЛ должна равняться 100'
       });
