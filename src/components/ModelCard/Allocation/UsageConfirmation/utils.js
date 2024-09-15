@@ -138,8 +138,8 @@ const canEdit = (quarter, year = new Date().getFullYear()) => {
 
   // Проверяем количество прошедших рабочих дней после конца предыдущего квартала
   if (nextDayAfterEndOfPreviousQuarter <= now) {
-    const workingDaysPassed = countWorkingDays(nextDayAfterEndOfPreviousQuarter, now);
-    if (workingDaysPassed <= 10) {
+    const daysPassed = Math.floor((now - nextDayAfterEndOfPreviousQuarter) / (1000 * 60 * 60 * 24));
+    if (daysPassed < 30) {
       // Разрешено редактировать и текущий и предыдущий квартал до указанного числа рабочих дней
       if (quarter === currentQuarter - 1 || quarter === currentQuarter) {
         return true;

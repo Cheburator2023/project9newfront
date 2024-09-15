@@ -1,6 +1,6 @@
 export const classificatroMapping = (artefact) => ({
   id: `artefact-${artefact.ARTEFACT_ID}`,
-  require: artefact.IS_REQUIRED_FLG || [6, 7].includes(artefact.ARTEFACT_ID),
+  require: artefact.IS_REQUIRED_FLG || [6, 7, 781].includes(artefact.ARTEFACT_ID),
   key: artefact.ARTEFACT_ID,
   tech: artefact.ARTEFACT_TECH_LABEL,
   label: artefact.ARTEFACT_DESC,
