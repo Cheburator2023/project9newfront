@@ -1,5 +1,7 @@
 # Semantic Versioning Changelog
 
+## [1.5.9](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.8...v1.5.9) (2024-09-15)
+
 ## [1.5.8](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.7...v1.5.8) (2024-09-05)
 
 ## [1.5.7](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.6...v1.5.7) (2024-08-08)
