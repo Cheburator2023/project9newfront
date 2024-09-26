@@ -110,7 +110,6 @@ const Model = () => {
       const newModelIdArtefact = {
         ...inputModelIdArtefact,
         IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
-        IS_MAIN_INFO_FLG: 1,
         VALUES: [
           {
             ARTEFACT_ORIGINAL_VALUE: ' ',
