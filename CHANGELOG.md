@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.5.12](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.11...v1.5.12) (2024-09-27)
+
+
+### Bug Fixes
+
+* fix date input ([c618397](https://git.sfera.inno.local/SUMD/new-frontend/commit/c618397f98023395300607291a2e62ae27b8bb96))
+
 ## [1.5.11](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.10...v1.5.11) (2024-09-27)
 
 ## [1.5.10](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.9...v1.5.10) (2024-09-26)
