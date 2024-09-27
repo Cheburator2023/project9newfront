@@ -32,6 +32,11 @@ const DateInput = ({
   minDate.setMinutes(0);
 
   const handleChange = (date) => {
+    if (!date) {
+      onChange({ target: { value: '' } });
+      return;
+    }
+
     if (moment(minDate).diff(date, 'seconds') > 0) {
       setDateApprove(date);
       return;
