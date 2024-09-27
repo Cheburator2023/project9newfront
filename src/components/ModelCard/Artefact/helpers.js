@@ -41,7 +41,12 @@ const getActionType = ({ ARTEFACT_TYPE_DESC, IS_EDIT_FLG }, values) => {
   }
 
   if (
-    (ARTEFACT_TYPE_DESC === 'text' || ARTEFACT_TYPE_DESC === 'dropdown' || ARTEFACT_TYPE_DESC === 'multi-dropdown') &&
+    (
+      ARTEFACT_TYPE_DESC === 'text' ||
+      ARTEFACT_TYPE_DESC === 'dropdown' ||
+      ARTEFACT_TYPE_DESC === 'multi-dropdown' ||
+      ARTEFACT_TYPE_DESC === 'retro-date'
+    ) &&
     IS_EDIT_FLG === '1'
   ) {
     return ACTION_TYPES.EDIT;

@@ -53,9 +53,10 @@ const Model = () => {
   const getArtefacts = async ({ userGroups, modelArtefacts, isActiveModel }) => {
     const modelIdArtefact = getArtefactByName(modelArtefacts, 'model_id');
     const productNameArtefact = getArtefactByName(modelArtefacts, 'product_name');
-
     const modelIsUsedArtefact = getArtefactByName(modelArtefacts, 'model_is_used');
     const implementationDecisionArtefact = getArtefactByName(modelArtefacts, 'implementation_decision');
+    const modelEpic12Artefact = getArtefactByName(modelArtefacts, 'model_epic_12');
+    const modelEpic12DateArtefact = getArtefactByName(modelArtefacts, 'model_epic_12_date');
 
     const isUserHasEditPermission = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_EDIT_ARTEFACT);
 
@@ -96,6 +97,46 @@ const Model = () => {
       };
 
       modelArtefacts = [...modelArtefacts, newImplementationDecisionArtefact];
+    }
+
+    if (!modelEpic12Artefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputModelEpic12Artefact = getArtefactByName(
+        taskArtefacts.data.inputArtefacts,
+        'model_epic_12',
+      );
+
+      const newModelEpic12Artefact = {
+        ...inputModelEpic12Artefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newModelEpic12Artefact];
+    }
+
+    if (!modelEpic12DateArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputModelEpic12DateArtefact = getArtefactByName(
+        taskArtefacts.data.inputArtefacts,
+        'model_epic_12_date',
+      );
+
+      const newModelEpic12DateArtefact = {
+        ...inputModelEpic12DateArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newModelEpic12DateArtefact];
     }
 
     if (productNameArtefact && !modelIdArtefact) {
