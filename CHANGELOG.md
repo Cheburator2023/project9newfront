@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.6.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.12...v1.6.0) (2024-11-04)
+
+
+### Features
+
+* role based access control for editing ([ecae3ed](https://git.sfera.inno.local/SUMD/new-frontend/commit/ecae3ed8b636029c413780a1c4c1ed1194275ed9))
+
 ## [1.5.12](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.11...v1.5.12) (2024-09-27)
 
 
