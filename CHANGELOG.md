@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.6.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.0...v1.6.1) (2024-11-07)
+
+
+### Bug Fixes
+
+* disable user perm verification for freeze ([3c21423](https://git.sfera.inno.local/SUMD/new-frontend/commit/3c214233e120963305ef2fc4a6c93d6745834c13))
+
 # [1.6.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.12...v1.6.0) (2024-11-04)
 
 
