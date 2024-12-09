@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.6.4](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.3...v1.6.4) (2024-12-09)
+
+
+### Bug Fixes
+
+* decommissioning of the model ([aa91add](https://git.sfera.inno.local/SUMD/new-frontend/commit/aa91add333a5a24debdbfa590822cb2c856c3324))
+
 ## [1.6.3](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.2...v1.6.3) (2024-12-09)
 
 
