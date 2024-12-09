@@ -182,11 +182,12 @@ const Model = () => {
     }, []);
 
     const modelHasCorrectActiveInstance = modelActiveInstances.some((activeInstance) =>
-      INSTANCES_FOR_REMOVE_MODEL.includes(activeInstance),
+      [...INSTANCES_FOR_REMOVE_MODEL, ...NEW_INSTANCES_FOR_REMOVE_MODEL].includes(activeInstance),
     );
 
     return userHasAccess && modelHasCorrectActiveInstance;
   };
+
 
   const getLastInstance = ({ instances }) => {
     const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
