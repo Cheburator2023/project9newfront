@@ -4,13 +4,9 @@ const MODEL_ACTION_TYPES = {
   remove: 'remove',
 };
 
-const INSTANCES_FOR_REMOVE_MODEL = [
-  'monitoring',
-  'validation',
-  'fullvalidation',
-  'fast_model_process',
-  'test_preprod_transfer_prod',
-];
+const INSTANCES_FOR_REMOVE_MODEL = ['monitoring', 'validation', 'fullvalidation'];
+
+const NEW_INSTANCES_FOR_REMOVE_MODEL = ['fast_model_process', 'test_preprod_transfer_prod'];
 
 const USER_GROUPS_FOR_REMOVE_MODEL = ['ds_lead', 'mipm'];
 
@@ -24,4 +20,5 @@ export {
   USER_GROUPS_FOR_REMOVE_MODEL,
   INSTANCES_FOR_REMOVE_MODEL,
   USER_GROUPS_FOR_EDIT_ARTEFACT,
+  NEW_INSTANCES_FOR_REMOVE_MODEL,
 };
