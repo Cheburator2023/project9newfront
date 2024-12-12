@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.6.5](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.4...v1.6.5) (2024-12-12)
+
+
+### Bug Fixes
+
+* tasks lead ([0c52b47](https://git.sfera.inno.local/SUMD/new-frontend/commit/0c52b470b05986f1bd5a4d774735dce94915a858))
+
 ## [1.6.4](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.3...v1.6.4) (2024-12-09)
 
 
