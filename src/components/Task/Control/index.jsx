@@ -55,12 +55,15 @@ const TaskLeadPanel = () => {
 
   const { users, tasks } = data.lead;
 
-  const userData = users.map((item) => {
-    item.tasks = tasks.filter((t) => t.assignee === item.username);
-    item.value = item.tasks.length ? tasks.length / item.tasks.length : 0;
-    item.count = tasks.length;
-    return item;
-  });
+  const userData = users.map((item) => ({
+    ...item,
+    tasks: tasks.filter((t) => t.assignee === item.username),
+    value: tasks.filter((t) => t.assignee === item.username).length
+      ? tasks.length / tasks.filter((t) => t.assignee === item.username).length
+      : 0,
+    count: tasks.length,
+  }));
+
   const dndData = [
     {
       id: 'open',
@@ -88,3 +91,4 @@ const TaskLeadPanel = () => {
 };
 
 export default React.memo(TaskLeadPanel);
+
