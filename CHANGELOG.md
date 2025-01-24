@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.7.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.5...v1.7.0) (2025-01-24)
+
+
+### Features
+
+* **freeze:** uncomment old conde ([6d9d159](https://git.sfera.inno.local/SUMD/new-frontend/commit/6d9d159af1343831ad4bd0098a4c6e2aceec7a09))
+
 ## [1.6.5](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.4...v1.6.5) (2024-12-12)
 
 
