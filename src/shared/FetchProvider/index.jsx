@@ -72,7 +72,7 @@ const FetchProvider = (props) => {
     }).then((res) => (!json ? res.json() : res));
 
   const graphqlFetch = ({ query, vars }) => {
-    /* Middleware to verify user permissions
+    // Middleware to verify user permissions
     // TODO: Role management should work on the Shell side; this FetchProvider should be switched to Apollo hooks.
     const operationType = getGraphQLOperationType(query.toString());
     const userPermissions = getUserPermissions(props.user);
@@ -83,7 +83,7 @@ const FetchProvider = (props) => {
       console.error(errMsg);
       throw new Error(errMsg);
     }
-    */
+
 
     return client.request(query, vars);
   };
