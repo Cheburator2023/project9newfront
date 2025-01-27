@@ -49,8 +49,12 @@ const NewModelForm = ({ data, graphql }) => {
 
       if (item.require) prev.validationSchema[item.id] = prev.validationSchema[item.id].required('Обязательный');
 
-      if ([6, 7, 781].includes(item.key)) {
+      if ([7, 781].includes(item.key)) {
         prev.validationSchema[item.id] = Yup.array().required('required').min(1).max(1);
+      }
+
+      if (item.key === 6) {
+        prev.validationSchema[item.id] = Yup.array().required('required').min(1);
       }
 
       return prev;
