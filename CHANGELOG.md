@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.7.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.7.0...v1.7.1) (2025-02-07)
+
+
+### Bug Fixes
+
+* remove permissions ([afabdb9](https://git.sfera.inno.local/SUMD/new-frontend/commit/afabdb9592c6a00111bc2838877f570d30c7d3c6))
+
 # [1.7.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.5...v1.7.0) (2025-01-24)
 
 
