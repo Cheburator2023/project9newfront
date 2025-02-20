@@ -13,6 +13,7 @@ import {
   USER_GROUPS_FOR_REMOVE_MODEL,
   USER_GROUPS_FOR_EDIT_ARTEFACT,
   USER_GROUPS_FOR_ROLLBACK_MODEL,
+  NEW_INSTANCES_FOR_REMOVE_MODEL,
 } from './constants';
 
 import ModelHeader from './Header';
@@ -101,10 +102,7 @@ const Model = () => {
 
     if (!modelEpic12Artefact) {
       const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
-      const inputModelEpic12Artefact = getArtefactByName(
-        taskArtefacts.data.inputArtefacts,
-        'model_epic_12',
-      );
+      const inputModelEpic12Artefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'model_epic_12');
 
       const newModelEpic12Artefact = {
         ...inputModelEpic12Artefact,
@@ -121,10 +119,7 @@ const Model = () => {
 
     if (!modelEpic12DateArtefact) {
       const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
-      const inputModelEpic12DateArtefact = getArtefactByName(
-        taskArtefacts.data.inputArtefacts,
-        'model_epic_12_date',
-      );
+      const inputModelEpic12DateArtefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'model_epic_12_date');
 
       const newModelEpic12DateArtefact = {
         ...inputModelEpic12DateArtefact,
@@ -174,16 +169,25 @@ const Model = () => {
   const getRemoveActionStatus = ({ userGroups, instances }) => {
     const userHasAccess = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_REMOVE_MODEL);
 
-    const modelActiveInstances = instances
-      .filter(({ EFFECTIVE_TO }) => checkForDateNotSet(EFFECTIVE_TO))
-      .map(({ BPMN_KEY_DESC }) => BPMN_KEY_DESC);
+    const modelActiveInstances = instances.reduce((activeInstances, currentInstance) => {
+      if (NEW_INSTANCES_FOR_REMOVE_MODEL.includes(currentInstance.BPMN_KEY_DESC)) {
+        return [...activeInstances, currentInstance.BPMN_KEY_DESC];
+      }
+
+      if (checkForDateNotSet(currentInstance.EFFECTIVE_TO)) {
+        return [...activeInstances, currentInstance.BPMN_KEY_DESC];
+      }
+
+      return activeInstances;
+    }, []);
 
     const modelHasCorrectActiveInstance = modelActiveInstances.some((activeInstance) =>
-      INSTANCES_FOR_REMOVE_MODEL.includes(activeInstance),
+      [...INSTANCES_FOR_REMOVE_MODEL, ...NEW_INSTANCES_FOR_REMOVE_MODEL].includes(activeInstance),
     );
 
     return userHasAccess && modelHasCorrectActiveInstance;
   };
+
 
   const getLastInstance = ({ instances }) => {
     const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
@@ -256,14 +260,22 @@ const Model = () => {
           <ModelUsers data={data.card.USERS} model={data.card.MODEL_ID} tasks={data.card.TASKS} mutate={refetch} />
         )}
         {content === 'artefact' && (
-          <ModelArtefact id={data.card.ROOT_MODEL_ID} model={data.card.MODEL_ID} version={data.card.MODEL_VERSION} data={data.card.ARTEFACTS} mutate={refetch} />
+          <ModelArtefact
+            id={data.card.ROOT_MODEL_ID}
+            model={data.card.MODEL_ID}
+            version={data.card.MODEL_VERSION}
+            data={data.card.ARTEFACTS}
+            mutate={refetch}
+          />
         )}
         {content === 'bpmn' && lastInstance && (
           <ModelBpmn instance={lastInstance} model={data.card.MODEL_ID} mutate={refetch} />
         )}
         {content === 'mlflow' && <MlFLow model={data.card.MODEL_ID} />}
         {content === 'assignment' && <Assignments rootAssignments={data.card.ASSIGNMENTS} />}
-        {content === 'allocation' && <Allocation model_id={data.card.MODEL_ID} model_alias={data.card.MODEL_ALIAS} users={data.card.USERS} />}
+        {content === 'allocation' && (
+          <Allocation model_id={data.card.MODEL_ID} model_alias={data.card.MODEL_ALIAS} users={data.card.USERS} />
+        )}
       </ModelCardContext.Provider>
     </div>
   );

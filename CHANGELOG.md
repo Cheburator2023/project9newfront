@@ -1,5 +1,56 @@
 # Semantic Versioning Changelog
 
+## [1.7.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.7.0...v1.7.1) (2025-02-07)
+
+
+### Bug Fixes
+
+* remove permissions ([afabdb9](https://git.sfera.inno.local/SUMD/new-frontend/commit/afabdb9592c6a00111bc2838877f570d30c7d3c6))
+
+# [1.7.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.5...v1.7.0) (2025-01-24)
+
+
+### Features
+
+* **freeze:** uncomment old conde ([6d9d159](https://git.sfera.inno.local/SUMD/new-frontend/commit/6d9d159af1343831ad4bd0098a4c6e2aceec7a09))
+
+## [1.6.5](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.4...v1.6.5) (2024-12-12)
+
+
+### Bug Fixes
+
+* tasks lead ([0c52b47](https://git.sfera.inno.local/SUMD/new-frontend/commit/0c52b470b05986f1bd5a4d774735dce94915a858))
+
+## [1.6.4](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.3...v1.6.4) (2024-12-09)
+
+
+### Bug Fixes
+
+* decommissioning of the model ([aa91add](https://git.sfera.inno.local/SUMD/new-frontend/commit/aa91add333a5a24debdbfa590822cb2c856c3324))
+
+## [1.6.3](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.2...v1.6.3) (2024-12-09)
+
+
+### Bug Fixes
+
+* decommissioning of the model ([eada734](https://git.sfera.inno.local/SUMD/new-frontend/commit/eada734d6f2a2d09057938ec476e4b2af3f4cfc1))
+
+## [1.6.2](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.1...v1.6.2) (2024-11-29)
+
+## [1.6.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.6.0...v1.6.1) (2024-11-07)
+
+
+### Bug Fixes
+
+* disable user perm verification for freeze ([3c21423](https://git.sfera.inno.local/SUMD/new-frontend/commit/3c214233e120963305ef2fc4a6c93d6745834c13))
+
+# [1.6.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.12...v1.6.0) (2024-11-04)
+
+
+### Features
+
+* role based access control for editing ([ecae3ed](https://git.sfera.inno.local/SUMD/new-frontend/commit/ecae3ed8b636029c413780a1c4c1ed1194275ed9))
+
 ## [1.5.12](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.5.11...v1.5.12) (2024-09-27)
 
 

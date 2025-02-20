@@ -39,7 +39,7 @@ const Layout = ({ children, user, urlConfig }) => {
   }`;
   return (
     <AppConfigContext.Provider value={urlConfig}>
-      <FetchProvider>
+      <FetchProvider user={user}>
         <ThemeProvider theme={theme}>
           <MuiPickersUtilsProvider utils={MomentUtils}>
             <DndProvider backend={HTML5Backend}>
