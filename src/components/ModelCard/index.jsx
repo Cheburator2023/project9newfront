@@ -14,6 +14,7 @@ import {
   USER_GROUPS_FOR_EDIT_ARTEFACT,
   USER_GROUPS_FOR_ROLLBACK_MODEL,
   NEW_INSTANCES_FOR_REMOVE_MODEL,
+  USER_GROUPS_FOR_STOP_MODEL,
 } from './constants';
 
 import ModelHeader from './Header';
@@ -37,6 +38,7 @@ const Model = () => {
   const [artefacts, setArtefacts] = useState([]);
   const [enableRollback, setEnableRollback] = useState(false);
   const [enableRemove, setEnableRemove] = useState(false);
+  const [enableStop, setEnableStop] = useState(false);
   const [lastInstance, setLastInstance] = useState(null);
 
   const [rollbackTree, setRollbackTree] = useState([]);
@@ -188,7 +190,6 @@ const Model = () => {
     return userHasAccess && modelHasCorrectActiveInstance;
   };
 
-
   const getLastInstance = ({ instances }) => {
     const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
 
@@ -215,6 +216,8 @@ const Model = () => {
 
         const removeActionStatus = getRemoveActionStatus({ instances: INSTANCES, userGroups: user.groups });
         setEnableRemove(removeActionStatus);
+
+        setEnableStop(checkUserForAccessGroups(user.groups, USER_GROUPS_FOR_STOP_MODEL));
 
         const newLastInstance = getLastInstance({ instances: INSTANCES });
         setLastInstance(newLastInstance);
@@ -250,6 +253,7 @@ const Model = () => {
               modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
               enableRollback={enableRollback}
               enableRemove={enableRemove}
+              enableStop={enableStop}
               {...useParams()}
             />
             <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={refetch} />
