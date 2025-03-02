@@ -16,6 +16,7 @@ const ProjectMenu = ({
   card,
   enableRollback = true,
   enableRemove,
+  enableStop,
   modelActiveStatus,
 }) => {
   const classes = useStyles();
@@ -27,7 +28,9 @@ const ProjectMenu = ({
           labelId="demo-simple-select-outlined-label"
           id="demo-simple-select-outlined"
           value={value}
-          onChange={(event) => {handleChange(event.target.value)}}
+          onChange={(event) => {
+            handleChange(event.target.value);
+          }}
           inputProps={{
             className: classes.Select,
           }}
@@ -50,29 +53,33 @@ const ProjectMenu = ({
         <FormHelperText>Версия модели</FormHelperText>
       </FormControl>
       <div className={classes.grow} />
-      {modelActiveStatus ? (
-        <div>
-          {enableRollback && (
-            <Tooltip title="Откатить модель к определенному шагу">
-              <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.rollback)}>
-                <FastRewind />
-              </IconButton>
-            </Tooltip>
-          )}
-          <Tooltip title="Остановить модель">
-            <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.stop)}>
-              <Stop />
+      <div>
+        {enableRollback && (
+          <Tooltip title="Откатить модель к определенному шагу">
+            <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.rollback)}>
+              <FastRewind />
             </IconButton>
           </Tooltip>
-          {enableRemove && (
-            <Tooltip title="Вывести модель из эксплуатации">
-              <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.remove)}>
-                <Delete />
-              </IconButton>
-            </Tooltip>
-          )}
-        </div>
-      ) : null}
+        )}
+        {modelActiveStatus ? (
+          <>
+            {enableStop && (
+              <Tooltip title="Остановить модель">
+                <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.stop)}>
+                  <Stop />
+                </IconButton>
+              </Tooltip>
+            )}
+            {enableRemove && (
+              <Tooltip title="Вывести модель из эксплуатации">
+                <IconButton onClick={() => setModelAction(MODEL_ACTION_TYPES.remove)}>
+                  <Delete />
+                </IconButton>
+              </Tooltip>
+            )}
+          </>
+        ) : null}
+      </div>
     </div>
   );
 };
