@@ -25,12 +25,12 @@ const Archive = ({ MODEL_ID, handleClose }) => {
   });
 
   const handleOnChange = useCallback(
-    (cancelConfirmed) => {
+    async (cancelConfirmed) => {
       if (cancelConfirmed) {
-        cancelModel({ variables: { id: MODEL_ID } });
-      } else {
-        handleClose();
+        await cancelModel({ variables: { id: MODEL_ID } });
       }
+
+      handleClose();
     },
     [MODEL_ID, handleClose],
   );
