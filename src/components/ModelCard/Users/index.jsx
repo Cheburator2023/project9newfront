@@ -11,7 +11,7 @@ import {
   Tooltip,
 } from '@material-ui/core';
 import { Add, Delete, ExpandMore, PlaylistAdd } from '@material-ui/icons';
-import { useState, useMemo, useContext } from 'react';
+import React, { useState, useMemo, useContext } from 'react';
 
 import AddUserModal from './AddUserModal';
 
@@ -193,7 +193,7 @@ const Users = ({ data, graphql, model, tasks, mutate }) => {
   };
 
   const deleteUser = async (user) => {
-    const { __typename, ...rest } = user
+    const { __typename, ...rest } = user;
     const response = await graphql({
       query: removeUser,
       vars: {

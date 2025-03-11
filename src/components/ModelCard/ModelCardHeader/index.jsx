@@ -8,7 +8,7 @@ import useStyles from './styles';
 import { SUM_MF_PREFIX } from '../../AppLayout/Layout/constants';
 import { MODEL_ACTION_TYPES } from '../constants';
 
-const ProjectMenu = ({
+export const ModelCardHeader = ({
   setModelAction,
   data,
   id,
@@ -21,12 +21,14 @@ const ProjectMenu = ({
 }) => {
   const classes = useStyles();
   const [value, handleChange] = useState(version);
+
   return (
     <div className={classes.root}>
       <FormControl variant="filled" className={classes.form}>
         <Select
           labelId="demo-simple-select-outlined-label"
           id="demo-simple-select-outlined"
+          variant="outlined"
           value={value}
           onChange={(event) => {
             handleChange(event.target.value);
@@ -84,4 +86,3 @@ const ProjectMenu = ({
   );
 };
 
-export default ProjectMenu;

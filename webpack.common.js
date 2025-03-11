@@ -9,6 +9,8 @@ const federationConfig = require('./federation.config.json');
 
 const deps = require('./package.json').dependencies;
 
+const PUBLIC_PATH = process.env.PUBLIC_PATH || undefined;
+
 module.exports = {
   entry: {
     app: './src/index',
@@ -63,13 +65,14 @@ module.exports = {
     }),
     new HtmlWebpackPlugin({
       template: './public/index.html',
+      excludeChunks: ['sum'],
     }),
   ],
   output: {
     filename: '[name].bundle.js',
     path: path.resolve(__dirname, 'dist'),
+    publicPath: PUBLIC_PATH,
     clean: true,
-    // publicPath: '/',
   },
   resolve: {
     extensions: ['.js', '.jsx'],
@@ -98,3 +101,4 @@ module.exports = {
     ],
   },
 };
+

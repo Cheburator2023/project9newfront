@@ -1,8 +1,10 @@
+/* eslint-disable no-nested-ternary */
 import { useQuery, useLazyQuery } from '@apollo/client';
-import React, { useCallback, useState, useContext } from 'react';
+import { CircularProgress, LinearProgress } from '@material-ui/core';
+import React, { useCallback, useState, useContext, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 
-import ModelModal from './Action';
+import { ModelModal } from './Action';
 import Allocation from './Allocation';
 import ModelArtefact from './Artefact';
 import Assignments from './Assignments';
@@ -17,13 +19,12 @@ import {
   USER_GROUPS_FOR_STOP_MODEL,
 } from './constants';
 
-import ModelHeader from './Header';
-
 import { checkForDateNotSet, getArtefactByName, checkUserForAccessGroups } from './helpers';
 
-import ModelMain from './Main';
+import { ModelMain } from './Main';
 import MlFLow from './Mlflow';
 import { ModelCardContext } from './ModelCardContext';
+import { ModelCardHeader } from './ModelCardHeader';
 
 import { GET_MODEL, GET_TASK_ARTEFACTS } from './queries';
 
@@ -33,7 +34,9 @@ import ModelUsers from './Users';
 import { UserContext } from '../AppLayout/Layout/UserContext';
 
 const Model = () => {
-  const { id, version, content, card } = useParams();
+  const user = useContext(UserContext);
+  const params = useParams();
+  const { id, version, content, card } = params;
 
   const [artefacts, setArtefacts] = useState([]);
   const [enableRollback, setEnableRollback] = useState(false);
@@ -44,8 +47,6 @@ const Model = () => {
   const [rollbackTree, setRollbackTree] = useState([]);
   const [isRollbackSubmitted, setIsRollbackSubmitted] = useState(false);
   const [modelAction, setModelAction] = useState(null);
-
-  const user = useContext(UserContext);
 
   const toggleRollbackStatus = useCallback(() => {
     setIsRollbackSubmitted(!isRollbackSubmitted);
@@ -196,12 +197,18 @@ const Model = () => {
     return sortedInstances[sortedInstances.length - 1];
   };
 
-  const { data, refetch, loading } = useQuery(GET_MODEL, {
+  const {
+    data,
+    refetch: refechModel,
+    loading: loadingModel,
+  } = useQuery(GET_MODEL, {
     variables: {
       id,
       version,
       card: card ? [card] : ['initialization', 'model', 'removal'],
     },
+    fetchPolicy: 'network-only',
+    skip: !id || !version,
     onCompleted: async ({ card: { ARTEFACTS, MODELS_IS_ACTIVE_FLG, TASKS, INSTANCES } }) => {
       if (user) {
         const newArtefacts = await getArtefacts({
@@ -225,60 +232,87 @@ const Model = () => {
     },
   });
 
-  if (loading) {
-    return <div>Loading...</div>;
-  }
+  const handleRefetchModel = async () => {
+    setTimeout(() => {
+      refechModel({
+        id,
+        version,
+        card: card ? [card] : ['initialization', 'model', 'removal'],
+      });
+    }, 2000);
+  };
 
-  if (!data?.card) {
-    return <div>Модель не найдена</div>;
-  }
+  const ctx = useMemo(
+    () => ({
+      rollbackTree,
+      isRollbackSubmitted,
+      setRollbackTree,
+      toggleRollbackStatus,
+    }),
+    [rollbackTree, isRollbackSubmitted],
+  );
 
-  // Render
   return (
     <div>
-      <ModelCardContext.Provider
-        value={{
-          rollbackTree,
-          isRollbackSubmitted,
-          setRollbackTree,
-          toggleRollbackStatus,
-        }}
-      >
-        <ModelModal modelAction={modelAction} setModelAction={setModelAction} data={data} />
-        {content !== 'allocation' && (
+      <ModelCardContext.Provider value={ctx}>
+        {loadingModel ? (
+          <CircularProgress />
+        ) : !data?.card ? (
+          <div>Модель не найдена</div>
+        ) : (
           <>
-            <ModelHeader
+            <ModelModal
+              modelAction={modelAction}
               setModelAction={setModelAction}
-              data={data.card.VERSIONS || []}
-              modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
-              enableRollback={enableRollback}
-              enableRemove={enableRemove}
-              enableStop={enableStop}
-              {...useParams()}
+              data={data}
+              onSuccess={handleRefetchModel}
             />
-            <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={refetch} />
+
+            {loadingModel && <LinearProgress style={{ marginTop: 8 }} />}
+
+            {content !== 'allocation' && (
+              <>
+                <ModelCardHeader
+                  setModelAction={setModelAction}
+                  data={data.card.VERSIONS || []}
+                  modelActiveStatus={data.card.MODELS_IS_ACTIVE_FLG}
+                  enableRollback={enableRollback}
+                  enableRemove={enableRemove}
+                  enableStop={enableStop}
+                  {...params}
+                />
+                <ModelTask data={data.card.TASKS || []} modelId={data.card.MODEL_ID} mutate={handleRefetchModel} />
+              </>
+            )}
+            {(content === 'main' || !content) && (
+              <ModelMain data={data.card} artefacts={artefacts} mutate={handleRefetchModel} />
+            )}
+            {content === 'users' && (
+              <ModelUsers
+                data={data.card.USERS}
+                model={data.card.MODEL_ID}
+                tasks={data.card.TASKS}
+                mutate={handleRefetchModel}
+              />
+            )}
+            {content === 'artefact' && (
+              <ModelArtefact
+                id={data.card.ROOT_MODEL_ID}
+                model={data.card.MODEL_ID}
+                version={data.card.MODEL_VERSION}
+                data={data.card.ARTEFACTS}
+                mutate={handleRefetchModel}
+              />
+            )}
+            {content === 'bpmn' && lastInstance && (
+              <ModelBpmn instance={lastInstance} model={data.card.MODEL_ID} mutate={handleRefetchModel} />
+            )}
+            {content === 'mlflow' && <MlFLow model={data.card.MODEL_ID} />}
+            {content === 'assignment' && <Assignments rootAssignments={data.card.ASSIGNMENTS} />}
+            {content === 'allocation' && (
+              <Allocation model_id={data.card.MODEL_ID} model_alias={data.card.MODEL_ALIAS} users={data.card.USERS} />
+            )}
           </>
-        )}
-        {(content === 'main' || !content) && <ModelMain data={data.card} artefacts={artefacts} mutate={refetch} />}
-        {content === 'users' && (
-          <ModelUsers data={data.card.USERS} model={data.card.MODEL_ID} tasks={data.card.TASKS} mutate={refetch} />
-        )}
-        {content === 'artefact' && (
-          <ModelArtefact
-            id={data.card.ROOT_MODEL_ID}
-            model={data.card.MODEL_ID}
-            version={data.card.MODEL_VERSION}
-            data={data.card.ARTEFACTS}
-            mutate={refetch}
-          />
-        )}
-        {content === 'bpmn' && lastInstance && (
-          <ModelBpmn instance={lastInstance} model={data.card.MODEL_ID} mutate={refetch} />
-        )}
-        {content === 'mlflow' && <MlFLow model={data.card.MODEL_ID} />}
-        {content === 'assignment' && <Assignments rootAssignments={data.card.ASSIGNMENTS} />}
-        {content === 'allocation' && (
-          <Allocation model_id={data.card.MODEL_ID} model_alias={data.card.MODEL_ALIAS} users={data.card.USERS} />
         )}
       </ModelCardContext.Provider>
     </div>

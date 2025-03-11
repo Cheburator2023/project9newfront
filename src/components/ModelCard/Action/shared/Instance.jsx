@@ -19,7 +19,7 @@ export const Instance = ({ inst, onClose, header }) => {
   });
 
   if (loading) {
-    return <div>Loading ...</div>;
+    return <div>Загрузка ...</div>;
   }
 
   return (
@@ -28,10 +28,10 @@ export const Instance = ({ inst, onClose, header }) => {
         <div style={{ width: `calc(100vw - 100px)`, display: 'flex' }}>
           <div style={{ width: '100%' }}>
             <Bpmn
-              {...data.bpmn}
+              {...data?.bpmn}
               bpmnId="bpmn-cancel"
               setOpen={(d) => {
-                setOpen({ id: d.taskId });
+                setOpen({ id: d?.taskId });
               }}
             />
           </div>
@@ -47,3 +47,4 @@ export const Instance = ({ inst, onClose, header }) => {
     </div>
   );
 };
+

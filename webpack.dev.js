@@ -17,6 +17,18 @@ module.exports = merge(common, {
       directory: path.join(__dirname, 'dist'),
     },
     port: 8002,
-    historyApiFallback: true,
+    historyApiFallback: { disableDotRule: true },
+    hot: true,
+    allowedHosts: ['all'],
+    // proxy: [
+    //   {
+    //     context: ['/auth'],
+    //     pathRewrite: { '^/auth': '' },
+    //     target: 'https://keycloak-sumcore.dvsumd-kbc004lk.apps.innodev.local',
+    //     secure: false,
+    //     changeOrigin: true,
+    //   },
+    // ],
   },
 });
+
