@@ -34,12 +34,12 @@ export const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose, onSucce
   });
 
   const handleOnChange = useCallback(
-    (removeConfirmed) => {
+    async (removeConfirmed) => {
       if (removeConfirmed) {
         removeModel({ variables: { id: MODEL_ID } });
-      } else {
-        handleClose();
       }
+
+      await handleClose();
     },
     [MODEL_ID, handleClose],
   );

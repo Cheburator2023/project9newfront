@@ -17,6 +17,8 @@ import {
   USER_GROUPS_FOR_ROLLBACK_MODEL,
   NEW_INSTANCES_FOR_REMOVE_MODEL,
   USER_GROUPS_FOR_STOP_MODEL,
+  MODEL_STATUSES_FOR_REMOVE_MODEL,
+  MODEL_SUSPEND_STAGE_NAMES,
 } from './constants';
 
 import { checkForDateNotSet, getArtefactByName, checkUserForAccessGroups } from './helpers';
@@ -53,6 +55,42 @@ const Model = () => {
   }, [isRollbackSubmitted]);
 
   const [loadTaskArtefacts] = useLazyQuery(GET_TASK_ARTEFACTS);
+
+  const {
+    data,
+    refetch: refechModel,
+    loading: loadingModel,
+  } = useQuery(GET_MODEL, {
+    variables: {
+      id,
+      version,
+      card: card ? [card] : ['initialization', 'model', 'removal'],
+    },
+    fetchPolicy: 'network-only',
+    skip: !id || !version,
+    onCompleted: async ({ card: { ARTEFACTS, MODELS_IS_ACTIVE_FLG, TASKS, INSTANCES } }) => {
+      if (user) {
+        const newArtefacts = await getArtefacts({
+          userGroups: user.groups,
+          modelArtefacts: ARTEFACTS,
+          isActiveModel: MODELS_IS_ACTIVE_FLG,
+        });
+        setArtefacts(newArtefacts);
+
+        const rollbackActionStatus = getRollbackActionStatus({ tasks: TASKS, userGroups: user.groups });
+        setEnableRollback(rollbackActionStatus);
+
+        const removeActionStatus = getRemoveActionStatus({ instances: INSTANCES, userGroups: user.groups });
+        setEnableRemove(removeActionStatus);
+
+        const stopActionStatus = getStopActionStatus({ instances: INSTANCES, userGroups: user.groups });
+        setEnableStop(stopActionStatus);
+
+        const newLastInstance = getLastInstance({ instances: INSTANCES });
+        setLastInstance(newLastInstance);
+      }
+    },
+  });
 
   const getArtefacts = async ({ userGroups, modelArtefacts, isActiveModel }) => {
     const modelIdArtefact = getArtefactByName(modelArtefacts, 'model_id');
@@ -188,49 +226,28 @@ const Model = () => {
       [...INSTANCES_FOR_REMOVE_MODEL, ...NEW_INSTANCES_FOR_REMOVE_MODEL].includes(activeInstance),
     );
 
-    return userHasAccess && modelHasCorrectActiveInstance;
+    const modelHasCorrectStatus = MODEL_STATUSES_FOR_REMOVE_MODEL.some((status) => data.card.STATUS === status);
+
+    const isRemoveModelAlreadyRunning = MODEL_SUSPEND_STAGE_NAMES.some(
+      (stageName) => data.card.BUSINESS_STATUS === stageName,
+    );
+
+    return userHasAccess && !isRemoveModelAlreadyRunning && (modelHasCorrectActiveInstance || modelHasCorrectStatus);
   };
 
+  const getStopActionStatus = ({ userGroups, instances }) => {
+    const userHasAccess = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_STOP_MODEL);
+    const isStopModelAlreadyRunning = MODEL_SUSPEND_STAGE_NAMES.some(
+      (stageName) => data.card.BUSINESS_STATUS === stageName,
+    );
+
+    return userHasAccess && !isStopModelAlreadyRunning;
+  };
   const getLastInstance = ({ instances }) => {
     const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
 
     return sortedInstances[sortedInstances.length - 1];
   };
-
-  const {
-    data,
-    refetch: refechModel,
-    loading: loadingModel,
-  } = useQuery(GET_MODEL, {
-    variables: {
-      id,
-      version,
-      card: card ? [card] : ['initialization', 'model', 'removal'],
-    },
-    fetchPolicy: 'network-only',
-    skip: !id || !version,
-    onCompleted: async ({ card: { ARTEFACTS, MODELS_IS_ACTIVE_FLG, TASKS, INSTANCES } }) => {
-      if (user) {
-        const newArtefacts = await getArtefacts({
-          userGroups: user.groups,
-          modelArtefacts: ARTEFACTS,
-          isActiveModel: MODELS_IS_ACTIVE_FLG,
-        });
-        setArtefacts(newArtefacts);
-
-        const rollbackActionStatus = getRollbackActionStatus({ tasks: TASKS, userGroups: user.groups });
-        setEnableRollback(rollbackActionStatus);
-
-        const removeActionStatus = getRemoveActionStatus({ instances: INSTANCES, userGroups: user.groups });
-        setEnableRemove(removeActionStatus);
-
-        setEnableStop(checkUserForAccessGroups(user.groups, USER_GROUPS_FOR_STOP_MODEL));
-
-        const newLastInstance = getLastInstance({ instances: INSTANCES });
-        setLastInstance(newLastInstance);
-      }
-    },
-  });
 
   const handleRefetchModel = async () => {
     setTimeout(() => {
