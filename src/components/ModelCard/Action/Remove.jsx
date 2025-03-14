@@ -8,8 +8,9 @@ import { Confirmation, Instance } from './shared';
 
 const removeInstanceKey = 'removal';
 
-const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose }) => {
+export const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose, onSuccess }) => {
   const [instance, setInstance] = useState();
+  const [showError, setShowError] = useState();
 
   const { loading, refetch: refetchBpmnInstances } = useQuery(GET_BPMN_INSTANCES_BY_KEY, {
     variables: { modelId: MODEL_ID, key: removeInstanceKey },
@@ -20,17 +21,25 @@ const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose }) => {
     },
   });
 
-  const [removeModel] = useMutation(REMOVE_MODEL, {
-    onCompleted: () => refetchBpmnInstances(),
+  const [removeModel, { loading: removeInProgress }] = useMutation(REMOVE_MODEL, {
+    onCompleted: async () => {
+      setShowError(false);
+      await refetchBpmnInstances();
+      await onSuccess();
+      handleClose();
+    },
+    onError: () => {
+      setShowError(true);
+    },
   });
 
   const handleOnChange = useCallback(
-    (removeConfirmed) => {
+    async (removeConfirmed) => {
       if (removeConfirmed) {
         removeModel({ variables: { id: MODEL_ID } });
-      } else {
-        handleClose();
       }
+
+      await handleClose();
     },
     [MODEL_ID, handleClose],
   );
@@ -38,7 +47,7 @@ const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose }) => {
   const isActualModel = useMemo(() => VERSIONS.length === MODEL_VERSION, [MODEL_VERSION, VERSIONS]);
 
   if (loading) {
-    return <div>Loading ...</div>;
+    return <div>Загрузка ...</div>;
   }
 
   if (instance) {
@@ -50,8 +59,10 @@ const Remove = ({ MODEL_ID, MODEL_VERSION, VERSIONS, handleClose }) => {
       onChange={handleOnChange}
       warningMessage={isActualModel ? 'Вывод актуальной версии модели' : null}
       confirmMessage="Вы хотите вывести модель из эксплуатации?"
+      loading={removeInProgress}
+      error={showError}
+      setError={setShowError}
     />
   );
 };
 
-export default Remove;

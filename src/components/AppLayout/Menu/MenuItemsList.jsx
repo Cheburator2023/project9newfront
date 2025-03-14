@@ -75,7 +75,7 @@ const MenuItemsList = ({ items = [] }) => {
 
   return (
     <List component="div">
-      {items.map((item) => {
+      {items.map((item, idx) => {
         const itemProps = {
           component: item.component || Link,
           [item.component ? 'href' : 'to']: `${SUM_MF_PREFIX}${item.to}`,
@@ -89,6 +89,7 @@ const MenuItemsList = ({ items = [] }) => {
           <ListItem
             {...itemProps}
             button
+            key={idx}
             selected={selected}
             classes={{
               root: classes.root,
@@ -112,3 +113,4 @@ const MenuItemsList = ({ items = [] }) => {
 };
 
 export default MenuItemsList;
+

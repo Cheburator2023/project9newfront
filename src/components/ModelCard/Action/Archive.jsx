@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from '@apollo/client';
+import { CircularProgress } from '@material-ui/core';
 import React, { useCallback, useState } from 'react';
 
 import { CANCEL_MODEL } from './mutations';
@@ -8,8 +9,9 @@ import { Confirmation, Instance } from './shared';
 
 const cancelInstanceKey = 'cancel';
 
-const Archive = ({ MODEL_ID, handleClose }) => {
+export const Archive = ({ MODEL_ID, handleClose, onSuccess }) => {
   const [instance, setInstance] = useState();
+  const [showError, setShowError] = useState();
 
   const { loading, refetch: refetchBpmnInstances } = useQuery(GET_BPMN_INSTANCES_BY_KEY, {
     variables: { modelId: MODEL_ID, key: cancelInstanceKey },
@@ -20,30 +22,49 @@ const Archive = ({ MODEL_ID, handleClose }) => {
     },
   });
 
-  const [cancelModel] = useMutation(CANCEL_MODEL, {
-    onCompleted: () => refetchBpmnInstances(),
+  const [cancelModel, { loading: cancelInProgress }] = useMutation(CANCEL_MODEL, {
+    onCompleted: async () => {
+      setShowError(false);
+      await refetchBpmnInstances();
+      await onSuccess();
+      handleClose();
+    },
+    onError: () => {
+      setShowError(true);
+    },
   });
 
   const handleOnChange = useCallback(
-    (cancelConfirmed) => {
+    async (cancelConfirmed) => {
       if (cancelConfirmed) {
-        cancelModel({ variables: { id: MODEL_ID } });
-      } else {
-        handleClose();
+        await cancelModel({ variables: { id: MODEL_ID } });
       }
+
+      handleClose();
     },
     [MODEL_ID, handleClose],
   );
 
   if (loading) {
-    return <div>Loading ...</div>;
+    return (
+      <div>
+        <CircularProgress />
+      </div>
+    );
   }
 
   if (instance) {
     return <Instance onClose={handleClose} header="Отмена разработки модели" inst={instance} />;
   }
 
-  return <Confirmation onChange={handleOnChange} confirmMessage="Вы хотите остановить модель?" />;
+  return (
+    <Confirmation
+      onChange={handleOnChange}
+      loading={cancelInProgress}
+      confirmMessage="Вы хотите остановить модель?"
+      error={showError}
+      setError={setShowError}
+    />
+  );
 };
 
-export default Archive;
