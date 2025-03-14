@@ -62,5 +62,5 @@ autoscaling:
 
 env:
   UI_BACKEND_URL: https://backend-ds1-lpad01-sumd-system.apps.ds1-lpad01.corp.dev.vtb
-  KEYCLOAK_URL: https://10.226.8.8:7001
+  KEYCLOAK_URL: ''
   KABVAL_URL: https://validation-web-ds1-lpad01-sumd-system.apps.ds1-lpad01.corp.dev.vtb

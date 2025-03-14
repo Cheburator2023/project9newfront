@@ -47,7 +47,7 @@ const Allocation = ({ model_id, users, model_alias }) => {
       if (!users.length) {
         return false
       }
-      const allowedGroups = ['ds_lead', 'business_customer']
+      const allowedGroups = ['ds_lead']
       const index = users.findIndex(user => user.username === currentUser.preferred_username && allowedGroups.includes(user.role))
 
       return index !== -1
