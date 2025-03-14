@@ -186,11 +186,13 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       }));
 
       if (updatedFiles.length) {
-        const uploadStatus = await uploadFiles(updatedFiles);
-        updatedData = updatedData.map((data) => ({
-          ...data,
-          ARTIFACT_LINK: uploadStatus.find(item => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`).path
-        }));
+        const uploadStatus = await uploadFiles(updatedFiles)
+        updatedData = updatedData.map((data) => {
+          const file = uploadStatus.find(item => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`)
+          return file
+            ? { ...data, ARTIFACT_LINK: file.path }
+            : data
+        })
       }
 
       await updateModelUsageConfirmation({
