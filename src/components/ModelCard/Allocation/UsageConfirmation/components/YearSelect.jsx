@@ -1,6 +1,7 @@
 import { FormControl, MenuItem, Select } from "@material-ui/core";
 import { makeStyles } from '@material-ui/core/styles';
 import React, { useEffect, useState } from "react";
+import { getNow } from "../utils"
 
 const useStyles = makeStyles(() => ({
   root: {
@@ -9,7 +10,7 @@ const useStyles = makeStyles(() => ({
 }));
 
 const YearSelect = ({ years, onChange }) => {
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [year, setYear] = useState(getNow().getFullYear());
 
   const classes = useStyles();
 

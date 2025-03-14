@@ -3,7 +3,7 @@ import { IconButton, InputAdornment, OutlinedInput } from "@material-ui/core";
 import DateRange from "@material-ui/icons/DateRange";
 import { DatePicker } from "../../../../../shared/Form/Input/Datepicker";
 import { makeStyles } from "@material-ui/core/styles";
-import { getStartOfQuarter, getEndOfQuarter } from "../utils"
+import { getStartOfQuarter, getEndOfQuarter, convertToDateString, getNow } from "../utils"
 
 const useStyles = makeStyles(() => ({
   outlinedInput: {
@@ -27,18 +27,18 @@ const useStyles = makeStyles(() => ({
   },
 }));
 
-const DateInput = ({ confirmation_date, quarter, disabled, onChange }) => {
+const DateInput = ({ confirmation_date, year, quarter, disabled, onChange }) => {
   const [date, setDate] = useState();
 
   useEffect(() => {
     if (date) {
-      onChange(date)
+      onChange(convertToDateString(date))
     }
   }, [date])
 
   const getMaxDate = (quarter, year) => {
     const endOfQuarter = getEndOfQuarter(quarter, year)
-    const currentDate = new Date();
+    const currentDate = getNow();
 
     return endOfQuarter > currentDate ? currentDate : endOfQuarter
   }
@@ -76,8 +76,8 @@ const DateInput = ({ confirmation_date, quarter, disabled, onChange }) => {
   return (
     <DatePicker disabled={ disabled }
                 showIcon
-                minDate={ getStartOfQuarter(quarter, new Date().getFullYear()) }
-                maxDate={ getMaxDate(quarter, new Date().getFullYear()) }
+                minDate={ getStartOfQuarter(quarter, year) }
+                maxDate={ getMaxDate(quarter, year) }
                 selected={ confirmation_date ? Date.parse(confirmation_date) : confirmation_date }
                 customInput={ <CustomInput/> }
                 onChange={ setDate }/>

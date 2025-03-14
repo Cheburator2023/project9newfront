@@ -28,7 +28,7 @@ import YearSelect from "./components/YearSelect";
 import { UPDATE_USAGE_CONFIRMATION } from './mutations';
 import { GET_USAGE_CONFIRMATION } from './queries';
 import { styles as useStyles } from './styles';
-import { prepareData, canEdit, prepareFormData } from "./utils"
+import { prepareData, canEdit, prepareFormData, getNow } from "./utils"
 
 import { withFetch } from "../../../../shared/FetchProvider";
 
@@ -36,7 +36,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
   const [initialState, setInitialState] = useState();
   const [state, setState] = useState();
   const [files, setFiles] = useState([]);
-  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+  const [selectedYear, setSelectedYear] = useState(getNow().getFullYear());
   const [historyData, setHistoryData] = useState(null);
   const [isUpdated, setIsUpdated] = useState(false);
   const [isReadyToSave, setIsReadyToSave] = useState(false);
@@ -72,14 +72,33 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
     if (hasChanges) {
       setIsSaved(false);
 
-      const readyToSave = Object.keys(state).some(year =>
-        Object.keys(state[year]).some(quarter =>
-            state[year][quarter].CONFIRMATION_DATE && (
-              !state[year][quarter].CONFIRMED ||
-              state[year][quarter].ARTIFACT_LINK !== initialState[year][quarter].ARTIFACT_LINK
-            )
-        )
-      );
+      const readyToSave = (() => {
+        let hasActiveQuarter = false;
+        let hasErrors = false;
+
+        Object.keys(state).forEach(year => {
+          Object.keys(state[year]).forEach(quarter => {
+            const item = state[year][quarter];
+
+            const hasAnyValue = item.CONFIRMATION_DATE || item.CONFIRMED || item.ARTIFACT_LINK;
+
+            if (hasAnyValue) {
+              hasActiveQuarter = true;
+
+              if (!item.CONFIRMATION_DATE) {
+                hasErrors = true;
+              }
+
+              if (item.CONFIRMED && !item.ARTIFACT_LINK) {
+                hasErrors = true;
+              }
+            }
+          });
+        });
+
+        return hasActiveQuarter && !hasErrors;
+      })();
+
       setIsReadyToSave(readyToSave);
     } else {
       setIsReadyToSave(false);
@@ -167,11 +186,13 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       }));
 
       if (updatedFiles.length) {
-        const uploadStatus = await uploadFiles(updatedFiles);
-        updatedData = updatedData.map((data) => ({
-          ...data,
-          ARTIFACT_LINK: uploadStatus.find(item => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`).path
-        }));
+        const uploadStatus = await uploadFiles(updatedFiles)
+        updatedData = updatedData.map((data) => {
+          const file = uploadStatus.find(item => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`)
+          return file
+            ? { ...data, ARTIFACT_LINK: file.path }
+            : data
+        })
       }
 
       await updateModelUsageConfirmation({
@@ -288,6 +309,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                     </TableCell>
                     <TableCell component="div">
                       <DateInput
+                        year={ selectedYear }
                         quarter={ itemQuarter }
                         disabled={ disabledDate }
                         confirmation_date={ current.CONFIRMATION_DATE }
@@ -342,6 +364,8 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                         type="file"
                         style={ { display: 'none' } }
                         onChange={ (e) => {
+                          if (!e.target.files.length) return;
+
                           const file = {
                             payload: e.target.files[0],
                             id: `${ selectedYear }.${ itemQuarter }`
