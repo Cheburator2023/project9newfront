@@ -1,5 +1,18 @@
 # Semantic Versioning Changelog
 
+# [1.8.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.7.1...v1.8.0) (2025-03-14)
+
+
+### Bug Fixes
+
+* enable editing previous quarter in previous year ([485d0b4](https://git.sfera.inno.local/SUMD/new-frontend/commit/485d0b4f5e6936f3f2260a4ffa8acfa8d6582c5b))
+* set artifact_link only if file was successfully uploaded ([8879d57](https://git.sfera.inno.local/SUMD/new-frontend/commit/8879d576cc3f98cd799a042f308c88d117733efe))
+
+
+### Features
+
+* **helm:** up version ([f2e20e4](https://git.sfera.inno.local/SUMD/new-frontend/commit/f2e20e4bb63afcfb89fc9d91f10a3008ee15427c))
+
 ## [1.7.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.7.0...v1.7.1) (2025-02-07)
 
 
