@@ -10,7 +10,7 @@ import Meta from '../Meta';
 
 const filterMain = (item) => item.IS_MAIN_INFO_FLG;
 
-const ModelMain = ({ data, artefacts, id, version, mutate }) => (
+export const ModelMain = ({ data, artefacts, id, version, mutate }) => (
   <div>
     <Grid container spacing={4}>
       <Grid item sm={12} md={12} xs={12}>
@@ -37,5 +37,3 @@ const ModelMain = ({ data, artefacts, id, version, mutate }) => (
     </Grid>
   </div>
 );
-
-export default ModelMain;
