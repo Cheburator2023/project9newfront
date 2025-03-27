@@ -4,6 +4,7 @@ FROM docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-frontned:v1.0
 #ARG NPM_EMAIL
 #ARG NPM_AUTH
 #
+#
 #WORKDIR /usr/src/app
 #RUN cp -r /node_modules /usr/src/app/node_modules
 #COPY package.json ./
