@@ -1,5 +1,19 @@
 # Semantic Versioning Changelog
 
+# [1.9.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.8.0...v1.9.0) (2025-03-27)
+
+
+### Bug Fixes
+
+* **dockerfile:** up verion ([5296887](https://git.sfera.inno.local/SUMD/new-frontend/commit/5296887b8fce3b4596b16c6aeafeb6a222fd2c3d))
+* model card modal req states added / some logic refactored, critical errors fixed ([bdad9dc](https://git.sfera.inno.local/SUMD/new-frontend/commit/bdad9dcdf4dc1a5325ad80d78d482daa1940b48a))
+
+
+### Features
+
+* add suspend ([1a97996](https://git.sfera.inno.local/SUMD/new-frontend/commit/1a97996f396d5f6079695ab13255f1f591809f81))
+* add suspend feature ([a77ef82](https://git.sfera.inno.local/SUMD/new-frontend/commit/a77ef82c1065b4ad3944965a4a0434eb4dd56185))
+
 # [1.8.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.7.1...v1.8.0) (2025-03-14)
 
 
