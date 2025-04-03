@@ -17,8 +17,7 @@ const prepareData = (data) => {
   const yearMap = {};
   const now = getNow();
   const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth();
-  const currentQuarter = Math.ceil((currentMonth + 1) / 3);
+  const prevYear = currentYear - 1;
 
   yearMap[currentYear] = [{}, {}, {}, {}];
 
@@ -29,14 +28,8 @@ const prepareData = (data) => {
     yearMap[year][quarterIndex] = item;
   });
 
-  const prevQuarter = currentQuarter === 1 ? 4 : currentQuarter - 1;
-  const prevYear = currentQuarter === 1 ? currentYear - 1 : currentYear;
-
-  if (!yearMap[prevYear]) {
-    const prevQuarterEnd = getEndOfQuarter(prevQuarter, prevYear);
-    const editLimitDate = new Date(prevQuarterEnd);
-    editLimitDate.setMonth(editLimitDate.getMonth() + QUARTER_EDIT_PERIOD_MONTHS);
-    if (now <= editLimitDate) yearMap[prevYear] = [{}, {}, {}, {}];
+  if (!yearMap[prevYear] && canEdit(4, prevYear)) {
+    yearMap[prevYear] = [{}, {}, {}, {}];
   }
 
   const result = {};
