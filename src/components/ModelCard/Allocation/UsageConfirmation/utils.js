@@ -1,4 +1,5 @@
 const QUARTER_EDIT_PERIOD_MONTHS = 3;
+const QUARTER_EDIT_PERIOD_DAYS = 13;
 const MOCKED_DATE = null;
 
 /**
@@ -66,10 +67,8 @@ const isWeekend = (date) => [0, 6].includes(date.getDay());
  * @param {number} year - Full year (e.g., 2023).
  * @returns {Date}
  */
-const getEndOfQuarter = (quarter, year) => {
-  const dates = [new Date(year, 2, 31), new Date(year, 5, 30), new Date(year, 8, 30), new Date(year, 11, 31)];
-  return dates[quarter - 1];
-};
+const getEndOfQuarter = (quarter, year) =>
+  new Date(year, quarter * 3, 0, 23, 59, 59, 999);
 
 /**
  * Returns the start date of a given quarter and year.
@@ -77,10 +76,8 @@ const getEndOfQuarter = (quarter, year) => {
  * @param {number} year - Full year (e.g., 2023).
  * @returns {Date}
  */
-const getStartOfQuarter = (quarter, year) => {
-  const dates = [new Date(year, 0, 1), new Date(year, 3, 1), new Date(year, 6, 1), new Date(year, 9, 1)];
-  return dates[quarter - 1];
-};
+const getStartOfQuarter = (quarter, year) =>
+  new Date(year, (quarter - 1) * 3, 1, 0, 0, 0, 0);
 
 /**
  * Counts working (non-weekend) days between two dates.
@@ -99,33 +96,48 @@ const countWorkingDays = (startDate, endDate) => {
 };
 
 /**
+ * Adds a specified number of months and days to a given date.
+ * Safely adjusts for month overflows and varying month lengths.
+ *
+ * @param {Date} date - The base date to modify.
+ * @param {number} months - Number of months to add.
+ * @param {number} days - Number of days to add.
+ * @returns {Date} A new Date object with the added time.
+ */
+const addMonthsAndDays = (date, months, days) => {
+  const base = new Date(date.getTime());
+  const targetMonth = base.getMonth() + months;
+  const targetYear = base.getFullYear() + Math.floor(targetMonth / 12);
+  const newMonth = targetMonth % 12;
+  const currentDay = base.getDate();
+  const daysInTargetMonth = new Date(targetYear, newMonth + 1, 0).getDate();
+  const day = Math.min(currentDay, daysInTargetMonth);
+  const shiftedDate = new Date(targetYear, newMonth, day, base.getHours(), base.getMinutes(), base.getSeconds(), base.getMilliseconds());
+  shiftedDate.setTime(shiftedDate.getTime() + days * 24 * 60 * 60 * 1000);
+  return shiftedDate;
+};
+
+/**
  * Determines whether the specified quarter and year can be edited.
  * @param {number} quarter - Quarter number (1-4).
  * @param {number} [year=getNow().getFullYear()] - Year to check.
  * @returns {boolean}
  */
-const canEdit = (quarter, year = getNow().getFullYear()) => {
-  if (quarter < 1 || quarter > 4) throw new Error('Quarter must be between 1 and 4');
-  const now = getNow();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth();
-  const currentQuarter = Math.ceil((currentMonth + 1) / 3);
+const canEdit = (quarter, year = new Date().getFullYear()) => {
+  if (quarter < 1 || quarter > 4) {
+    throw new Error('Quarter must be between 1 and 4');
+  }
 
+  const now = new Date();
   const startOfQuarter = getStartOfQuarter(quarter, year);
   const endOfQuarter = getEndOfQuarter(quarter, year);
 
-  if (now >= startOfQuarter && now <= endOfQuarter) return true;
+  if (now < startOfQuarter) return false;
+  if (now <= endOfQuarter) return true;
 
-  const prevQuarter = currentQuarter === 1 ? 4 : currentQuarter - 1;
-  const prevYear = currentQuarter === 1 ? currentYear - 1 : currentYear;
-  if (quarter === prevQuarter && year === prevYear) {
-    const prevQuarterEnd = getEndOfQuarter(prevQuarter, prevYear);
-    const editLimitDate = new Date(prevQuarterEnd);
-    editLimitDate.setMonth(editLimitDate.getMonth() + QUARTER_EDIT_PERIOD_MONTHS);
-    return now <= editLimitDate;
-  }
+  const gracePeriodEnd = addMonthsAndDays(endOfQuarter, QUARTER_EDIT_PERIOD_MONTHS, QUARTER_EDIT_PERIOD_DAYS);
 
-  return false;
+  return now <= gracePeriodEnd;
 };
 
 /**
@@ -166,6 +178,5 @@ export {
   getStartOfQuarter,
   getEndOfQuarter,
   prepareFormData,
-  convertToDateString,
-  QUARTER_EDIT_PERIOD_MONTHS
+  convertToDateString
 };
