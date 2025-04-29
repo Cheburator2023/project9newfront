@@ -16,7 +16,9 @@ export const col2 = [
   'status',
   'create_date',
   'update_date',
+  'general_model_id',
   'model_id',
   'deployment_id',
   'model_creator',
+  'model_repo_is_created',
 ];

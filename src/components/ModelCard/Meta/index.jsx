@@ -113,6 +113,9 @@ const MetaModel = ({ data, model, mutate }) => {
           case 'create_date':
             value = data[item.toUpperCase()]?.dateFormatted;
             break;
+          case 'model_repo_is_created':
+            value = data[item.toUpperCase()] ? 'Да' : 'Нет';
+            break;
           default:
             value = data[item.toUpperCase()];
         }
