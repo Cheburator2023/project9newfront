@@ -14,6 +14,8 @@ const GET_MODEL = gql`
       VERSIONS
       STATUS
       BUSINESS_STATUS
+      GENERAL_MODEL_ID
+      MODEL_REPO_IS_CREATED
       CREATE_DATE {
         dateFormatted
         timestampt

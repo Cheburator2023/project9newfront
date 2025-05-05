@@ -1,5 +1,13 @@
 # Semantic Versioning Changelog
 
+## [1.9.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.0...v1.9.1) (2025-04-03)
+
+
+### Bug Fixes
+
+* editing previous quarter in previous year ([76a1917](https://git.sfera.inno.local/SUMD/new-frontend/commit/76a1917daecf9f2baa6c2840614bd9a3f144becf))
+* editing previous quarter in previous year ([8e3ec0c](https://git.sfera.inno.local/SUMD/new-frontend/commit/8e3ec0cbeb496b1b3faf09fdc1d7dde264e1b91c))
+
 # [1.9.0](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.8.0...v1.9.0) (2025-03-27)
 
 
