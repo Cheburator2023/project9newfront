@@ -81,10 +81,12 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
         Object.keys(state).forEach((year) => {
           Object.keys(state[year]).forEach((quarter) => {
             const item = state[year][quarter]
+            console.log('🐸 Pepe said >> Object.keys >> item:', item)
 
             const hasAnyValue = item.CONFIRMATION_DATE || item.CONFIRMED || item.ARTIFACT_LINK
 
-            const hasDateDisabled = !editable || !canEdit(quarter, year) || Boolean(item.CONFIRMATION_DATE)
+            const hasDateDisabled = !editable || !canEdit(quarter, year) || Boolean(item?.CONFIRMATION_DATE)
+            console.log('🐸 Pepe said >> Object.keys >> hasDateDisabled:', hasDateDisabled)
 
             if (hasAnyValue) {
               hasActiveQuarter = true
@@ -424,7 +426,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
                               padding: `4px`,
                             }}
                           >
-                            <AttachFileIcon color={needsActiveArtifact && 'error'} />
+                            <AttachFileIcon color={needsActiveArtifact ? 'error' : 'inherit'} />
                           </IconButton>
                         </label>
                       </Tooltip>
