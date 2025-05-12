@@ -1,5 +1,14 @@
 # Semantic Versioning Changelog
 
+## [1.9.2](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.1...v1.9.2) (2025-05-12)
+
+
+### Bug Fixes
+
+* alloc old artifacts save btn logic altered ([74324b6](https://git.sfera.inno.local/SUMD/new-frontend/commit/74324b6c936e8aa90833ac29442aef7e5fc75e6d))
+* alloc old artifacts save btn logic altered v2 ([a856575](https://git.sfera.inno.local/SUMD/new-frontend/commit/a856575f2e895e3a5bae3cde2ce3ce2c8131b179))
+* alloc old artifacts save btn logic altered v3 ([25296d3](https://git.sfera.inno.local/SUMD/new-frontend/commit/25296d347b764bf502ca5991a8a5f1ca8387510a))
+
 ## [1.9.1](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.0...v1.9.1) (2025-04-03)
 
 
