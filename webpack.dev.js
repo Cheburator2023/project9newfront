@@ -1,9 +1,14 @@
-const { merge } = require('webpack-merge');
+const webpack = require('webpack')
+const { merge } = require('webpack-merge')
 
-const path = require('path');
+const git_revision = require('child_process').execSync('git show --format="short" -s').toString().trim()
+
+const path = require('path')
 
 // eslint-disable-next-line import/extensions
-const common = require('./webpack.common.js');
+const common = require('./webpack.common.js')
+
+const { DefinePlugin } = webpack
 
 module.exports = merge(common, {
   mode: 'development',
@@ -12,6 +17,11 @@ module.exports = merge(common, {
   optimization: {
     minimize: false,
   },
+  plugins: [
+    new DefinePlugin({
+      'process.env.GIT_REVISION': JSON.stringify(git_revision || ''),
+    }),
+  ],
   devServer: {
     static: {
       directory: path.join(__dirname, 'dist'),
@@ -30,5 +40,4 @@ module.exports = merge(common, {
     //   },
     // ],
   },
-});
-
+})
