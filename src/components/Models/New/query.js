@@ -12,6 +12,7 @@ export const activeQuery = `
             ROOT_MODEL_ID
             MODEL_VERSION
             STATUS
+            CALIBRATION_MODEL
         }
 
         classificators {
@@ -30,7 +31,7 @@ export const activeQuery = `
             }
         }
     }
-`;
+`
 
 export const inactiveQuery = `
     query {
@@ -48,7 +49,6 @@ export const inactiveQuery = `
             STATUS
         }
     }
-`;
+`
 
-
-export default { activeQuery, inactiveQuery };
+export default { activeQuery, inactiveQuery }

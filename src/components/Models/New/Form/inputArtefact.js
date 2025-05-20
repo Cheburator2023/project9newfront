@@ -1,7 +1,7 @@
-const mapper = (data, v) =>
+export const getInputArtefact = (data, v) =>
   data
     .reduce((prev, curr) => {
-      const values = v[`artefact-${curr.ARTEFACT_ID}`];
+      const values = v[`artefact-${curr.ARTEFACT_ID}`]
 
       prev.push(
         ...values.map((v) => ({
@@ -10,10 +10,8 @@ const mapper = (data, v) =>
           ARTEFACT_STRING_VALUE: curr.VALUES.find((val) => val.ARTEFACT_VALUE_ID === v).ARTEFACT_VALUE,
           ARTEFACT_VALUE_ID: v,
         })),
-      );
+      )
 
-      return prev;
+      return prev
     }, [])
-    .filter((item) => item.ARTEFACT_STRING_VALUE !== '' || item.ARTEFACT_VALUE_ID);
-
-export default mapper;
+    .filter((item) => item.ARTEFACT_STRING_VALUE !== '' || item.ARTEFACT_VALUE_ID)
