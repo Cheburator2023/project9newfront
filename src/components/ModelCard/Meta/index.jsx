@@ -70,7 +70,17 @@ const MetaModel = ({ data, artefacts, model, mutate }) => {
   const { columnOne, columnTwo } = useMemo(
     () => ({
       columnOne: col1
-        .filter((c) => (automlCheck ? c !== 'department_value' : true))
+        .filter((columnName) => {
+          if (columnName === 'parent_model_link' && !parentModelLink) {
+            return false
+          }
+
+          if (automlCheck && columnName === 'department_value') {
+            return false
+          }
+
+          return true
+        })
         .concat(automlData)
         .map((item) => {
           let value = null
