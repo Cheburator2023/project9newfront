@@ -78,6 +78,8 @@
     "BUSINESS_STATUS": "Этап ЖЦМ",
     "business_status": "Этап ЖЦМ",
     "automl_flg": "Признак AutoML",
+    "developing_model_reason": "Основание для разработки модели",
+    "parent_model_link": "Ссылка на родительскую модель",
     "status": "Cтатус модели",
     "create_date": "Дата создания",
     "department_value": "Стрим-исполнитель",

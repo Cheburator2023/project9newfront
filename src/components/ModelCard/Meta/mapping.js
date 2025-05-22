@@ -8,7 +8,9 @@ export const col1 = [
   'department_value',
   'risk_scale',
   'AUTOML_FLG',
-];
+  'developing_model_reason',
+  'parent_model_link',
+]
 
 export const col2 = [
   'models_is_active_flg',
@@ -21,4 +23,4 @@ export const col2 = [
   'deployment_id',
   'model_creator',
   'model_repo_is_created',
-];
+]

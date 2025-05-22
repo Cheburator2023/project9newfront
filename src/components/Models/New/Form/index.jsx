@@ -82,11 +82,9 @@ const LoadingStatus = () => (
   </div>
 )
 
-const ErrorStatus = ({ status }) => <Typography gutterBottom>{status}</Typography>
-
 const SuccessButtons = ({ newModel, resetForm }) => {
   return (
-    <>
+    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
       <Link
         to={`${SUM_MF_PREFIX}/model/${newModel.ROOT_MODEL_ID}/${newModel.MODEL_VERSION}/main`}
         style={{ width: '30%' }}
@@ -98,20 +96,37 @@ const SuccessButtons = ({ newModel, resetForm }) => {
       <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={resetForm}>
         Создать новую модель
       </Button>
-    </>
+    </div>
   )
 }
 
 const DefaultButtons = ({ submitForm, resetForm }) => (
-  <>
+  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
     <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={submitForm}>
       Создать модель
     </Button>
     <Button variant="contained" color="secondary" style={{ width: '30%' }} onClick={resetForm}>
       Очистить
     </Button>
-  </>
+  </div>
 )
+
+const StatusButtons = ({ status, newModel, submitForm, resetForm }) => {
+  if (status === 'loading') {
+    return <LoadingStatus />
+  }
+
+  if (status === 'complete' && newModel) {
+    return <SuccessButtons newModel={newModel} resetForm={resetForm} />
+  }
+
+  return (
+    <>
+      {status === 'error' && <Typography gutterBottom>Ошибка создания модели</Typography>}
+      <DefaultButtons submitForm={submitForm} resetForm={resetForm} />
+    </>
+  )
+}
 
 // --- Main Component ---
 
@@ -224,26 +239,7 @@ const NewModelForm = ({ data, graphql }) => {
                 )
               })}
 
-            {/* Status UI */}
-            {status === 'loading' && <LoadingStatus />}
-            {status === 'error' && <ErrorStatus status={status} />}
-            {status === 'complete' && newModel && <SuccessButtons newModel={newModel} resetForm={resetForm} />}
-            {!['loading', 'complete'].includes(status) && <ErrorStatus status={status} />}
-
-            {/* Action Buttons */}
-            {!['loading', 'complete'].includes(status) && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <DefaultButtons submitForm={submitForm} resetForm={resetForm} />
-              </div>
-            )}
-
-            {status === 'complete' && (
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={resetForm}>
-                  Создать новую модель
-                </Button>
-              </div>
-            )}
+            <StatusButtons status={status} resetForm={resetForm} newModel={newModel} submitForm={submitForm} />
           </Form>
         )
       }}
