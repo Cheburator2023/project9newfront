@@ -1,6 +1,6 @@
 export const CALIBRATION_ARTEFACT_VALUE_ID = 143
 
-export const SELECT_TYPES = ['input-search-dropdown', 'dropdown', 'multi-dropdown']
+export const SELECT_TYPES = ['dropdown', 'multi-dropdown']
 
 export const schema = [
   {
@@ -69,7 +69,7 @@ export const schema = [
   {
     id: 'business_customer',
     key: 56,
-    type: 'dbuser',
+    type: 'user',
     context: ['business_customer'],
     require: false,
     label: 'Владелец Модели / Алгоритма',

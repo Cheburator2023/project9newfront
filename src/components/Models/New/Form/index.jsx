@@ -11,7 +11,7 @@ import query from './query'
 import { SUM_MF_PREFIX } from '../../../AppLayout/Layout/constants'
 import { UserContext } from '../../../AppLayout/Layout/UserContext'
 
-import { schema, CALIBRATION_ARTEFACT_VALUE_ID, SELECT_TYPES } from './schema'
+import { schema, SELECT_TYPES } from './schema'
 import { getInputArtefact } from './inputArtefact'
 
 // --- Helper Functions ---
@@ -44,22 +44,22 @@ const buildFormFields = (data, user) => {
     return field
   })
 }
-
 const getValidationRule = (item) => {
-  let rule = Yup.mixed()
-  if (item.require) {
-    rule = rule.required('Обязательный')
+  const { type, require } = item
+
+  if (!require) {
+    return Yup.mixed()
   }
 
-  if (item.key === CALIBRATION_ARTEFACT_VALUE_ID) {
-    return Yup.array().required('required').min(1).max(1)
+  if (type === 'text' || type === 'input-search-dropdown') {
+    return Yup.string().required('Обязательный')
   }
 
-  if (item.key === 6) {
-    return Yup.array().required('required').min(1)
+  if (SELECT_TYPES.includes(type)) {
+    return Yup.array().required('Обязательный').min(1)
   }
 
-  return rule
+  return Yup.mixed().required('Обязательный')
 }
 
 const prepareVariables = (values, user, data) => {
