@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.9.3](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.2...v1.9.3) (2025-06-23)
+
+
+### Bug Fixes
+
+* model usage form validation ([5d87a12](https://git.sfera.inno.local/SUMD/new-frontend/commit/5d87a12c8b6132964704e055e7cfd230c7a9ffa7))
+
 ## [1.9.2](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.1...v1.9.2) (2025-05-12)
 
 
