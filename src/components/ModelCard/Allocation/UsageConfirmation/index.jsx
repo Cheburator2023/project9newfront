@@ -12,7 +12,7 @@ import {
   TextField,
   Tooltip,
   Box,
-  CircularProgress,
+  CircularProgress
 } from '@material-ui/core'
 
 import AttachFileIcon from '@material-ui/icons/AttachFile'
@@ -49,12 +49,12 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
 
   const { data, refetch, loading } = useQuery(GET_USAGE_CONFIRMATION, {
     variables: {
-      model_id,
-    },
+      model_id
+    }
   })
 
   const [updateModelUsageConfirmation] = useMutation(UPDATE_USAGE_CONFIRMATION, {
-    onCompleted: () => refetch(),
+    onCompleted: () => refetch()
   })
 
   useEffect(() => {
@@ -122,9 +122,9 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
         ...prevState[year],
         [quarter]: {
           ...prevState[year][quarter],
-          [key]: value,
-        },
-      },
+          [key]: value
+        }
+      }
     }))
   }
 
@@ -159,7 +159,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       Object.keys(state[year]).forEach((quarter) => {
         const data = {
           QUARTER: quarter,
-          CONFIRMATION_YEAR: Number(year),
+          CONFIRMATION_YEAR: Number(year)
         }
         if (state[year][quarter].ARTIFACT_LINK !== initialState[year][quarter].ARTIFACT_LINK) {
           data.ARTIFACT_LINK = state[year][quarter].ARTIFACT_LINK
@@ -183,23 +183,23 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       const updatedFiles = updatedData
         .filter((data) => data.ARTIFACT_LINK)
         .map((data) => {
-          const fileId = `${data.CONFIRMATION_YEAR}.${data.QUARTER}`
-          const fileName = `${data.CONFIRMATION_YEAR}.${data.QUARTER}Q.${data.ARTIFACT_LINK.replace(/\s/g, '_').replace(
+          const fileId = `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`
+          const fileName = `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }Q.${ data.ARTIFACT_LINK.replace(/\s/g, '_').replace(
             /\.[^/.]+$/,
-            '',
-          )}`
+            ''
+          ) }`
           return prepareFormData(model_alias, files.find(({ id }) => id === fileId).payload, fileName, fileId)
         })
 
       updatedData = updatedData.map((data) => ({
         ...data,
-        QUARTER: Number(data.QUARTER),
+        QUARTER: Number(data.QUARTER)
       }))
 
       if (updatedFiles.length) {
         const uploadStatus = await uploadFiles(updatedFiles)
         updatedData = updatedData.map((data) => {
-          const file = uploadStatus.find((item) => item.key === `${data.CONFIRMATION_YEAR}.${data.QUARTER}`)
+          const file = uploadStatus.find((item) => item.key === `${ data.CONFIRMATION_YEAR }.${ data.QUARTER }`)
           return file ? { ...data, ARTIFACT_LINK: file.path } : data
         })
       }
@@ -207,8 +207,8 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       await updateModelUsageConfirmation({
         variables: {
           model_id,
-          data: updatedData,
-        },
+          data: updatedData
+        }
       })
 
       setIsSaved(true)
@@ -222,8 +222,8 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
       const fileName = fileMeta[fileMeta.length - 1].split('?')[0]
 
       await api({
-        path: `/download?model=${`${model_alias}`}&name=${fileName}`,
-        json: true,
+        path: `/download?model=${ `${ model_alias }` }&name=${ fileName }`,
+        json: true
       })
         .then((response) => {
           if (response.status === 200) return response.blob()
@@ -248,21 +248,21 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
           a.remove()
         })
     },
-    [api, model_alias],
+    [api, model_alias]
   )
 
   if (!state) {
     return (
       <div>
-        <CircularProgress />
+        <CircularProgress/>
       </div>
     )
   }
 
   return (
     <>
-      <HistoryModal open={historyData} handleClose={() => setHistoryData(null)} />
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '13px 0' }}>
+      <HistoryModal open={ historyData } handleClose={ () => setHistoryData(null) }/>
+      <div style={ { display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '13px 0' } }>
         <div>
           <Box
             fontFamily="Roboto"
@@ -270,7 +270,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
             fontWeight="500"
             lineHeight="17px"
             component="div"
-            style={{ marginBottom: '4px' }}
+            style={ { marginBottom: '4px' } }
           >
             Подтвердить использование модели
           </Box>
@@ -279,35 +279,35 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
           </Box>
         </div>
         <div>
-          <YearSelect years={Object.keys(state)} onChange={setSelectedYear} />
+          <YearSelect years={ Object.keys(state) } onChange={ setSelectedYear }/>
         </div>
       </div>
       <TableContainer component="div">
         <Table component="div">
           <TableHead component="div">
-            <TableRow component="div" className={classes.header}>
-              <TableCell component="div" style={{ width: '6%' }}>
+            <TableRow component="div" className={ classes.header }>
+              <TableCell component="div" style={ { width: '6%' } }>
                 Квартал
               </TableCell>
-              <TableCell component="div" style={{ width: '16%' }}>
+              <TableCell component="div" style={ { width: '16%' } }>
                 Дата
               </TableCell>
-              <TableCell component="div" style={{ width: '8%' }}>
+              <TableCell component="div" style={ { width: '8%' } }>
                 Подтверждение
               </TableCell>
-              <TableCell component="div" style={{ width: '4%', paddingLeft: 0 }}>
-                <div />
+              <TableCell component="div" style={ { width: '4%', paddingLeft: 0 } }>
+                <div/>
               </TableCell>
-              <TableCell component="div" style={{ width: '60%' }}>
+              <TableCell component="div" style={ { width: '60%' } }>
                 Артефакт
               </TableCell>
-              <TableCell component="div" style={{ width: '6%' }}>
-                <div />
+              <TableCell component="div" style={ { width: '6%' } }>
+                <div/>
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody component="div">
-            {Object.keys(state[selectedYear]).map((index) => {
+            { Object.keys(state[selectedYear]).map((index) => {
               const itemQuarter = Number(index)
               const current = state[selectedYear][itemQuarter]
               const disabledAttach = !editable || !canEdit(itemQuarter, selectedYear) || !current.CONFIRMED
@@ -321,155 +321,155 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
               const needsActiveArtifact = !disabledDate && current.CONFIRMED && !current.ARTIFACT_LINK
 
               return (
-                <TableRow component="div" key={`table.row.${itemQuarter}`}>
+                <TableRow component="div" key={ `table.row.${ itemQuarter }` }>
                   <TableCell component="div">
                     <TextField
-                      inputProps={{ style: { textAlign: 'center' } }}
+                      inputProps={ { style: { textAlign: 'center' } } }
                       variant="outlined"
-                      value={`${itemQuarter}Q`}
-                      classes={{
-                        root: classes.inputRoot,
-                      }}
+                      value={ `${ itemQuarter }Q` }
+                      classes={ {
+                        root: classes.inputRoot
+                      } }
                       disabled
                       fullWidth
                     />
                   </TableCell>
                   <TableCell component="div">
                     <DateInput
-                      year={selectedYear}
-                      quarter={itemQuarter}
-                      disabled={disabledDate}
-                      confirmation_date={current.CONFIRMATION_DATE}
-                      onChange={(value) => {
+                      year={ selectedYear }
+                      quarter={ itemQuarter }
+                      disabled={ disabledDate }
+                      confirmation_date={ current.CONFIRMATION_DATE }
+                      onChange={ (value) => {
                         updateState(selectedYear, itemQuarter, 'CONFIRMATION_DATE', value)
                         updateState(selectedYear, itemQuarter, 'CONFIRMED', true)
-                      }}
+                      } }
                     />
                   </TableCell>
                   <TableCell component="div">
                     <ConfirmSelect
-                      disabled={disabledDate}
-                      value={current.CONFIRMED}
-                      onChange={(value) => updateState(selectedYear, itemQuarter, 'CONFIRMED', value)}
+                      disabled={ disabledDate }
+                      value={ current.CONFIRMED }
+                      onChange={ (value) => updateState(selectedYear, itemQuarter, 'CONFIRMED', value) }
                     />
                   </TableCell>
-                  <TableCell component="div" style={{ paddingLeft: '0' }}>
+                  <TableCell component="div" style={ { paddingLeft: '0' } }>
                     <HistoryButton
-                      disabled={disabledHistory}
-                      handleClick={() =>
+                      disabled={ disabledHistory }
+                      handleClick={ () =>
                         setHistoryData({
                           model_id,
                           quarter: itemQuarter,
                           effective_year: selectedYear,
-                          show_confirm: true,
+                          show_confirm: true
                         })
                       }
                     />
                   </TableCell>
                   <TableCell
                     component="div"
-                    classes={{
-                      root: classes.cellRoot,
-                    }}
+                    classes={ {
+                      root: classes.cellRoot
+                    } }
                   >
                     <TextField
-                      disabled={disabledAttach}
-                      value={current.ARTIFACT_LINK || ''}
+                      disabled={ disabledAttach }
+                      value={ current.ARTIFACT_LINK || '' }
                       variant="outlined"
-                      classes={{
-                        root: classes.inputRoot,
-                      }}
+                      classes={ {
+                        root: classes.inputRoot
+                      } }
                       fullWidth
-                      inputProps={{
-                        readOnly: true,
-                      }}
+                      inputProps={ {
+                        readOnly: true
+                      } }
                     />
                   </TableCell>
                   <TableCell
                     component="div"
-                    classes={{
-                      root: classes.cellRoot,
-                    }}
-                    style={{ paddingLeft: '0' }}
+                    classes={ {
+                      root: classes.cellRoot
+                    } }
+                    style={ { paddingLeft: '0' } }
                   >
                     <input
-                      disabled={disabledAttach}
-                      id={`upload.file.btn.${selectedYear}.${itemQuarter}`}
+                      disabled={ disabledAttach }
+                      id={ `upload.file.btn.${ selectedYear }.${ itemQuarter }` }
                       type="file"
-                      style={{ display: 'none' }}
-                      onChange={(e) => {
+                      style={ { display: 'none' } }
+                      onChange={ (e) => {
                         if (!e.target.files.length) return
 
                         const file = {
                           payload: e.target.files[0],
-                          id: `${selectedYear}.${itemQuarter}`,
+                          id: `${ selectedYear }.${ itemQuarter }`
                         }
                         updateState(selectedYear, itemQuarter, 'ARTIFACT_LINK', file.payload.name)
                         handleSetFile(file)
-                      }}
+                      } }
                     />
-                    <div className={classes.buttonGroup}>
+                    <div className={ classes.buttonGroup }>
                       <Tooltip
                         title={
                           needsActiveArtifact
                             ? 'Прикрепите артефакт для подтверждения!'
                             : disabledAttach
-                            ? 'Невозможно прикрепить артефакт'
-                            : 'Прикрепить артефакт'
+                              ? 'Невозможно прикрепить артефакт'
+                              : 'Прикрепить артефакт'
                         }
                       >
-                        <label htmlFor={`upload.file.btn.${selectedYear}.${itemQuarter}`}>
+                        <label htmlFor={ `upload.file.btn.${ selectedYear }.${ itemQuarter }` }>
                           <IconButton
-                            disabled={disabledAttach}
+                            disabled={ disabledAttach }
                             component="span"
-                            style={{
-                              padding: `4px`,
-                            }}
+                            style={ {
+                              padding: `4px`
+                            } }
                           >
-                            <AttachFileIcon color={needsActiveArtifact ? 'error' : 'inherit'} />
+                            <AttachFileIcon color={ needsActiveArtifact ? 'error' : 'inherit' }/>
                           </IconButton>
                         </label>
                       </Tooltip>
                       <HistoryButton
-                        disabled={disabledHistory}
-                        handleClick={() =>
+                        disabled={ disabledHistory }
+                        handleClick={ () =>
                           setHistoryData({ model_id, quarter: itemQuarter, effective_year: selectedYear })
                         }
                       />
-                      <Tooltip title={disabledDownload ? 'Артефакт отсутствует' : 'Скачать артефакт'}>
+                      <Tooltip title={ disabledDownload ? 'Артефакт отсутствует' : 'Скачать артефакт' }>
                         <IconButton
-                          disabled={disabledDownload}
+                          disabled={ disabledDownload }
                           component="span"
-                          style={{ padding: `4px` }}
-                          onClick={() => {
+                          style={ { padding: `4px` } }
+                          onClick={ () => {
                             handleFileDownload(initialState[selectedYear][itemQuarter].ARTIFACT_LINK)
-                          }}
+                          } }
                         >
-                          <BackupIcon />
+                          <BackupIcon/>
                         </IconButton>
                       </Tooltip>
                     </div>
                   </TableCell>
                 </TableRow>
               )
-            })}
+            }) }
           </TableBody>
         </Table>
       </TableContainer>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '20px 0' }}>
+      <div style={ { display: 'flex', justifyContent: 'flex-end', margin: '20px 0' } }>
         <Button
           variant="outlined"
           color="primary"
-          style={{ minWidth: '200px' }}
-          disabled={!isUpdated || isLoading}
-          onClick={resetForm}
+          style={ { minWidth: '200px' } }
+          disabled={ !isUpdated || isLoading }
+          onClick={ resetForm }
         >
           Отмена
         </Button>
         <SaveButton
-          state={(isSaved && 'saved') || (isLoading && 'loading') || ''}
-          disabled={!isReadyToSave || isLoading}
-          onClick={saveForm}
+          state={ (isSaved && 'saved') || (isLoading && 'loading') || '' }
+          disabled={ !isReadyToSave || isLoading }
+          onClick={ saveForm }
         />
       </div>
     </>
