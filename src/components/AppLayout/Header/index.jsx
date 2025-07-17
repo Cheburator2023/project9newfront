@@ -55,6 +55,7 @@ const Header = ({ setHeaderMenuOpened, headerMenuOpened, mainMenuOpened, user })
   );
 
   const handleClickOnSumRM = useCallback(() => navigate(`/sum-rm`), [navigate]);
+  const handleClickOnSA = useCallback(() => navigate(`/smartAnketa`), [navigate]);
 
   return (
     <AppBar position="fixed" className={appBarClass} color="inherit">
@@ -69,9 +70,13 @@ const Header = ({ setHeaderMenuOpened, headerMenuOpened, mainMenuOpened, user })
           </Breadcrumbs>
         </div>
         <div className={classes.grow} />
-        <div>
+        <div style={{display: 'flex', alignItems: 'center', gap: '4px'}}>
           <Button variant="outlined" className={classes.sumRMButton} onClick={handleClickOnSumRM}>
             <div className={classes.sumRMLabel}>Реестр моделей</div>
+            <SyncAlt />
+          </Button>
+          <Button variant="outlined" className={classes.sumRMButton} onClick={handleClickOnSA}>
+            <div className={classes.sumRMLabel}>Смарт анкета</div>
             <SyncAlt />
           </Button>
         </div>
