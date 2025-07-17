@@ -1,5 +1,5 @@
 FROM docker.repo-ci.sfera.inno.local/sumd-docker-lib/ubi8-base-new-frontned:v1.0.0 as build-deps
-
+#
 #ARG NPM_REGISTRY
 #ARG NPM_EMAIL
 #ARG NPM_AUTH
