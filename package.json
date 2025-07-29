@@ -1,7 +1,13 @@
 {
-  "name": "cym-web",
+  "name": "sum-frontend",
   "version": "0.1.0",
   "private": true,
+  "release_logs": {
+    "features": [],
+    "fixes": [],
+    "refactors": [],
+    "hotfixes": []
+  },
   "scripts": {
     "build": "webpack --config webpack.prod.js",
     "serve": "cd dist && PORT=8000 npx serve",

@@ -64,7 +64,7 @@ const Model = () => {
     variables: {
       id,
       version,
-      card: card ? [card] : ['initialization', 'model', 'removal'],
+      card: card ? [card] : ['initialization', 'model', 'removal', 'data', 'validation', 'monitoring', 'extend', 'integration'],
     },
     fetchPolicy: 'network-only',
     skip: !id || !version,
