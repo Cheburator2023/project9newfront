@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.9.7](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.6...v1.9.7) (2025-07-29)
+
+
+### Bug Fixes
+
+* font fix ([fd77ffe](https://git.sfera.inno.local/SUMD/new-frontend/commit/fd77ffe2844f1931e5bfa9f3c1525ddff414ad8f))
+
 ## [1.9.3](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.2...v1.9.3) (2025-06-23)
 
 
