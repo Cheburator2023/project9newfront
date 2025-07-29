@@ -1,8 +1,11 @@
+import './index.css'
+
 import { createTheme } from '@material-ui/core/styles';
 // import indiga from '@material-ui/core/colors/indigo'
 // Create a theme instance.
 const primaryColor = '#0a2896';
 const primaryTextColor = '#ffffff';
+
 const mainTheme = createTheme({
   palette: {
     primary: {
@@ -18,7 +21,7 @@ const mainTheme = createTheme({
     },
   },
   typography: {
-    fontFamily: 'Roboto',
+    fontFamily: 'sans-serif',
   },
   overrides: {},
 });
