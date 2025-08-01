@@ -4,9 +4,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import * as Yup from 'yup';
 
-import inputArtefact from './inputArtefact';
-import { classificatroMapping, fields, mipmField, parentModel, businessCustomerField } from './mapping';
-
+import { buildFormFields, generateInitialValues, generateValidationSchema, transformFormValuesToArtefacts, prepareFormDataForSubmission } from './formUtils';
 import query from './query';
 
 import { withFetch } from '../../../../shared/FetchProvider';
@@ -15,129 +13,215 @@ import InputField from '../../../../shared/Form/Input';
 import { SUM_MF_PREFIX } from '../../../AppLayout/Layout/constants';
 import { UserContext } from '../../../AppLayout/Layout/UserContext';
 
+// --- Status Components ---
+const LoadingStatus = () => (
+  <div>
+    <Typography>Создание модели</Typography>
+    <LinearProgress />
+  </div>
+)
+
+const SuccessButtons = ({ newModel, resetForm }) => {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+      <Link
+        to={`${SUM_MF_PREFIX}/model/${newModel.ROOT_MODEL_ID}/${newModel.MODEL_VERSION}/main`}
+        style={{ width: '30%' }}
+      >
+        <Button variant="contained" color="primary" onClick={resetForm} style={{ width: '100%' }}>
+          Перейти к модели
+        </Button>
+      </Link>
+      <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={resetForm}>
+        Создать новую модель
+      </Button>
+    </div>
+  )
+}
+
+const DefaultButtons = ({ submitForm, resetForm }) => (
+  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={submitForm}>
+      Создать модель
+    </Button>
+    <Button variant="contained" color="secondary" style={{ width: '30%' }} onClick={resetForm}>
+      Очистить
+    </Button>
+  </div>
+)
+
+const StatusButtons = ({ status, newModel, submitForm, resetForm }) => {
+  if (status === 'loading') {
+    return <LoadingStatus />
+  }
+
+  if (status === 'complete' && newModel) {
+    return <SuccessButtons newModel={newModel} resetForm={resetForm} />
+  }
+
+  return (
+    <>
+      {status === 'error' && <Typography gutterBottom>Ошибка создания модели</Typography>}
+      <DefaultButtons submitForm={submitForm} resetForm={resetForm} />
+    </>
+  )
+}
+
+// --- Main Component ---
+
 const NewModelForm = ({ data, graphql }) => {
   const user = useContext(UserContext);
-  const newModelFormFields = [...fields];
-
-  if (user.groups.includes('ds')) newModelFormFields.push(mipmField);
-
-  newModelFormFields.push(
-    parentModel(data.cards),
-    businessCustomerField,
-    ...data.classificators.map(classificatroMapping),
-  );
-
-  const [formFields, setFormFields] = useState(newModelFormFields);
+  const [formFields, setFormFields] = useState([]);
   const [newModel, setNewModel] = useState(null);
+  const [isBuildingFields, setIsBuildingFields] = useState(false);
 
+  // Build form fields when data changes
   useEffect(() => {
-    const newFields = [...fields];
+    if (user && data) {
+      setIsBuildingFields(true);
+      const fields = buildFormFields(user, data);
+      setFormFields(fields);
+      setIsBuildingFields(false);
+    }
+  }, [user, data]);
 
-    if (user.groups.includes('ds')) newFields.push(mipmField);
+  // Generate form configuration
+  const initialValues = generateInitialValues(formFields);
+  const validationSchema = Yup.object(generateValidationSchema(formFields));
 
-    newFields.push(parentModel(data.cards), businessCustomerField, ...data.classificators.map(classificatroMapping));
-    setFormFields(newFields);
-  }, [data]);
+  const handleSubmit = async (formValues, formikActions) => {
+    try {
+      formikActions.setStatus('loading');
+      
+      // Transform form data
+      const artefacts = transformFormValuesToArtefacts(data?.classificators, formValues);
+      const submissionData = prepareFormDataForSubmission(formValues, user, artefacts);
 
-  const { initialValues, validationSchema } = formFields.reduce(
-    (prev, item) => {
-      prev.initialValues[item.id] = ['text', 'user'].includes(item.type) ? '' : [];
+      // Submit to API
+      const result = await graphql({ query, vars: submissionData });
 
-      if (item.id === 'PARENT_MODEL_ID') prev.initialValues[item.id] = '';
-
-      prev.validationSchema[item.id] = Yup.mixed();
-
-      if (item.require) prev.validationSchema[item.id] = prev.validationSchema[item.id].required('Обязательный');
-
-      if ([7, 781].includes(item.key)) {
-        prev.validationSchema[item.id] = Yup.array().required('required').min(1).max(1);
+      if (result?.newCard?.ROOT_MODEL_ID) {
+        formikActions.setStatus('complete');
+        setNewModel(result.newCard);
+      } else {
+        formikActions.setStatus('error');
       }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      formikActions.setStatus('error');
+    }
+  };
 
-      if (item.key === 6) {
-        prev.validationSchema[item.id] = Yup.array().required('required').min(1);
-      }
+  // Don't render form if data is not available
+  if (!data || !user) {
+    return (
+      <div>
+        <Typography>Загрузка данных формы...</Typography>
+        <LinearProgress />
+      </div>
+    );
+  }
 
-      return prev;
-    },
-    {
-      initialValues: {},
-      validationSchema: {},
-    },
-  );
+  // Don't render form if fields are being built or haven't been built yet
+  if (isBuildingFields || formFields.length === 0) {
+    return (
+      <div>
+        <Typography>Подготовка формы...</Typography>
+        <LinearProgress />
+      </div>
+    );
+  }
 
   return (
     <Formik
       initialValues={initialValues}
-      validationSchema={Yup.object(validationSchema)}
-      onSubmit={async (v, a) => {
-        const artefacts = inputArtefact(data.classificators, v);
-
-        if (user.groups.includes('mipm')) v.MIPM = user.preferred_username;
-        const vars = { ...v, ARTEFACTS: artefacts };
-        vars.business_customer = typeof vars.business_customer === typeof [] ? '' : vars.business_customer;
-
-        a.setStatus('loading');
-        const result = await graphql({ query, vars }).catch((e) => {
-          console.log(e);
-          a.setStatus('error');
-        });
-
-        if (result?.newCard.ROOT_MODEL_ID) {
-          a.setStatus('complete');
-          setNewModel(result.newCard);
-        }
-      }}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmit}
     >
       {({ values, touched, errors, setFieldValue, submitForm, resetForm, status }) => (
         <Form>
           {formFields
-            .filter((f, i, arr) => arr.findIndex((a) => a.id === f.id) === i)
-            .map((inputProps) => {
-              inputProps.value = values[inputProps.id];
-              inputProps.onChange = (e) => {
-                setFieldValue(inputProps.id, e.target.value);
+            .filter((field, index, array) => array.findIndex((f) => f.id === field.id) === index)
+            .map((field) => {
+              
+              const inputProps = {
+                ...field,
+                value: values[field.id] || (field.type === 'text' || field.type === 'user' || field.type === 'RFD' ? '' : []),
+                onChange: (e) => setFieldValue(field.id, e.target.value),
+                touched: touched[field.id],
+                errors: errors[field.id],
               };
-              inputProps.touched = touched[inputProps.id];
-              inputProps.errors = errors[inputProps.id];
+
               return (
-                <FastField name={inputProps.id} key={inputProps.id}>
-                  {() => (
-                    <InputField key={inputProps.id} inputProps={inputProps} />
-                  )}
+                <FastField name={field.id} key={field.id}>
+                  {() => <InputField key={field.id} inputProps={inputProps} />}
                 </FastField>
               );
             })}
+
+          {/* Loading State */}
           {status === 'loading' && (
             <div>
               <Typography>Создание модели</Typography>
               <LinearProgress />
             </div>
           )}
-          {!['loading', 'complete'].includes(status) && <Typography gutterBottom>{status}</Typography>}
+
+          {/* Error State */}
+          {status === 'error' && (
+            <Typography gutterBottom color="error">
+              Ошибка при создании модели. Попробуйте еще раз.
+            </Typography>
+          )}
+
+          {/* Action Buttons */}
           {status !== 'loading' && (
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               {status !== 'complete' && (
-                <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={submitForm}>
-                  Создать модель
-                </Button>
+                <>
+                  <Button 
+                    variant="contained" 
+                    color="primary" 
+                    style={{ width: '30%' }} 
+                    onClick={submitForm}
+                  >
+                    Создать модель
+                  </Button>
+                  <Button 
+                    variant="contained" 
+                    color="secondary" 
+                    style={{ width: '30%' }} 
+                    onClick={resetForm}
+                  >
+                    Очистить
+                  </Button>
+                </>
               )}
-              {status !== 'complete' && (
-                <Button variant="contained" color="secondary" style={{ width: '30%' }} onClick={resetForm}>
-                  Очистить
-                </Button>
-              )}
+
+              {/* Success State */}
               {status === 'complete' && newModel && (
                 <Link
                   to={`${SUM_MF_PREFIX}/model/${newModel.ROOT_MODEL_ID}/${newModel.MODEL_VERSION}/main`}
                   style={{ width: '30%' }}
                 >
-                  <Button variant="contained" color="primary" onClick={resetForm} style={{ width: '100%' }}>
+                  <Button 
+                    variant="contained" 
+                    color="primary" 
+                    onClick={resetForm} 
+                    style={{ width: '100%' }}
+                  >
                     Перейти к модели
                   </Button>
                 </Link>
               )}
+
               {status === 'complete' && (
-                <Button variant="contained" color="primary" style={{ width: '30%' }} onClick={resetForm}>
+                <Button 
+                  variant="contained" 
+                  color="primary" 
+                  style={{ width: '30%' }} 
+                  onClick={resetForm}
+                >
                   Создать новую модель
                 </Button>
               )}
