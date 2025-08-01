@@ -1,78 +1,17 @@
-import React, { useState, useEffect, useContext, useMemo } from 'react'
-import { Formik, Form, FastField } from 'formik'
-import * as Yup from 'yup'
-import { Button, Typography, LinearProgress } from '@material-ui/core'
-import { Link } from 'react-router-dom'
+import { Button, Typography, LinearProgress } from '@material-ui/core';
+import { Formik, Form, FastField } from 'formik';
+import React, { useState, useEffect, useContext } from 'react';
+import { Link } from 'react-router-dom';
+import * as Yup from 'yup';
 
-import InputField from '../../../../shared/Form/Input'
-import { withFetch } from '../../../../shared/FetchProvider'
+import { buildFormFields, generateInitialValues, generateValidationSchema, transformFormValuesToArtefacts, prepareFormDataForSubmission } from './formUtils';
+import query from './query';
 
-import query from './query'
-import { SUM_MF_PREFIX } from '../../../AppLayout/Layout/constants'
-import { UserContext } from '../../../AppLayout/Layout/UserContext'
+import { withFetch } from '../../../../shared/FetchProvider';
+import InputField from '../../../../shared/Form/Input';
 
-import { schema, SELECT_TYPES } from './schema'
-import { getInputArtefact } from './inputArtefact'
-
-// --- Helper Functions ---
-
-const buildFormFields = (data, user) => {
-  return schema.map((field) => {
-    if (field.id === 'PARENT_MODEL_ID') {
-      return {
-        ...field,
-        resolveOptions: (artefactValueId) => field.resolveOptions({ artefactValueId, models: data.cards }),
-        values: field.resolveOptions({ artefactValueId: null, models: data.cards }),
-      }
-    }
-
-    if (SELECT_TYPES.includes(field.type)) {
-      const artefactValues = data?.classificators.find((artefact) => artefact.ARTEFACT_ID === field.key)?.VALUES
-
-      if (artefactValues) {
-        return {
-          ...field,
-          values: artefactValues.map((artefactValue) => ({
-            label: artefactValue.ARTEFACT_VALUE,
-            value: artefactValue.ARTEFACT_VALUE_ID,
-            parent: artefactValue.ARTEFACT_PARENT_VALUE_ID,
-          })),
-        }
-      }
-    }
-
-    return field
-  })
-}
-const getValidationRule = (item) => {
-  const { type, require } = item
-
-  if (!require) {
-    return Yup.mixed()
-  }
-
-  if (type === 'text' || type === 'input-search-dropdown') {
-    return Yup.string().required('Обязательный')
-  }
-
-  if (SELECT_TYPES.includes(type)) {
-    return Yup.array().required('Обязательный').min(1)
-  }
-
-  return Yup.mixed().required('Обязательный')
-}
-
-const prepareVariables = (values, user, data) => {
-  const artefacts = getInputArtefact(data.classificators, values)
-  const vars = { ...values, ARTEFACTS: artefacts }
-
-  if (user.groups.includes('mipm')) {
-    vars.MIPM = user.preferred_username
-  }
-
-  vars.business_customer = Array.isArray(vars.business_customer) ? '' : vars.business_customer
-  return vars
-}
+import { SUM_MF_PREFIX } from '../../../AppLayout/Layout/constants';
+import { UserContext } from '../../../AppLayout/Layout/UserContext';
 
 // --- Status Components ---
 const LoadingStatus = () => (
@@ -131,120 +70,167 @@ const StatusButtons = ({ status, newModel, submitForm, resetForm }) => {
 // --- Main Component ---
 
 const NewModelForm = ({ data, graphql }) => {
-  const user = useContext(UserContext)
+  const user = useContext(UserContext);
+  const [formFields, setFormFields] = useState([]);
+  const [newModel, setNewModel] = useState(null);
+  const [isBuildingFields, setIsBuildingFields] = useState(false);
 
-  const [newModel, setNewModel] = useState(null)
-  const formFieldsInitial = useMemo(() => buildFormFields(data, user), [data, user])
-  const [formFields, setFormFields] = useState(formFieldsInitial)
-
+  // Build form fields when data changes
   useEffect(() => {
-    setFormFields(buildFormFields(data, user))
-  }, [data, user])
+    if (user && data) {
+      setIsBuildingFields(true);
+      const fields = buildFormFields(user, data);
+      setFormFields(fields);
+      setIsBuildingFields(false);
+    }
+  }, [user, data]);
 
-  // Memoized form setup
-  const { initialValues, validationSchema } = useMemo(() => {
-    return formFields.reduce(
-      (prev, item) => {
-        prev.initialValues[item.id] = ['text', 'user'].includes(item.type) ? '' : []
-        if (item.id === 'PARENT_MODEL_ID') prev.initialValues[item.id] = ''
+  // Generate form configuration
+  const initialValues = generateInitialValues(formFields);
+  const validationSchema = Yup.object(generateValidationSchema(formFields));
 
-        prev.validationSchema[item.id] = getValidationRule(item)
+  const handleSubmit = async (formValues, formikActions) => {
+    try {
+      formikActions.setStatus('loading');
+      
+      // Transform form data
+      const artefacts = transformFormValuesToArtefacts(data?.classificators, formValues);
+      const submissionData = prepareFormDataForSubmission(formValues, user, artefacts);
 
-        return prev
-      },
-      {
-        initialValues: {},
-        validationSchema: {},
-      },
-    )
-  }, [formFields])
+      // Submit to API
+      const result = await graphql({ query, vars: submissionData });
 
-  const validationSchemaYup = useMemo(() => Yup.object(validationSchema), [validationSchema])
+      if (result?.newCard?.ROOT_MODEL_ID) {
+        formikActions.setStatus('complete');
+        setNewModel(result.newCard);
+      } else {
+        formikActions.setStatus('error');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
+      formikActions.setStatus('error');
+    }
+  };
+
+  // Don't render form if data is not available
+  if (!data || !user) {
+    return (
+      <div>
+        <Typography>Загрузка данных формы...</Typography>
+        <LinearProgress />
+      </div>
+    );
+  }
+
+  // Don't render form if fields are being built or haven't been built yet
+  if (isBuildingFields || formFields.length === 0) {
+    return (
+      <div>
+        <Typography>Подготовка формы...</Typography>
+        <LinearProgress />
+      </div>
+    );
+  }
 
   return (
     <Formik
       initialValues={initialValues}
-      validationSchema={validationSchemaYup}
-      onSubmit={async (values, actions) => {
-        const vars = prepareVariables(values, user, data)
-        actions.setStatus('loading')
-
-        try {
-          const result = await graphql({ query, vars })
-          if (result?.newCard?.ROOT_MODEL_ID) {
-            actions.setStatus('complete')
-            setNewModel(result.newCard)
-          }
-        } catch (e) {
-          console.error(e)
-          actions.setStatus('error')
-        }
-      }}
+      validationSchema={validationSchema}
+      onSubmit={handleSubmit}
     >
-      {({ values, touched, errors, setFieldValue, submitForm, resetForm, status }) => {
-        const handleDependentChange = (fieldId, newValue) => {
-          const dependedFields = formFields.filter((formField) => formField.dependsOn === fieldId)
-
-          if (!dependedFields.length) {
-            return
-          }
-
-          const updatedFields = formFields.map((field) => {
-            if (field.dependsOn === fieldId) {
-              return {
+      {({ values, touched, errors, setFieldValue, submitForm, resetForm, status }) => (
+        <Form>
+          {formFields
+            .filter((field, index, array) => array.findIndex((f) => f.id === field.id) === index)
+            .map((field) => {
+              
+              const inputProps = {
                 ...field,
-                require: field.resolveRequireStatus
-                  ? field.resolveRequireStatus(newValue?.[0])
-                  : Boolean(field.require),
-                values: field.resolveOptions ? field.resolveOptions(newValue?.[0]) : field.values,
-              }
-            }
-            return field
-          })
+                value: values[field.id] || (field.type === 'text' || field.type === 'user' || field.type === 'RFD' ? '' : []),
+                onChange: (e) => setFieldValue(field.id, e.target.value),
+                touched: touched[field.id],
+                errors: errors[field.id],
+              };
 
-          setFormFields(updatedFields)
-        }
+              return (
+                <FastField name={field.id} key={field.id}>
+                  {() => <InputField key={field.id} inputProps={inputProps} />}
+                </FastField>
+              );
+            })}
 
-        return (
-          <Form>
-            {/* Render unique fields */}
-            {formFields
-              .filter((f, i, arr) => arr.findIndex((a) => a.id === f.id) === i)
-              .map((inputProps) => {
-                const value = values[inputProps.id]
+          {/* Loading State */}
+          {status === 'loading' && (
+            <div>
+              <Typography>Создание модели</Typography>
+              <LinearProgress />
+            </div>
+          )}
 
-                const handleChange = (e) => {
-                  const newValue = e.target.value
-                  // First, update the Formik field value
-                  setFieldValue(inputProps.id, newValue)
+          {/* Error State */}
+          {status === 'error' && (
+            <Typography gutterBottom color="error">
+              Ошибка при создании модели. Попробуйте еще раз.
+            </Typography>
+          )}
 
-                  // Then, trigger any dependent changes
-                  handleDependentChange(inputProps.id, newValue)
-                }
+          {/* Action Buttons */}
+          {status !== 'loading' && (
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              {status !== 'complete' && (
+                <>
+                  <Button 
+                    variant="contained" 
+                    color="primary" 
+                    style={{ width: '30%' }} 
+                    onClick={submitForm}
+                  >
+                    Создать модель
+                  </Button>
+                  <Button 
+                    variant="contained" 
+                    color="secondary" 
+                    style={{ width: '30%' }} 
+                    onClick={resetForm}
+                  >
+                    Очистить
+                  </Button>
+                </>
+              )}
 
-                const fieldProps = {
-                  ...inputProps,
-                  value,
-                  onChange: handleChange,
-                  touched: touched[inputProps.id],
-                  errors: errors[inputProps.id],
-                }
+              {/* Success State */}
+              {status === 'complete' && newModel && (
+                <Link
+                  to={`${SUM_MF_PREFIX}/model/${newModel.ROOT_MODEL_ID}/${newModel.MODEL_VERSION}/main`}
+                  style={{ width: '30%' }}
+                >
+                  <Button 
+                    variant="contained" 
+                    color="primary" 
+                    onClick={resetForm} 
+                    style={{ width: '100%' }}
+                  >
+                    Перейти к модели
+                  </Button>
+                </Link>
+              )}
 
-                const keyForRerender = `${inputProps.id}${!!fieldProps?.require}`
-
-                return (
-                  <FastField name={inputProps.id} key={keyForRerender}>
-                    {() => <InputField inputProps={fieldProps} />}
-                  </FastField>
-                )
-              })}
-
-            <StatusButtons status={status} resetForm={resetForm} newModel={newModel} submitForm={submitForm} />
-          </Form>
-        )
-      }}
+              {status === 'complete' && (
+                <Button 
+                  variant="contained" 
+                  color="primary" 
+                  style={{ width: '30%' }} 
+                  onClick={resetForm}
+                >
+                  Создать новую модель
+                </Button>
+              )}
+            </div>
+          )}
+        </Form>
+      )}
     </Formik>
-  )
-}
+  );
+};
 
 export default withFetch(NewModelForm)
