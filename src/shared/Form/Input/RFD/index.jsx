@@ -104,7 +104,18 @@ const RFDInput = (props) => {
   const errorText = error ? `${props.errors} ${props.helperText ? '| ' : ' '}` : '';
 
   // Determine display value and placeholder
-  const displayValue = isActive ? `RFD-${rfdNumber || ''}` : '';
+  const normalizedPropValue = (() => {
+    const rawValue = props.value;
+    if (rawValue === undefined || rawValue === null) return '';
+    if (typeof rawValue === 'string' || typeof rawValue === 'number') return String(rawValue).trim();
+    return '';
+  })();
+
+  const displayValue = isActive
+    ? `RFD-${rfdNumber || ''}`
+    : normalizedPropValue === 'Нет'
+    ? 'Нет'
+    : '';
   const placeholder = isActive ? 'RFD-' : 'Нет';
 
   return (
