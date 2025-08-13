@@ -18,7 +18,6 @@ import ModelFormInput from './ModelForm';
 import ModelListInput from './ModelList';
 import MultiTreeInput from './MultiTree';
 import MultiTreeReport from './MultiTreeReport';
-import RFDInput from './RFD';
 import Table from './RangTable';
 import RetroDate from './Retro';
 import TextInput from './Text';
@@ -108,9 +107,6 @@ const Input = (props) => {
       break;
     case 'input-search-dropdown':
       input = <InputSearchDropdown {...inputProps} requireClass={requireClass} />;
-      break;
-    case 'rfd':
-      input = <RFDInput {...inputProps} requireClass={requireClass} />;
       break;
     default:
       if (inputProps.id_default_value_flg) input = <TextWithDefault {...inputProps} requireClass={requireClass} />;
