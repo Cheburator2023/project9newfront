@@ -45,7 +45,8 @@ const getActionType = ({ ARTEFACT_TYPE_DESC, IS_EDIT_FLG }, values) => {
       ARTEFACT_TYPE_DESC === 'text' ||
       ARTEFACT_TYPE_DESC === 'dropdown' ||
       ARTEFACT_TYPE_DESC === 'multi-dropdown' ||
-      ARTEFACT_TYPE_DESC === 'retro-date'
+      ARTEFACT_TYPE_DESC === 'retro-date' ||
+      ARTEFACT_TYPE_DESC === 'rfd'
     ) &&
     IS_EDIT_FLG === '1'
   ) {
