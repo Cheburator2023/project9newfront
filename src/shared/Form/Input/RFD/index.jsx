@@ -26,7 +26,11 @@ const RFDInput = (props) => {
 
   // Initialize state based on current value
   useEffect(() => {
-    const value = props.value || '';
+    const rawValue = props.value;
+    const value =
+      rawValue !== undefined && rawValue !== null && (typeof rawValue === 'string' || typeof rawValue === 'number')
+        ? String(rawValue).trim()
+        : '';
     
     if (value && value !== 'Нет') {
       // Extract number from "RFD-123" format
@@ -35,7 +39,7 @@ const RFDInput = (props) => {
         setRfdNumber(match[1]);
         setIsActive(true);
       } else {
-        const numberPart = value.replace('RFD-', '');
+        const numberPart = String(value).replace(/^RFD-/, '').replace(/[^0-9]/g, '');
         setRfdNumber(numberPart);
         setIsActive(!!numberPart);
       }
