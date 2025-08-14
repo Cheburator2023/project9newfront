@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.10.2](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.1...v1.10.2) (2025-08-14)
+
+
+### Bug Fixes
+
+* **Dockerile:** up one more time ([3edca45](https://git.sfera.inno.local/sumd/new-frontend/commit/3edca451ba4c636113f7f7452276481f14006c22))
+
 ## [1.10.1](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.0...v1.10.1) (2025-08-14)
 
 
