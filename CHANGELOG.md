@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.10.1](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.0...v1.10.1) (2025-08-14)
+
+
+### Bug Fixes
+
+* **Dockerfile:** up version ([7768ff9](https://git.sfera.inno.local/sumd/new-frontend/commit/7768ff959c4241ef04f53bcd939e0391c3e57eb3))
+
 # [1.10.0](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.9.7...v1.10.0) (2025-08-14)
 
 
