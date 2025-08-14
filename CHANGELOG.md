@@ -1,5 +1,20 @@
 # Semantic Versioning Changelog
 
+# [1.10.0](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.9.7...v1.10.0) (2025-08-14)
+
+
+### Bug Fixes
+
+* add filter for meta information ([3827a61](https://git.sfera.inno.local/sumd/new-frontend/commit/3827a61827b0a7db37a35f5ed50c20cfcf116410))
+* update new model form ([b4ec2ee](https://git.sfera.inno.local/sumd/new-frontend/commit/b4ec2ee362df3396f96086e70031e14d7ea0d185))
+
+
+### Features
+
+* update add new model form ([7f895f7](https://git.sfera.inno.local/sumd/new-frontend/commit/7f895f7bb078479f3046e5513a9e5c191ee75e91))
+* update model card meta info ([586c4e5](https://git.sfera.inno.local/sumd/new-frontend/commit/586c4e5bd9f238af40bafc23a98160eee3816abc))
+* Интеграция с Репо ([6a12c56](https://git.sfera.inno.local/sumd/new-frontend/commit/6a12c5665d92041ade809c9cd89cc3eb0bf43383))
+
 ## [1.9.7](https://git.sfera.inno.local/SUMD/new-frontend/compare/v1.9.6...v1.9.7) (2025-07-29)
 
 
