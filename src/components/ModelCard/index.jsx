@@ -99,6 +99,7 @@ const Model = () => {
     const implementationDecisionArtefact = getArtefactByName(modelArtefacts, 'implementation_decision');
     const modelEpic12Artefact = getArtefactByName(modelArtefacts, 'model_epic_12');
     const modelEpic12DateArtefact = getArtefactByName(modelArtefacts, 'model_epic_12_date');
+    const modelPsiProtocolArtefact = getArtefactByName(modelArtefacts, 'psi_protocol');
 
     const isUserHasEditPermission = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_EDIT_ARTEFACT);
 
@@ -156,6 +157,23 @@ const Model = () => {
       };
 
       modelArtefacts = [...modelArtefacts, newModelEpic12Artefact];
+    }
+
+    if (!modelPsiProtocolArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputModelPsiProtocolArtefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'psi_protocol');
+
+      const newModelPsiProtocolArtefact = {
+        ...inputModelPsiProtocolArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newModelPsiProtocolArtefact];
     }
 
     if (!modelEpic12DateArtefact) {
@@ -302,7 +320,13 @@ const Model = () => {
               </>
             )}
             {(content === 'main' || !content) && (
-              <ModelMain data={data.card} artefacts={artefacts} mutate={handleRefetchModel} />
+              <ModelMain
+                id={data.card.ROOT_MODEL_ID}
+                version={data.card.MODEL_VERSION}
+                data={data.card}
+                artefacts={artefacts}
+                mutate={handleRefetchModel}
+              />
             )}
             {content === 'users' && (
               <ModelUsers

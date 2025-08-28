@@ -26,10 +26,13 @@ export const ModelMain = ({ data, artefacts, id, version, mutate }) => (
       <Grid item sm={12} md={12} xs={12}>
         <Card header="Основная информация">
           <Artefact
+            id={id}
+            version={version}
             data={artefacts.filter(filterMain)}
             disableAction
             disableGroups
             model={data.MODEL_ID}
+            model_alias={data.MODEL_ALIAS}
             mutate={mutate}
           />
         </Card>
