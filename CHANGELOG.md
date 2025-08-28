@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.11.0](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.2...v1.11.0) (2025-08-28)
+
+
+### Features
+
+* allow editing of file-type in model card main section ([fc44ab7](https://git.sfera.inno.local/sumd/new-frontend/commit/fc44ab7969a540f48eec6991e893d4e169da9b64))
+
 ## [1.10.2](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.1...v1.10.2) (2025-08-14)
 
 
