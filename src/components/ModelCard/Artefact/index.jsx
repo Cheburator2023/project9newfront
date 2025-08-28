@@ -7,12 +7,12 @@ import ArtefactHistory from './ArtefactHistory';
 
 import { headers, ACTION_TYPES } from './constants';
 
-import { filterByBusinessGroupLabel, getArtefactValue, getDbArtefactValue, getActionType } from './helpers';
+import { filterByBusinessGroupLabel, getArtefactValue, getDbArtefactValue, getActionTypes } from './helpers';
 
 import { withFetch } from '../../../shared/FetchProvider';
 import { Table } from '../../../shared/View/Table';
 
-const Home = ({ id, version, data, disableAction, api, disableGroups, model, mutate }) => {
+const Home = ({ id, version, model_alias, data, disableAction, api, disableGroups, model, mutate }) => {
   const [selectedGroups, setSelectedGroups] = useState([]);
   const [openArtefact, setOpenArtefact] = useState(null);
   const [openEditArtefact, setEditArtefact] = useState(null);
@@ -75,7 +75,7 @@ const Home = ({ id, version, data, disableAction, api, disableGroups, model, mut
           const dbArtefactValue = getDbArtefactValue(VALUES);
           const artefactValue = getArtefactValue(VALUES);
 
-          const actionType = getActionType(artefact, VALUES);
+          const actionTypes = getActionTypes(artefact, VALUES);
 
           return {
             artefact_label: {
@@ -96,7 +96,7 @@ const Home = ({ id, version, data, disableAction, api, disableGroups, model, mut
                       <History />
                     </IconButton>
                   </Tooltip>
-                  {actionType === ACTION_TYPES.FILE && (
+                  {actionTypes.includes(ACTION_TYPES.FILE) && (
                     <Tooltip title="Скачать файл">
                       <IconButton
                         onClick={() => handleFileUpload(dbArtefactValue, artefactValue)}
@@ -106,14 +106,14 @@ const Home = ({ id, version, data, disableAction, api, disableGroups, model, mut
                       </IconButton>
                     </Tooltip>
                   )}
-                  {actionType === ACTION_TYPES.LINK && (
+                  {actionTypes.includes(ACTION_TYPES.LINK) && (
                     <Tooltip title="Перейти по ссылке">
                       <IconButton component="a" href={artefactValue} target="_blank" style={{ padding: `4px` }}>
                         <LinkIcon />
                       </IconButton>
                     </Tooltip>
                   )}
-                  {actionType === ACTION_TYPES.EDIT && (
+                  {actionTypes.includes(ACTION_TYPES.EDIT) && (
                     <Tooltip title="Редактировать артефакт">
                       <IconButton onClick={() => setEditArtefact(artefact)} style={{ padding: `4px` }}>
                         <EditIcon />
@@ -147,10 +147,12 @@ const Home = ({ id, version, data, disableAction, api, disableGroups, model, mut
     <div>
       <ArtefactHistory open={openArtefact} handleClose={() => setOpenArtefact(null)} id={openArtefact} model={model} />
       <ArtefactEdit
+        api={api}
         open={openEditArtefact}
         handleClose={() => setEditArtefact(null)}
         artefact={openEditArtefact}
         model={model}
+        model_alias={model_alias}
         mutate={mutate}
       />
       <Table
