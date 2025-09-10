@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "webpack --config webpack.prod.js",
-    "serve": "cd dist && PORT=8000 npx serve",
+    "serve": "cd dist && PORT=8002 npx serve",
     "start": "webpack-dev-server --mode development --live-reload --config webpack.dev.js",
     "dev": "webpack serve --mode development --live-reload --config webpack.dev.js",
     "clean": "rm -rf dist",
@@ -27,6 +27,7 @@
     ]
   },
   "dependencies": {
+    "@module-federation/bridge-react": "0.18.4",
     "@apollo/client": "3.5.9",
     "@date-io/moment": "^1.3.13",
     "@material-ui/core": "^4.12.3",
