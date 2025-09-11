@@ -23,7 +23,10 @@ import LayoutHeader from '../Header'
 import subMenuByPath from '../Header/subMenuItems'
 import { MainMenu } from '../Menu'
 
-export const AppLayout = ({ uri, userPermissions, token, user, urlConfig, keycloak }) => {
+export const AppLayout = (props) => {
+  console.log('🐸 Pepe said >> AppLayout >> props:', props)
+  const { uri, userPermissions, token, user, urlConfig, keycloak } = props
+
   const [headerMenuOpened, setHeaderMenuOpened] = useState(true)
   const [mainMenuOpened, setMainMenuOpened] = useState(true)
   const { pathname } = useLocation()

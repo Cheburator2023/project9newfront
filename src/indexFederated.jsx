@@ -4,9 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 
 import { AppLayout } from './components/AppLayout/Layout/AppLayout'
 
-const App = () => (
+const App = (props) => (
   <BrowserRouter>
-    <AppLayout />
+    <AppLayout {...props} />
   </BrowserRouter>
 )
 
