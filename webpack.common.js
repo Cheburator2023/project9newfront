@@ -1,15 +1,15 @@
-const HtmlWebpackPlugin = require('html-webpack-plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin')
 
 // eslint-disable-next-line import/no-extraneous-dependencies
-const { ModuleFederationPlugin } = require('webpack').container;
+const { ModuleFederationPlugin } = require('webpack').container
 
-const path = require('path');
+const path = require('path')
 
-const federationConfig = require('./federation.config.json');
+const federationConfig = require('./federation.config.json')
 
-const deps = require('./package.json').dependencies;
+const deps = require('./package.json').dependencies
 
-const PUBLIC_PATH = process.env.PUBLIC_PATH || undefined;
+const PUBLIC_PATH = process.env.PUBLIC_PATH || undefined
 
 module.exports = {
   entry: {
@@ -20,7 +20,17 @@ module.exports = {
       ...federationConfig,
       filename: 'remoteEntry.js',
       shared: {
-         '@apollo/client': {
+        '@react-keycloak/web': {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps['@react-keycloak/web'],
+        },
+        'keycloak-js': {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps['keycloak-js'],
+        },
+        '@apollo/client': {
           singleton: true,
           eager: true,
           requiredVersion: deps['@apollo/client'],
@@ -79,5 +89,4 @@ module.exports = {
       },
     ],
   },
-};
-
+}
