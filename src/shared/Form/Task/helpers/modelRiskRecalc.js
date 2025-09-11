@@ -6,6 +6,8 @@ const mapValues = (formValues, artefacts) =>
 
     const artefact = artefacts.find((a) => a.ARTEFACT_ID === +id);
 
+    if (!artefact) return acc;
+
     const tech = artefact.ARTEFACT_TECH_LABEL;
 
     let value = ['dropdown'].includes(artefact.ARTEFACT_TYPE_DESC)
@@ -18,6 +20,8 @@ const mapValues = (formValues, artefacts) =>
   }, {});
 
 const getModelArtefactValue = (modelField, artefactTechLabel) => {
+  if (!modelField || typeof modelField !== 'object') return null;
+  
   const modelData = Object.entries(modelField)[0];
 
   if (!modelData) return null;
@@ -28,6 +32,8 @@ const getModelArtefactValue = (modelField, artefactTechLabel) => {
 
 const calcMrRateSegment = (values) => {
   const { validation_result, mr_sign_adjacency_model } = values;
+
+  if (!mr_sign_adjacency_model) return validation_result;
 
   const validationResultAdjacencyModel = getModelArtefactValue(mr_sign_adjacency_model, 'validation_result');
 
@@ -156,11 +162,13 @@ const calcMrRatioKProcesModels = (values) => {
 const calcMrRateAdjacency = (values) => {
   const { mr_sign_adjacency_model, mr_ratio_k_proces_models } = values;
 
-  const mrRatioKProcessAdjacencyModel = getModelArtefactValue(mr_sign_adjacency_model, 'mr_ratio_k_proces_models');
-
   const mrRatioKProcessModels = parseFloat(mr_ratio_k_proces_models);
 
   if (isInvalidCheck(mrRatioKProcessModels)) return 'н/д';
+
+  if (!mr_sign_adjacency_model) return toFormat(mrRatioKProcessModels);
+
+  const mrRatioKProcessAdjacencyModel = getModelArtefactValue(mr_sign_adjacency_model, 'mr_ratio_k_proces_models');
 
   if (!mrRatioKProcessAdjacencyModel) return toFormat(mrRatioKProcessModels);
 
