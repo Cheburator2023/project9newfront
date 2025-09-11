@@ -20,6 +20,26 @@ module.exports = {
       ...federationConfig,
       filename: 'remoteEntry.js',
       shared: {
+         '@apollo/client': {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps['@apollo/client'],
+        },
+        'graphql-request': {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps['graphql-request'],
+        },
+        graphql: {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps.graphql,
+        },
+        swr: {
+          singleton: true,
+          eager: true,
+          requiredVersion: deps.swr,
+        },
       },
     }),
     new HtmlWebpackPlugin({
