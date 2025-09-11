@@ -16,6 +16,8 @@ import { useState, useEffect, useMemo } from 'react';
 import EditArtefact from './EditArtefact';
 import styles from './styles.module.css';
 
+import { useKeycloakClient } from '../../../keycloak/useKeycloakClient';
+
 const ArtefactsList = (props) => {
   const [artefact, setArtefact] = useState(null);
   const [artefactValuesMaxId, setArtefactValuesMaxId] = useState(0);
@@ -23,7 +25,7 @@ const ArtefactsList = (props) => {
 
   const { data, height } = props;
 
-  const { keycloak } = useKeycloak();
+  const { keycloak } = useKeycloakClient();
 
   const getMaxArtefactId = (idsArray) => Math.max.apply(null, idsArray);
 

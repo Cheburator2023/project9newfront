@@ -18,7 +18,7 @@ import LayoutHeader from '../Header'
 import subMenuByPath from '../Header/subMenuItems'
 import LayoutMenu from '../Menu'
 
-export const Layout = ({ user, urlConfig }) => {
+export const AppLayout = ({ user, urlConfig }) => {
   const [headerMenuOpened, setHeaderMenuOpened] = useState(true)
   const [mainMenuOpened, setMainMenuOpened] = useState(true)
   const { pathname } = useLocation()
@@ -30,20 +30,23 @@ export const Layout = ({ user, urlConfig }) => {
     mainMenuOpened && classes.contentMain
   }`
 
+  const _urlConfig = urlConfig || {}
+  const _user = user || {}
+
   return (
-    <AppConfigContext.Provider value={urlConfig}>
-      <FetchProvider user={user}>
+    <AppConfigContext.Provider value={_urlConfig}>
+      <FetchProvider user={_user}>
         <ThemeProvider theme={theme}>
           <MuiPickersUtilsProvider utils={MomentUtils}>
             <DndProvider backend={HTML5Backend}>
-              <UserContext.Provider value={user}>
+              <UserContext.Provider value={_user}>
                 <div className={classes.root}>
-                  <LayoutMenu setMainMenuOpened={setMainMenuOpened} mainMenuOpened={mainMenuOpened} user={user} />
+                  <LayoutMenu setMainMenuOpened={setMainMenuOpened} mainMenuOpened={mainMenuOpened} user={_user} />
                   <LayoutHeader
                     setHeaderMenuOpened={setHeaderMenuOpened}
                     headerMenuOpened={headerMenuOpened}
                     mainMenuOpened={mainMenuOpened}
-                    user={user}
+                    user={_user}
                   />
                   <div className={contentClass}>
                     <AppRoutes />

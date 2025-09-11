@@ -9,10 +9,8 @@ const { GIT_REVISION } = process.env
 console.log('GIT_REVISION IS:', GIT_REVISION)
 
 export const AppRoutes = () => (
-  <BrowserRouter>
-    <Routes>
-      <Route path="/" element={<Navigate to="/sum" replace />} />
-      <Route index path="/sum/*" element={<RoutesComponent />} />
-    </Routes>
-  </BrowserRouter>
+  <Routes>
+    <Route path="/" element={<Navigate to="/sum" replace />} />
+    <Route index path="/sum/*" element={<RoutesComponent />} />
+  </Routes>
 )
