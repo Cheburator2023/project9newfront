@@ -1,42 +1,35 @@
-import MomentUtils from '@date-io/moment';
-import { ThemeProvider } from '@material-ui/core/styles';
-import { MuiPickersUtilsProvider } from '@material-ui/pickers';
+import MomentUtils from '@date-io/moment'
+import { ThemeProvider } from '@material-ui/core/styles'
+import { MuiPickersUtilsProvider } from '@material-ui/pickers'
+import React, { useState } from 'react'
+import { DndProvider } from 'react-dnd'
+import { HTML5Backend } from 'react-dnd-html5-backend'
+import { useLocation } from 'react-router-dom'
 
-import React, { useState } from 'react';
-import { DndProvider } from 'react-dnd';
-import { HTML5Backend } from 'react-dnd-html5-backend';
-import { useLocation } from 'react-router-dom';
+import { SUM_MF_PREFIX } from './constants'
+import useStyles from './styles'
+import { UserContext } from './UserContext'
 
-import { SUM_MF_PREFIX } from './constants';
+import FetchProvider from '../../../shared/FetchProvider'
+import theme from '../../../theme'
+import { AppConfigContext } from '../../App/AppConfigContext'
+import { AppRoutes } from '../../App/AppRoutes'
+import LayoutHeader from '../Header'
+import subMenuByPath from '../Header/subMenuItems'
+import LayoutMenu from '../Menu'
 
-import useStyles from './styles';
+export const Layout = ({ user, urlConfig }) => {
+  const [headerMenuOpened, setHeaderMenuOpened] = useState(true)
+  const [mainMenuOpened, setMainMenuOpened] = useState(true)
+  const { pathname } = useLocation()
 
-import { UserContext } from './UserContext';
-
-import FetchProvider from '../../../shared/FetchProvider';
-
-import theme from '../../../theme';
-
-import { AppConfigContext } from '../../App/AppConfigContext';
-
-import LayoutHeader from '../Header';
-import subMenuByPath from '../Header/subMenuItems';
-import LayoutMenu from '../Menu';
-
-const Layout = ({ children, user, urlConfig }) => {
-  const [headerMenuOpened, setHeaderMenuOpened] = useState(true);
-  const [mainMenuOpened, setMainMenuOpened] = useState(true);
-
-  const { pathname } = useLocation();
-
-  const pathnameWithoutPrefix = pathname.substring(SUM_MF_PREFIX.length);
-
-  const tabsCount = subMenuByPath(pathnameWithoutPrefix).items.length;
-
-  const classes = useStyles({ tabsCount });
+  const pathnameWithoutPrefix = pathname.substring(SUM_MF_PREFIX.length)
+  const tabsCount = subMenuByPath(pathnameWithoutPrefix).items.length
+  const classes = useStyles({ tabsCount })
   const contentClass = `${classes.content} ${headerMenuOpened && classes.contentOpen} ${
     mainMenuOpened && classes.contentMain
-  }`;
+  }`
+
   return (
     <AppConfigContext.Provider value={urlConfig}>
       <FetchProvider user={user}>
@@ -52,7 +45,9 @@ const Layout = ({ children, user, urlConfig }) => {
                     mainMenuOpened={mainMenuOpened}
                     user={user}
                   />
-                  <div className={contentClass}>{children}</div>
+                  <div className={contentClass}>
+                    <AppRoutes />
+                  </div>
                 </div>
               </UserContext.Provider>
             </DndProvider>
@@ -60,7 +55,5 @@ const Layout = ({ children, user, urlConfig }) => {
         </ThemeProvider>
       </FetchProvider>
     </AppConfigContext.Provider>
-  );
-};
-
-export default Layout;
+  )
+}

@@ -1,7 +1,7 @@
-import { createBridgeComponent } from '@module-federation/bridge-react';
+import { createBridgeComponent } from '@module-federation/bridge-react'
 
-import AppWithProviders from './components/App';
+import AppLayout from './components/AppLayout'
 
 export default createBridgeComponent({
-  rootComponent: AppWithProviders
-});
+  rootComponent: AppLayout,
+})

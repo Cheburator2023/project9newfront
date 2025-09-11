@@ -1,28 +1,28 @@
-import MomentUtils from '@date-io/moment';
-import CssBaseline from '@material-ui/core/CssBaseline';
-import { ThemeProvider } from '@material-ui/core/styles';
-import { MuiPickersUtilsProvider } from '@material-ui/pickers';
-import React, { useState, useEffect } from 'react';
-import { DndProvider } from 'react-dnd';
-import { HTML5Backend } from 'react-dnd-html5-backend';
+import MomentUtils from '@date-io/moment'
+import CssBaseline from '@material-ui/core/CssBaseline'
+import { ThemeProvider } from '@material-ui/core/styles'
+import { MuiPickersUtilsProvider } from '@material-ui/pickers'
+import React, { useState, useEffect } from 'react'
+import { DndProvider } from 'react-dnd'
+import { HTML5Backend } from 'react-dnd-html5-backend'
 
-import App from './App';
-import { AppConfigContext } from './AppConfigContext';
+import { AppConfigContext } from './AppConfigContext'
+import { AppRoutes } from './AppRoutes'
 
-import { getConfig } from '../../config';
-import theme from '../../theme';
+import { getConfig } from '../../config'
+import theme from '../../theme'
 
-const AppWithProviders = () => {
-  const [config, setConfig] = useState();
+export const AppWithProviders = () => {
+  const [config, setConfig] = useState()
 
   useEffect(() => {
-    (async () => {
-      setConfig(await getConfig());
-    })();
-  }, []);
+    ;(async () => {
+      setConfig(await getConfig())
+    })()
+  }, [])
 
   if (!config) {
-    return null;
+    return null
   }
 
   return (
@@ -31,12 +31,10 @@ const AppWithProviders = () => {
         <CssBaseline />
         <MuiPickersUtilsProvider utils={MomentUtils}>
           <DndProvider backend={HTML5Backend}>
-            <App />
+            <AppRoutes />
           </DndProvider>
         </MuiPickersUtilsProvider>
       </ThemeProvider>
     </AppConfigContext.Provider>
-  );
-};
-
-export default AppWithProviders;
+  )
+}

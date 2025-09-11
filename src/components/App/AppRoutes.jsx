@@ -8,7 +8,7 @@ const { GIT_REVISION } = process.env
 
 console.log('GIT_REVISION IS:', GIT_REVISION)
 
-const App = () => (
+export const AppRoutes = () => (
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<Navigate to="/sum" replace />} />
@@ -16,5 +16,3 @@ const App = () => (
     </Routes>
   </BrowserRouter>
 )
-
-export default App
