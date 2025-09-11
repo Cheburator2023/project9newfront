@@ -6,9 +6,9 @@ import { LogoutButton } from './LogoutButton'
 import MenuItemsList from './MenuItemsList'
 import useStyles from './styles'
 
-import { useKeycloakClient } from '../../../keycloak/useKeycloakClient'
 import { AppConfigContext } from '../../App/AppConfigContext'
 import { getPrimaryMenuItems, secondaryMenuItems } from '../Layout/constants'
+import { useKeycloak } from '../Layout/KeycloakContext'
 
 const filter = (groups) => (item) => {
   let check = true
@@ -21,10 +21,8 @@ const filter = (groups) => (item) => {
   return check
 }
 
-const MainMenu = ({ mainMenuOpened, user, setMainMenuOpened }) => {
+export const MainMenu = ({ keycloak, mainMenuOpened, user, setMainMenuOpened }) => {
   const { KABVAL_URL } = useContext(AppConfigContext)
-
-  const { keycloak } = useKeycloakClient()
 
   const classes = useStyles()
   const primaryMenuItems = getPrimaryMenuItems(KABVAL_URL)
@@ -36,7 +34,7 @@ const MainMenu = ({ mainMenuOpened, user, setMainMenuOpened }) => {
 
   const handleClickLogout = useCallback(() => {
     keycloak.logout({ redirectUri: window.location.origin })
-  }, [keycloak])
+  }, [])
 
   return (
     <Drawer variant="permanent" className={drawerClass} classes={{ paper: paperClass }}>
@@ -63,5 +61,3 @@ const MainMenu = ({ mainMenuOpened, user, setMainMenuOpened }) => {
     </Drawer>
   )
 }
-
-export default MainMenu

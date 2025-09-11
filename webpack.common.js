@@ -20,36 +20,26 @@ module.exports = {
       ...federationConfig,
       filename: 'remoteEntry.js',
       shared: {
-        '@react-keycloak/web': {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps['@react-keycloak/web'],
-        },
-        'keycloak-js': {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps['keycloak-js'],
-        },
-        '@apollo/client': {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps['@apollo/client'],
-        },
-        'graphql-request': {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps['graphql-request'],
-        },
-        graphql: {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps.graphql,
-        },
-        swr: {
-          singleton: true,
-          eager: true,
-          requiredVersion: deps.swr,
-        },
+        // '@apollo/client': {
+        //   singleton: true,
+        //   eager: true,
+        //   requiredVersion: deps['@apollo/client'],
+        // },
+        // 'graphql-request': {
+        //   singleton: true,
+        //   eager: true,
+        //   requiredVersion: deps['graphql-request'],
+        // },
+        // graphql: {
+        //   singleton: true,
+        //   eager: true,
+        //   requiredVersion: deps.graphql,
+        // },
+        // swr: {
+        //   singleton: true,
+        //   eager: true,
+        //   requiredVersion: deps.swr,
+        // },
       },
     }),
     new HtmlWebpackPlugin({

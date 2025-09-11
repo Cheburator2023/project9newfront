@@ -7,6 +7,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend'
 import { useLocation } from 'react-router-dom'
 
 import { SUM_MF_PREFIX } from './constants'
+import { KeycloakProvider } from './KeycloakContext'
 import useStyles from './styles'
 import { UserContext } from './UserContext'
 
@@ -16,9 +17,9 @@ import { AppConfigContext } from '../../App/AppConfigContext'
 import { AppRoutes } from '../../App/AppRoutes'
 import LayoutHeader from '../Header'
 import subMenuByPath from '../Header/subMenuItems'
-import LayoutMenu from '../Menu'
+import { MainMenu } from '../Menu'
 
-export const AppLayout = ({ user, urlConfig }) => {
+export const AppLayout = ({ user, urlConfig, keycloak }) => {
   const [headerMenuOpened, setHeaderMenuOpened] = useState(true)
   const [mainMenuOpened, setMainMenuOpened] = useState(true)
   const { pathname } = useLocation()
@@ -35,28 +36,35 @@ export const AppLayout = ({ user, urlConfig }) => {
 
   return (
     <AppConfigContext.Provider value={_urlConfig}>
-      <FetchProvider user={_user}>
-        <ThemeProvider theme={theme}>
-          <MuiPickersUtilsProvider utils={MomentUtils}>
-            <DndProvider backend={HTML5Backend}>
-              <UserContext.Provider value={_user}>
-                <div className={classes.root}>
-                  <LayoutMenu setMainMenuOpened={setMainMenuOpened} mainMenuOpened={mainMenuOpened} user={_user} />
-                  <LayoutHeader
-                    setHeaderMenuOpened={setHeaderMenuOpened}
-                    headerMenuOpened={headerMenuOpened}
-                    mainMenuOpened={mainMenuOpened}
-                    user={_user}
-                  />
-                  <div className={contentClass}>
-                    <AppRoutes />
+      <KeycloakProvider keycloak={keycloak}>
+        <FetchProvider user={_user}>
+          <ThemeProvider theme={theme}>
+            <MuiPickersUtilsProvider utils={MomentUtils}>
+              <DndProvider backend={HTML5Backend}>
+                <UserContext.Provider value={_user}>
+                  <div className={classes.root}>
+                    <MainMenu
+                      setMainMenuOpened={setMainMenuOpened}
+                      mainMenuOpened={mainMenuOpened}
+                      user={_user}
+                      keycloak={keycloak}
+                    />
+                    <LayoutHeader
+                      setHeaderMenuOpened={setHeaderMenuOpened}
+                      headerMenuOpened={headerMenuOpened}
+                      mainMenuOpened={mainMenuOpened}
+                      user={_user}
+                    />
+                    <div className={contentClass}>
+                      <AppRoutes />
+                    </div>
                   </div>
-                </div>
-              </UserContext.Provider>
-            </DndProvider>
-          </MuiPickersUtilsProvider>
-        </ThemeProvider>
-      </FetchProvider>
+                </UserContext.Provider>
+              </DndProvider>
+            </MuiPickersUtilsProvider>
+          </ThemeProvider>
+        </FetchProvider>
+      </KeycloakProvider>
     </AppConfigContext.Provider>
   )
 }
