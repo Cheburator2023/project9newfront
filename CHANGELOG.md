@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+## [1.11.1](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.11.0...v1.11.1) (2025-09-17)
+
+
+### Bug Fixes
+
+* исправлена ошибка в modelriskrecalc при обработке mr_sign_adjacency_model ([c826b4f](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/c826b4f764a772e8629055a029b559b8494abddb))
+
 # [1.11.0](https://git.sfera.inno.local/sumd/new-frontend/compare/v1.10.2...v1.11.0) (2025-08-28)
 
 
