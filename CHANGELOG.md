@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.12.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.11.1...v1.12.0) (2025-09-30)
+
+
+### Features
+
+* изменение схемы продуктивизация ([266e697](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/266e697f27d1ec83f073d162344173c089cfe84f))
+
 ## [1.11.1](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.11.0...v1.11.1) (2025-09-17)
 
 
