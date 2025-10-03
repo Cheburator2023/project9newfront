@@ -4,6 +4,7 @@ import useSWR from 'swr';
 
 import query from './query';
 import useStyles from './styles';
+import { formatDateForSumRM } from '../../../../utils/sumrmDateFormatter';
 
 import Modal from '../../../../shared/Modal';
 
@@ -40,7 +41,7 @@ const ArtefactHistory = ({ id, model }) => {
           <ListItem key={`artefact.history.${a.ARTEFACT_ID}.${i}`}>
             <ListItemText
               primary={a.ARTEFACT_STRING_VALUE || a.ARTEFACT_VALUE || 'Значение отсутствует'}
-              secondary={a.EFFECTIVE_FROM.dateFormatted.toString()}
+              secondary={formatDateForSumRM(a.EFFECTIVE_FROM.timestampt, a.EFFECTIVE_FROM.dateFormatted, a.ARTEFACT_ID)}
             />
           </ListItem>
         ))}
