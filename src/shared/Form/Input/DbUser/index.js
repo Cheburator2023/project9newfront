@@ -84,7 +84,7 @@ const UserInput = ({
             name={id}
             disabled={disabled}
             helperText={helperText}
-            error={(touched && Boolean(errors)) || (require && !value)}
+            error={touched && Boolean(errors)}
             style={{ width: '100%', marginBottom: 10 }}
             onChange={handleChange}
             onFocus={() => setOpen(true)}
