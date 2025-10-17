@@ -1,5 +1,17 @@
 # Semantic Versioning Changelog
 
+# [1.13.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.12.0...v1.13.0) (2025-10-17)
+
+
+### Bug Fixes
+
+* исправление отображения времени для артефактов sum rm ([11b3f83](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/11b3f8373aef5a3376e209efe5a00a5cb709a110))
+
+
+### Features
+
+* исправлена валидация поля владелец модели ([76c9f39](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/76c9f3945ccb6dc66fe3079b009b065b80cef3f0))
+
 # [1.12.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.11.1...v1.12.0) (2025-09-30)
 
 
