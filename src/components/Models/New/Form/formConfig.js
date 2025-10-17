@@ -49,7 +49,7 @@ export const BUSINESS_CUSTOMER_FIELD = {
   key: 56,
   type: 'dbuser',
   context: ['business_customer'],
-  require: false,
+  require: true,
   label: 'Владелец Модели / Алгоритма',
   helperText: 'Заполнить контактную информацию',
   hint: `ФИО Владельца Модели / алгоритма. Значения, введенные ранее, подтягиваются автоматически.`,
