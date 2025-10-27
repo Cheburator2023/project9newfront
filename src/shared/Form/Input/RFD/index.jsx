@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TextField } from '@material-ui/core';
+import { TextField, Checkbox } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 
 import Hint from '../Hint';
@@ -22,9 +22,8 @@ const useStyles = makeStyles((theme) => ({
 const RFDInput = (props) => {
   const classes = useStyles();
   const [rfdNumber, setRfdNumber] = useState('');
-  const [isActive, setIsActive] = useState(false);
+  const [isRfdEnabled, setIsRfdEnabled] = useState(false);
 
-  // Initialize state based on current value
   useEffect(() => {
     const rawValue = props.value;
     const value =
@@ -32,41 +31,59 @@ const RFDInput = (props) => {
         ? String(rawValue).trim()
         : '';
     
-    if (value && value !== 'Нет') {
-      // Extract number from "RFD-123" format
+    if (value === 'Нет') {
+      setRfdNumber('');
+      setIsRfdEnabled(false);
+    }
+    else if (value === '' || value === 'RFD-') {
+      setRfdNumber('');
+      setIsRfdEnabled(true);
+    }
+    else if (value.startsWith('RFD-')) {
       const match = value.match(/^RFD-(\d+)$/);
       if (match) {
         setRfdNumber(match[1]);
-        setIsActive(true);
+        setIsRfdEnabled(true);
       } else {
         const numberPart = String(value).replace(/^RFD-/, '').replace(/[^0-9]/g, '');
         setRfdNumber(numberPart);
-        setIsActive(!!numberPart);
+        setIsRfdEnabled(true);
       }
-    } else {
-      setRfdNumber('');
-      setIsActive(false);
     }
   }, [props.value]);
 
-  // Handle input change
-  const handleInputChange = (event) => {
-    const value = event.target.value || '';
+  const handleCheckboxChange = (e) => {
+    console.log('Checkbox clicked!', e.target.checked);
+    const checked = e.target.checked;
+    setIsRfdEnabled(checked);
     
-    // Remove "RFD-" prefix if user types it
-    let cleanValue = value.replace(/^RFD-/, '');
+    if (!checked) {
+      setRfdNumber('');
+      if (props.onChange) {
+        const syntheticEvent = {
+          target: { value: 'Нет', name: props.id }
+        };
+        props.onChange(syntheticEvent);
+      }
+    } else {
+      if (props.onChange) {
+        const syntheticEvent = {
+          target: { value: '', name: props.id }
+        };
+        props.onChange(syntheticEvent);
+      }
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    const cleanValue = inputValue.replace(/^RFD-/, '');
+    const numericValue = cleanValue.replace(/[^0-9]/g, '');
     
-    // Only allow numbers
-    const numbersOnly = cleanValue.replace(/[^0-9]/g, '');
-    setRfdNumber(numbersOnly);
+    setRfdNumber(numericValue);
     
-    // Set active state based on whether there are numbers
-    const hasNumbers = numbersOnly.length > 0;
-    setIsActive(hasNumbers);
-    
-    // Update parent with appropriate value
     if (props.onChange) {
-      const fullValue = hasNumbers ? `RFD-${numbersOnly}` : '';
+      const fullValue = numericValue ? `RFD-${numericValue}` : '';
       const syntheticEvent = {
         target: { value: fullValue, name: props.id }
       };
@@ -74,59 +91,60 @@ const RFDInput = (props) => {
     }
   };
 
-  // Handle focus - activate if user starts typing
-  const handleFocus = () => {
-    if (!isActive && rfdNumber.length === 0) {
-      setIsActive(true);
-    }
-  };
-
-  // Handle blur - deactivate if empty
   const handleBlur = () => {
-    if (!rfdNumber || !rfdNumber.trim()) {
-      setIsActive(false);
+    if (isRfdEnabled && !rfdNumber) {
       if (props.onChange) {
         const syntheticEvent = {
-          target: { value: 'Нет', name: props.id }
+          target: { value: '', name: props.id }
         };
         props.onChange(syntheticEvent);
       }
     }
   };
 
+  const displayValue = isRfdEnabled ? `RFD-${rfdNumber || ''}` : 'Нет';
+  const placeholder = isRfdEnabled ? 'Введите номер (только цифры)' : 'Нет';
   const error = props.touched && Boolean(props.errors);
-  const errorText = error ? `${props.errors} ${props.helperText ? '| ' : ' '}` : '';
-
-  // Determine display value and placeholder
-  const displayValue = isActive ? `RFD-${rfdNumber || ''}` : '';
-  const placeholder = isActive ? 'RFD-' : 'Нет';
+  const errorText = error ? `${props.errors}. ` : '';
 
   return (
-    <div className={classes.container}>
-      <div className={classes.textField}>
-        <TextField
-          variant="outlined"
-          id={`${props.id}-number`}
-          label={<Label {...props} />}
-          value={displayValue}
-          onChange={handleInputChange}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          disabled={props.disabled}
-          type="text"
-          placeholder={placeholder}
-          helperText={`${errorText}${props.helperText || 'Формат: RFD-XXXX (только цифры)'}`}
-          error={error}
-          style={{ width: '100%' }}
-          InputProps={{
-            classes: (props.label || '').toString().length > 40 ? classes.input : {},
-          }}
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
+        <Checkbox
+          checked={isRfdEnabled}
+          onChange={handleCheckboxChange}
+          name={`${props.id}-checkbox`}
+          color="primary"
         />
+        <span style={{ userSelect: 'none' }}>
+          Обязательный RFD
+        </span>
       </div>
       
-      {props.hint && <Hint title={props.hint} select />}
+      <div className={classes.container}>
+        <div className={classes.textField}>
+          <TextField
+            variant="outlined"
+            id={`${props.id}-number`}
+            label={<Label {...props} require={isRfdEnabled && props.require} />}
+            value={displayValue}
+            onChange={handleInputChange}
+            onBlur={handleBlur}
+            disabled={props.disabled || !isRfdEnabled}
+            type="text"
+            placeholder={placeholder}
+            helperText={`${errorText}${props.helperText || 'Формат: RFD-XXXX (только цифры)'}`}
+            error={error}
+            style={{ width: '100%' }}
+            InputProps={{
+              classes: (props.label || '').toString().length > 40 ? classes.input : {},
+            }}
+          />
+        </div>
+        {props.hint && <Hint title={props.hint} select />}
+      </div>
     </div>
   );
 };
 
-export default RFDInput; 
+export default RFDInput;

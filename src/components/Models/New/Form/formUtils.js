@@ -85,17 +85,28 @@ export const generateValidationSchema = (fields) => {
       fieldSchema = fieldSchema.required('Обязательный');
     }
 
-    // Add specific validation for RFD fields
     if (field.type === 'RFD') {
-      fieldSchema = Yup.string().test(
-        'rfd-format',
-        'RFD должен быть в формате "Нет" или "RFD-XXXX" (где XXXX - цифры)',
-        (value) => {
-          if (!value) return true; // Allow empty, will default to "Нет"
-          if (value === 'Нет') return true;
-          return /^RFD-\d+$/.test(value);
-        }
-      );
+      fieldSchema = Yup.string()
+        .test(
+          'rfd-format',
+          'RFD должен быть в формате "Нет" или "RFD-XXXX" (где XXXX - цифры)',
+          (value) => {
+            if (!value || value === 'Нет') return true;
+            return /^RFD-\d+$/.test(value);
+          }
+        )
+        .test(
+          'rfd-required',
+          'Обязательное поле. Укажите номер RFD или снимите галочку.',
+          (value) => {
+            if (field.require) {
+              if (value === 'Нет') return true;
+              if (!value || value.trim() === '' || value === 'RFD-') return false;
+              return true;
+            }
+            return true;
+          }
+        );
     }
     // Add specific validation for dbuser fields
     else if (field.type === 'dbuser') {
