@@ -62,7 +62,7 @@ export const generateInitialValues = (fields) => {
     // Handle artifact fields (they should be text input, not arrays)
     else if (field.id.startsWith('artefact-')) {
       values[field.id] = '';
-    } else if (['text', 'user'].includes(field.type)) {
+    } else if (['text', 'user', 'dbuser'].includes(field.type)) {
       values[field.id] = '';
     } else if (field.id === 'PARENT_MODEL_ID') {
       values[field.id] = '';
@@ -96,6 +96,10 @@ export const generateValidationSchema = (fields) => {
           return /^RFD-\d+$/.test(value);
         }
       );
+    }
+    // Add specific validation for dbuser fields
+    else if (field.type === 'dbuser') {
+      fieldSchema = Yup.string().required('Обязательный');
     }
     // Add specific validation rules based on field key
     else if (FIELD_VALIDATION_RULES.SINGLE_SELECTION.includes(field.key)) {

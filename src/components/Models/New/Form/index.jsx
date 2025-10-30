@@ -146,7 +146,7 @@ const NewModelForm = ({ data, graphql }) => {
               
               const inputProps = {
                 ...field,
-                value: values[field.id] || (field.type === 'text' || field.type === 'user' || field.type === 'RFD' ? '' : []),
+                value: values[field.id] || (field.type === 'text' || field.type === 'user' || field.type === 'dbuser' || field.type === 'RFD' ? '' : []),
                 onChange: (e) => setFieldValue(field.id, e.target.value),
                 touched: touched[field.id],
                 errors: errors[field.id],
