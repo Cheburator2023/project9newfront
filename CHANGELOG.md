@@ -1,5 +1,22 @@
 # Semantic Versioning Changelog
 
+# [1.14.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.13.0...v1.14.0) (2025-10-31)
+
+
+### Bug Fixes
+
+* mf fixed ([d7e9786](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/d7e97862c0a1050eea01029314e16b68394110b9))
+* mf fixed ([ea49234](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/ea49234fe60b15115d771ba75f4171d34d8c4ca5))
+* providers fix ([6c687c8](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/6c687c84b49e1f56f58c0eb023b298ede95d6f0a))
+* providers fixed ([ac33d73](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/ac33d7309900c84beabcaa5c37400707ce6c9e33))
+* providers fixed ([67b0f6d](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/67b0f6d1c875de11ce9b64a94b25ff4c978b3546))
+* providers fixed ([79f9d7e](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/79f9d7e181ff5e05e36b28cd94979e343ba16b21))
+
+
+### Features
+
+* **graphql:** add graphql and apollo client integration with auth ([d538ee9](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/d538ee99899aed4c1e8d127aa9071d5103dcab97))
+
 # [1.13.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.12.0...v1.13.0) (2025-10-17)
 
 
