@@ -26,7 +26,7 @@ module.exports = merge(common, {
     static: {
       directory: path.join(__dirname, 'dist'),
     },
-    port: 4001,
+    port: 8002,
     historyApiFallback: { disableDotRule: true },
     hot: true,
     allowedHosts: ['all'],

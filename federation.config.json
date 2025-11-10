@@ -1,7 +1,6 @@
 {
   "name": "sum",
   "exposes": {
-    "./Routes": "./src/components/App/routes",
-    "./Layout": "./src/components/AppLayout"
+    "./App": "./src/indexFederated"
   }
 }

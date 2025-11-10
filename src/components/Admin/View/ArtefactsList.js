@@ -8,68 +8,68 @@ import {
   Paper,
   Tooltip,
   Button,
-} from '@material-ui/core';
-import EditIcon from '@material-ui/icons/Edit';
-import { useKeycloak } from '@react-keycloak/web';
-import { useState, useEffect, useMemo } from 'react';
+} from '@material-ui/core'
+import EditIcon from '@material-ui/icons/Edit'
+import { useState, useEffect, useMemo } from 'react'
 
-import EditArtefact from './EditArtefact';
-import styles from './styles.module.css';
+import EditArtefact from './EditArtefact'
+import styles from './styles.module.css'
+
+import { useKeycloak } from '../../AppLayout/Layout/KeycloakContext'
 
 const ArtefactsList = (props) => {
-  const [artefact, setArtefact] = useState(null);
-  const [artefactValuesMaxId, setArtefactValuesMaxId] = useState(0);
-  const [searchValue, setSearchValue] = useState('');
+  const [artefact, setArtefact] = useState(null)
+  const [artefactValuesMaxId, setArtefactValuesMaxId] = useState(0)
+  const [searchValue, setSearchValue] = useState('')
+  const keycloak = useKeycloak()
 
-  const { data, height } = props;
+  const { data, height } = props
 
-  const { keycloak } = useKeycloak();
-
-  const getMaxArtefactId = (idsArray) => Math.max.apply(null, idsArray);
+  const getMaxArtefactId = (idsArray) => Math.max.apply(null, idsArray)
 
   useEffect(() => {
-    const valuesIds = [];
+    const valuesIds = []
     data.artefacts.forEach((artefact) => {
       if (artefact.ARTEFACT_TYPE_ID === 3 || artefact.ARTEFACT_TYPE_ID === 5) {
         artefact.VALUES.forEach((value) => {
-          valuesIds.push(value.ARTEFACT_VALUE_ID);
-        });
+          valuesIds.push(value.ARTEFACT_VALUE_ID)
+        })
       }
-    });
-    const maxValueId = getMaxArtefactId(valuesIds);
-    setArtefactValuesMaxId(maxValueId);
-  }, [data.artefacts]);
+    })
+    const maxValueId = getMaxArtefactId(valuesIds)
+    setArtefactValuesMaxId(maxValueId)
+  }, [data.artefacts])
 
   const editButtonClickHandler = (e, clickedArtefact) => {
-    setArtefact(clickedArtefact);
-  };
+    setArtefact(clickedArtefact)
+  }
 
   const modalCloseHandler = (shouldRefetchData) => {
-    setArtefact(null);
+    setArtefact(null)
     if (shouldRefetchData) {
-      props.refetchData();
+      props.refetchData()
     }
-  };
+  }
 
   const searchFieldChangeHandler = (e) => {
-    setSearchValue(e.target.value);
-  };
+    setSearchValue(e.target.value)
+  }
 
   const artefactTypesDictionary = useMemo(
     () =>
       !data.types
         ? {}
         : data.types.reduce((acc, curr) => {
-            acc[curr.ARTEFACT_TYPE_ID] = curr.ARTEFACT_TYPE_DESC;
-            return acc;
+            acc[curr.ARTEFACT_TYPE_ID] = curr.ARTEFACT_TYPE_DESC
+            return acc
           }, {}),
     [data.types],
-  );
+  )
 
   const artefactsToRender = useMemo(() => {
     const artefacts = !searchValue
       ? data.artefacts
-      : data.artefacts.filter((searchFilterArtefact) => searchFilterArtefact.ARTEFACT_LABEL.includes(searchValue));
+      : data.artefacts.filter((searchFilterArtefact) => searchFilterArtefact.ARTEFACT_LABEL.includes(searchValue))
     return artefacts.map((art) => (
       <ListItem key={art.ARTEFACT_ID}>
         {art.BPMN_NAME ? (
@@ -89,8 +89,8 @@ const ArtefactsList = (props) => {
           </Tooltip>
         </ListItemSecondaryAction>
       </ListItem>
-    ));
-  }, [searchValue, data.artefacts]);
+    ))
+  }, [searchValue, data.artefacts])
 
   return (
     <>
@@ -125,14 +125,14 @@ const ArtefactsList = (props) => {
       <Button
         variant="contained"
         onClick={() => {
-          const win = window.open(keycloak.authServerUrl, '_blank');
-          win.focus();
+          const win = window.open(keycloak.authServerUrl, '_blank')
+          win.focus()
         }}
       >
-        Keycloack
+        Keycloak
       </Button>
     </>
-  );
-};
+  )
+}
 
-export default ArtefactsList;
+export default ArtefactsList

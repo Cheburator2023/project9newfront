@@ -1,42 +1,40 @@
-import { Drawer, List, ListItem, ListItemIcon, ListItemText, Divider } from '@material-ui/core';
-import { Menu, MenuOpen } from '@material-ui/icons';
-import { useKeycloak } from '@react-keycloak/web';
-import React, { useCallback, useContext } from 'react';
+import { Drawer, List, ListItem, ListItemIcon, ListItemText, Divider } from '@material-ui/core'
+import { Menu, MenuOpen } from '@material-ui/icons'
+import React, { useCallback, useContext } from 'react'
 
-import { LogoutButton } from './LogoutButton';
-import MenuItemsList from './MenuItemsList';
-import useStyles from './styles';
+import { LogoutButton } from './LogoutButton'
+import MenuItemsList from './MenuItemsList'
+import useStyles from './styles'
 
-import { AppConfigContext } from '../../App/AppConfigContext';
-import { getPrimaryMenuItems, secondaryMenuItems } from '../Layout/constants';
+import { AppConfigContext } from '../../App/AppConfigContext'
+import { getPrimaryMenuItems, secondaryMenuItems } from '../Layout/constants'
+import { useKeycloak } from '../Layout/KeycloakContext'
 
 const filter = (groups) => (item) => {
-  let check = true;
+  let check = true
   if (item.disable) {
-    check = check && !item.disable.filter((g) => groups.includes(g)).length;
+    check = check && !item.disable.filter((g) => groups.includes(g)).length
   }
   if (item.filter) {
-    check = check && item.allow.filter((g) => groups.includes(g)).length > 0;
+    check = check && item.allow.filter((g) => groups.includes(g)).length > 0
   }
-  return check;
-};
+  return check
+}
 
-const MainMenu = ({ mainMenuOpened, user, setMainMenuOpened }) => {
-  const { KABVAL_URL } = useContext(AppConfigContext);
+export const MainMenu = ({ keycloak, mainMenuOpened, user, setMainMenuOpened }) => {
+  const { KABVAL_URL } = useContext(AppConfigContext)
 
-  const { keycloak } = useKeycloak();
+  const classes = useStyles()
+  const primaryMenuItems = getPrimaryMenuItems(KABVAL_URL)
 
-  const classes = useStyles();
-  const primaryMenuItems = getPrimaryMenuItems(KABVAL_URL);
+  const drawerClass = `${classes.root} ${mainMenuOpened ? classes.rootOpen : classes.rootClose}`
+  const paperClass = `${classes.paper} ${mainMenuOpened ? classes.rootOpen : classes.rootClose}`
 
-  const drawerClass = `${classes.root} ${mainMenuOpened ? classes.rootOpen : classes.rootClose}`;
-  const paperClass = `${classes.paper} ${mainMenuOpened ? classes.rootOpen : classes.rootClose}`;
-
-  const menuMainHandleClick = () => setMainMenuOpened(!mainMenuOpened);
+  const menuMainHandleClick = () => setMainMenuOpened(!mainMenuOpened)
 
   const handleClickLogout = useCallback(() => {
-    keycloak.logout({ redirectUri: window.location.origin });
-  }, [keycloak]);
+    keycloak.logout({ redirectUri: window.location.origin })
+  }, [])
 
   return (
     <Drawer variant="permanent" className={drawerClass} classes={{ paper: paperClass }}>
@@ -61,7 +59,5 @@ const MainMenu = ({ mainMenuOpened, user, setMainMenuOpened }) => {
       <MenuItemsList items={user.groups && secondaryMenuItems.filter(filter(user.groups))} />
       <LogoutButton onClick={handleClickLogout} mainMenuOpened={mainMenuOpened} />
     </Drawer>
-  );
-};
-
-export default MainMenu;
+  )
+}
