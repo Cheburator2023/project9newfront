@@ -36,7 +36,7 @@ export const STATIC_ARTIFACTS = [
     ARTEFACT_LABEL: 'Укажите RFD',
     ARTEFACT_HINT: 'Указывается ключ из Сфера.Задачи/Jira в формате код проектной области – номер. Например: RFD-2061',
     ARTEFACT_TYPE_DESC: 'rfd', 
-    IS_REQUIRED_FLG: false,
+    IS_REQUIRED_FLG: true,
     IS_MULTI_FILL_FLG: 0,
     IS_CLASS_FLG: 0,
     VALUES: [], // Empty array since it's a user input field
