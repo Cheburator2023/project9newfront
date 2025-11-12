@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.15.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.14.0...v1.15.0) (2025-11-12)
+
+
+### Features
+
+* добавлена валидация обязательного поля rfd с возможностью выбора нет через чекбокс ([cb57c30](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/cb57c30723a41ced5f6d3080a555ef434985a6b5))
+
 # [1.14.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.13.0...v1.14.0) (2025-10-31)
 
 
