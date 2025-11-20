@@ -100,6 +100,7 @@ const Model = () => {
     const modelEpic12Artefact = getArtefactByName(modelArtefacts, 'model_epic_12');
     const modelEpic12DateArtefact = getArtefactByName(modelArtefacts, 'model_epic_12_date');
     const modelPsiProtocolArtefact = getArtefactByName(modelArtefacts, 'psi_protocol');
+    const devTeamArtefact = getArtefactByName(modelArtefacts, 'dev_team');
 
     const isUserHasEditPermission = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_EDIT_ARTEFACT);
 
@@ -212,7 +213,24 @@ const Model = () => {
         ],
       };
 
-      return [...modelArtefacts, newModelIdArtefact];
+      modelArtefacts = [...modelArtefacts, newModelIdArtefact];
+    }
+
+    if (!devTeamArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputModelDevTeamArtefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'dev_team');
+
+      const newModelDevTeamArtefact = {
+        ...inputModelDevTeamArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission && isActiveModel ? '1' : '0',
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newModelDevTeamArtefact];
     }
 
     return modelArtefacts;
@@ -261,6 +279,7 @@ const Model = () => {
 
     return userHasAccess && !isStopModelAlreadyRunning;
   };
+
   const getLastInstance = ({ instances }) => {
     const sortedInstances = [...instances].sort((a, b) => Number(a.CREATE_DTTM) - Number(b.CREATE_DTTM));
 
