@@ -1,5 +1,13 @@
 # Semantic Versioning Changelog
 
+# [1.16.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.15.0...v1.16.0) (2025-12-01)
+
+
+### Features
+
+* add dev_team artefact to model main info section ([34473fa](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/34473fa818c19e4b1d7ec84c3fb1befc73131cbb))
+* update model usage edit period params ([04e7c64](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/04e7c640349f872918d77cd301ca7b43feca10ac))
+
 # [1.15.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.14.0...v1.15.0) (2025-11-12)
 
 
