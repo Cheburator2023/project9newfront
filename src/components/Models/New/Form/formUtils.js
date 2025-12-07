@@ -1,13 +1,14 @@
 import * as Yup from 'yup';
-import { 
-    FIELD_VALIDATION_RULES, 
-    USER_GROUPS, 
-    STATIC_FIELDS, 
+import {
+    FIELD_VALIDATION_RULES,
+    USER_GROUPS,
+    STATIC_FIELDS,
     STATIC_ARTIFACTS,
-    MIPM_FIELD, 
-    BUSINESS_CUSTOMER_FIELD, 
-    createParentModelField, 
-    createClassificatorField  
+    MIPM_FIELD,
+    BUSINESS_CUSTOMER_FIELD,
+    CLASSIFICATOR_FIELDS_ORDER,
+    createParentModelField,
+    createClassificatorField
 } from './formConfig';
 
 
@@ -21,7 +22,7 @@ export const buildFormFields = (user, data) => {
   fields.push(...STATIC_FIELDS);
 
   // Add static artifacts (fields that behave like artifacts but are always present)
-  const staticArtifactFields = STATIC_ARTIFACTS.map((artefact, index) => 
+  const staticArtifactFields = STATIC_ARTIFACTS.map((artefact, index) =>
     createClassificatorField(artefact, index)
   );
   fields.push(...staticArtifactFields);
@@ -40,10 +41,15 @@ export const buildFormFields = (user, data) => {
 
   // Add classificator fields with proper ordering
   if (data?.classificators && Array.isArray(data.classificators)) {
-    const classificatorFields = data.classificators.map((artefact, index) => 
-      createClassificatorField(artefact, STATIC_ARTIFACTS.length + index)
-    );
-    fields.push(...classificatorFields);
+    const classificatorFields = data.classificators.map((artefact, index) => {
+        const base = CLASSIFICATOR_FIELDS_ORDER.find(item => item.ARTEFACT_ID === artefact.ARTEFACT_ID)
+        const merged = base ? { ...base, ...artefact } : artefact
+
+        return createClassificatorField(merged, STATIC_ARTIFACTS.length + index)
+      }
+    )
+
+    fields.push(...classificatorFields)
   }
 
   // Sort fields by their order property
@@ -129,7 +135,7 @@ export const generateValidationSchema = (fields) => {
  */
 export const transformFormValuesToArtefacts = (classificators, formValues) => {
   const allArtifacts = [];
-  
+
   // Add static artifacts
   if (STATIC_ARTIFACTS) {
     STATIC_ARTIFACTS.forEach(artefact => {
@@ -150,7 +156,7 @@ export const transformFormValuesToArtefacts = (classificators, formValues) => {
     const dynamicArtifacts = classificators
       .reduce((artefacts, classificator) => {
         const values = formValues[`artefact-${classificator.ARTEFACT_ID}`];
-        
+
         if (!values) return artefacts;
 
         const transformedValues = values.map((valueId) => {
@@ -167,7 +173,7 @@ export const transformFormValuesToArtefacts = (classificators, formValues) => {
         return artefacts;
       }, [])
       .filter((item) => item.ARTEFACT_STRING_VALUE !== '' || item.ARTEFACT_VALUE_ID);
-    
+
     allArtifacts.push(...dynamicArtifacts);
   }
 

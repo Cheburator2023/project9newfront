@@ -35,7 +35,7 @@ export const STATIC_ARTIFACTS = [
     ARTEFACT_DESC: 'RFD',
     ARTEFACT_LABEL: 'Укажите RFD',
     ARTEFACT_HINT: 'Указывается ключ из Сфера.Задачи/Jira в формате код проектной области – номер. Например: RFD-2061',
-    ARTEFACT_TYPE_DESC: 'rfd', 
+    ARTEFACT_TYPE_DESC: 'rfd',
     IS_REQUIRED_FLG: true,
     IS_MULTI_FILL_FLG: 0,
     IS_CLASS_FLG: 0,
@@ -70,7 +70,7 @@ export const MIPM_FIELD = {
 
 // Field validation rules
 export const FIELD_VALIDATION_RULES = {
-  SINGLE_SELECTION: [7, 781], // Fields that require exactly one selection
+  SINGLE_SELECTION: [7, 781, 918], // Fields that require exactly one selection
   MULTI_SELECTION: [6], // Fields that require at least one selection
 };
 
@@ -86,20 +86,38 @@ export const FIELD_ORDER = {
   MODEL_NAME: 1,
   MODEL_DESC: 2,
   RFD: 3,
-  
+
   // Conditional fields (based on user permissions)
   MIPM: 5,
-  
+
   // Dynamic fields (from data)
   PARENT_MODEL_ID: 8,
-  
+
   // Business fields
   BUSINESS_CUSTOMER: 10,
-  
+
   // Classificator fields (dynamic, will be positioned after static fields)
   CLASSIFICATOR_START: 20, // Base order for classificators
   CLASSIFICATOR_END: 100,   // End range for classificators
 };
+
+export const CLASSIFICATOR_FIELDS_ORDER = [
+  {
+    ARTEFACT_ID: 6,
+    ARTEFACT_TECH_LABEL: 'business_customer_departament',
+    order: FIELD_ORDER.CLASSIFICATOR_START,
+  },
+  {
+    ARTEFACT_ID: 7,
+    ARTEFACT_TECH_LABEL: 'Departament',
+    order: FIELD_ORDER.CLASSIFICATOR_START + 1,
+  },
+  {
+    ARTEFACT_ID: 918,
+    ARTEFACT_TECH_LABEL: 'dev_team',
+    order: FIELD_ORDER.CLASSIFICATOR_START + 2,
+  }
+]
 
 // Field factory functions
 export const createParentModelField = (cards) => ({
@@ -137,10 +155,10 @@ export const createClassificatorField = (artefact, index = 0) => ({
 // Helper function to insert field at specific position
 export const insertFieldAtPosition = (fields, newField, position) => {
   const sortedFields = [...fields].sort((a, b) => (a.order || 999) - (b.order || 999));
-  
+
   // Find insertion point
   const insertIndex = sortedFields.findIndex(field => (field.order || 999) > position);
-  
+
   if (insertIndex === -1) {
     // Insert at the end
     sortedFields.push(newField);
@@ -148,7 +166,7 @@ export const insertFieldAtPosition = (fields, newField, position) => {
     // Insert at specific position
     sortedFields.splice(insertIndex, 0, newField);
   }
-  
+
   return sortedFields;
 };
 
@@ -156,7 +174,7 @@ export const insertFieldAtPosition = (fields, newField, position) => {
 export const addFieldAfter = (fields, newField, afterFieldId) => {
   const sortedFields = [...fields].sort((a, b) => (a.order || 999) - (b.order || 999));
   const afterFieldIndex = sortedFields.findIndex(field => field.id === afterFieldId);
-  
+
   if (afterFieldIndex === -1) {
     // Field not found, add at the end
     sortedFields.push(newField);
@@ -165,6 +183,6 @@ export const addFieldAfter = (fields, newField, afterFieldId) => {
     newField.order = afterField.order + 1;
     sortedFields.splice(afterFieldIndex + 1, 0, newField);
   }
-  
+
   return sortedFields;
-}; 
+};
