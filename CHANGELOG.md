@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.17.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.16.0...v1.17.0) (2025-12-08)
+
+
+### Features
+
+* add new field to create model form ([dad16c2](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/dad16c2244e106ee774403a966f18c1c51b6c008))
+
 # [1.16.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.15.0...v1.16.0) (2025-12-01)
 
 
