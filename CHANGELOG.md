@@ -1,5 +1,12 @@
 # Semantic Versioning Changelog
 
+# [1.18.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.17.0...v1.18.0) (2026-01-28)
+
+
+### Features
+
+* update allocation edit period ([fd2e25c](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/fd2e25c9370c1a7c5eae6858472286f8a5151412))
+
 # [1.17.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.16.0...v1.17.0) (2025-12-08)
 
 
