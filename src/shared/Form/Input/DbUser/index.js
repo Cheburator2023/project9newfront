@@ -37,16 +37,56 @@ const UserInput = ({
 }) => {
   const classes = useStyles({ hint });
   const [textValue, setTextValue] = React.useState(value);
+  const [debouncedSearch, setDebouncedSearch] = React.useState(value || '');
   const [open, setOpen] = React.useState(null);
+  const [allUsers, setAllUsers] = React.useState([]);
+  const [offset, setOffset] = React.useState(0);
+  const [hasMore, setHasMore] = React.useState(true);
+  const [isLoading, setIsLoading] = React.useState(false);
+  const listRef = React.useRef(null);
 
-  const filter = (item) => `${item.username}`.toLowerCase().split(textValue.toString().toLowerCase()).length > 1;
+  const PAGE_SIZE = 50;
+
+  const filter = (item) => {
+    if (!textValue) return true;
+    const searchText = textValue.toString().toLowerCase();
+    return item.username.toLowerCase().includes(searchText);
+  };
 
   React.useEffect(() => {
     if (!value) setTextValue(value);
   }, [value]);
 
-  const vars = React.useMemo(() => ({ groups: context }), [context]);
-  const { data } = useSWR([query, vars]);
+  React.useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(textValue || ''), 300);
+    return () => clearTimeout(t);
+  }, [textValue]);
+
+  React.useEffect(() => {
+    setAllUsers([]);
+    setOffset(0);
+    setHasMore(true);
+  }, [debouncedSearch]);
+
+  const vars = React.useMemo(
+    () => ({ search: debouncedSearch, first: offset, max: PAGE_SIZE }),
+    [debouncedSearch, offset]
+  );
+  const { data } = useSWR([query, vars], {
+    onSuccess: (newData) => {
+      if (newData?.users) {
+        setIsLoading(false);
+        if (offset === 0) {
+          setAllUsers(newData.users);
+        } else {
+          setAllUsers((prev) => [...prev, ...newData.users]);
+        }
+        if (newData.users.length < PAGE_SIZE) {
+          setHasMore(false);
+        }
+      }
+    },
+  });
 
   const handleChange = (e) => {
     const v = e.target.value;
@@ -61,7 +101,7 @@ const UserInput = ({
 
   const handleClick = (v) => {
     setTextValue(v);
-    if (custom) return onChange(data.users.find((u) => u.username === v));
+    if (custom) return onChange(allUsers.find((u) => u.username === v));
     onChange({ target: { value: v } });
   };
 
@@ -69,6 +109,16 @@ const UserInput = ({
     const oldIndex = arr.findIndex((a) => a.id === item.id);
     if (oldIndex === index) return true;
     return false;
+  };
+
+  const handleScroll = (e) => {
+    const element = e.target;
+    const bottom = element.scrollHeight - element.scrollTop <= element.clientHeight + 50;
+    
+    if (bottom && hasMore && !isLoading) {
+      setIsLoading(true);
+      setOffset((prev) => prev + PAGE_SIZE);
+    }
   };
 
   return (
@@ -94,13 +144,18 @@ const UserInput = ({
         {hint && <Hint title={hint} select />}
       </div>
       <Collapse in={open} unmountOnExit>
-        <Paper className={classes.users}>
+        <Paper className={classes.users} ref={listRef} onScroll={handleScroll}>
           <List component="div" disablePadding>
-            {(data && data.users ? data.users.filter(filterDuplicate) : []).filter(filter).map((item) => (
+            {allUsers.filter(filterDuplicate).filter(filter).map((item) => (
               <ListItem key={`user.${item.id}`} component="div" button onClick={() => handleClick(item.username)}>
                 <ListItemText primary={`${item.username}`} />
               </ListItem>
             ))}
+            {isLoading && (
+              <ListItem>
+                <ListItemText primary="Загрузка..." style={{ textAlign: 'center', color: '#999' }} />
+              </ListItem>
+            )}
           </List>
         </Paper>
       </Collapse>
