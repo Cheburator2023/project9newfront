@@ -146,11 +146,17 @@ const UserInput = ({
       <Collapse in={open} unmountOnExit>
         <Paper className={classes.users} ref={listRef} onScroll={handleScroll}>
           <List component="div" disablePadding>
-            {allUsers.filter(filterDuplicate).filter(filter).map((item) => (
-              <ListItem key={`user.${item.id}`} component="div" button onClick={() => handleClick(item.username)}>
-                <ListItemText primary={`${item.username}`} />
-              </ListItem>
-            ))}
+            {allUsers.filter(filterDuplicate).filter(filter).map((item) => {
+              const firstName = item.firstName || '';
+              const lastName = item.lastName || '';
+              const fullName = `${firstName} ${lastName}`.trim();
+              const displayName = fullName || item.username;
+              return (
+                <ListItem key={`user.${item.id}`} component="div" button onClick={() => handleClick(item.username)}>
+                  <ListItemText primary={displayName} />
+                </ListItem>
+              );
+            })}
             {isLoading && (
               <ListItem>
                 <ListItemText primary="Загрузка..." style={{ textAlign: 'center', color: '#999' }} />
