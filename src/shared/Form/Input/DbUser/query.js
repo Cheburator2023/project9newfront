@@ -1,6 +1,6 @@
 const query = `
-    query($groups: [String]) {
-        users (groups: $groups, db: true) {
+    query($search: String, $first: Int, $max: Int) {
+        users(search: $search, first: $first, max: $max) {
             id
             username
             firstName

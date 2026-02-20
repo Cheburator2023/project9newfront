@@ -35,7 +35,7 @@ const AddUserModal = ({ open, handleClose, graphql, model }) => {
       query,
       vars: {
         model,
-        user: newUser,
+        user: { ...newUser, group: newUser.group ?? context },
       },
     });
     if (addStatus.addUser) handleClose();
