@@ -1,5 +1,18 @@
 # Semantic Versioning Changelog
 
+# [1.19.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.18.0...v1.19.0) (2026-02-24)
+
+
+### Bug Fixes
+
+* вернул список пользователей во владельце моделей из assigne_hist ([4288b16](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/4288b167962817916ab0f8f71f69905a508a923f))
+* исправлено отображение пользователя для владельца модели ([f036e51](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/f036e51ba11edff8889c65d2e5a3bbca2ee9ae35))
+
+
+### Features
+
+* добавлена выгрузка пользователей из keyckloak ([0e785ac](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/0e785ac319f9a79b580181c6bf0d42e9c4870254))
+
 # [1.18.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.17.0...v1.18.0) (2026-01-28)
 
 
