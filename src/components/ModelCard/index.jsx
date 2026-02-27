@@ -360,6 +360,7 @@ const Model = () => {
                 id={data.card.ROOT_MODEL_ID}
                 model={data.card.MODEL_ID}
                 version={data.card.MODEL_VERSION}
+                model_alias={data.card.MODEL_ALIAS}
                 data={data.card.ARTEFACTS}
                 mutate={handleRefetchModel}
               />
