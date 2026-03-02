@@ -7,7 +7,6 @@ import {
   isFileField,
   getPayload,
   isFileLike,
-  ts
 } from './helpers/artefactFileUpload'
 
 import { UPDATE_ARTEFACTS_HISTORY } from './mutations'
@@ -39,7 +38,7 @@ const ArtefactEdit = ({ api, open, handleClose, artefact, model, model_alias, mu
     const file = Array.isArray(payload) ? payload.find(isFileLike) : payload
     if (!isFileLike(file)) return null
 
-    const backendName = `${ String(artefact?.ARTEFACT_TECH_LABEL ?? 'file') }_${ ts() }`
+    const backendName = String(artefact?.ARTEFACT_TECH_LABEL ?? 'file')
 
     const form = prepareFormData(model, file, backendName, fileField.id)
     const [uploaded] = await uploadFiles([form])
