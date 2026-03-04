@@ -53,7 +53,8 @@ const getActionTypes = ({ ARTEFACT_TYPE_DESC, IS_EDIT_FLG }, values) => {
       ARTEFACT_TYPE_DESC === 'retro-date' ||
       ARTEFACT_TYPE_DESC === 'rfd' ||
       ARTEFACT_TYPE_DESC === 'file_object_storage' ||
-      ARTEFACT_TYPE_DESC === 'link'
+      ARTEFACT_TYPE_DESC === 'link' ||
+      ARTEFACT_TYPE_DESC === 'user'
     ) &&
     IS_EDIT_FLG === '1'
   ) {

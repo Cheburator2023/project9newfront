@@ -101,6 +101,7 @@ const Model = () => {
     const modelEpic12DateArtefact = getArtefactByName(modelArtefacts, 'model_epic_12_date');
     const modelPsiProtocolArtefact = getArtefactByName(modelArtefacts, 'psi_protocol');
     const devTeamArtefact = getArtefactByName(modelArtefacts, 'dev_team');
+    const assignmentContractorArtefact = getArtefactByName(modelArtefacts, 'assignment_contractor');
 
     const isUserHasEditPermission = checkUserForAccessGroups(userGroups, USER_GROUPS_FOR_EDIT_ARTEFACT);
 
@@ -231,6 +232,23 @@ const Model = () => {
       };
 
       modelArtefacts = [...modelArtefacts, newModelDevTeamArtefact];
+    }
+
+    if (!assignmentContractorArtefact) {
+      const taskArtefacts = await loadTaskArtefacts({ variables: { taskId: 'psevdotask' } });
+      const inputAssignmentContractorArtefact = getArtefactByName(taskArtefacts.data.inputArtefacts, 'assignment_contractor');
+
+      const newAssignmentContractorArtefact = {
+        ...inputAssignmentContractorArtefact,
+        IS_EDIT_FLG: isUserHasEditPermission ? '1' : '0',
+        VALUES: [
+          {
+            ARTEFACT_ORIGINAL_VALUE: ' ',
+          },
+        ],
+      };
+
+      modelArtefacts = [...modelArtefacts, newAssignmentContractorArtefact];
     }
 
     return modelArtefacts;

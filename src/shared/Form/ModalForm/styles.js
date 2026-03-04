@@ -6,7 +6,6 @@ export default makeStyles((theme) => ({
     maxHeight: 'calc(100vh - 100px)',
     position: 'relative',
     width: 700,
-    overflowY: 'auto',
     [theme.breakpoints.down('sm')]: {
       maxHeight: '100%',
     },
