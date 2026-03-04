@@ -1,5 +1,5 @@
 {
   "UI_BACKEND_URL": "http://localhost:4000",
-  "KEYCLOAK_URL": "https://keycloak-sumd.dvsumd-kbc004lk.apps.innodev.local",
+  "KEYCLOAK_URL": "https://keycloak-sumd.sumd.dk1-sumd01.innodev.local",
   "KABVAL_URL": "http://localhost:4001"
 }
