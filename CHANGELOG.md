@@ -1,5 +1,17 @@
 # Semantic Versioning Changelog
 
+# [1.20.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.19.0...v1.20.0) (2026-03-04)
+
+
+### Bug Fixes
+
+* исправлена загрузка файлового артефакта на вкладке артефактов ([4c46a6c](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/4c46a6c75d77d2f375fc65596dfe93380edc407a))
+
+
+### Features
+
+* update assignment contractor artefact processing ([2a7c74f](https://git.sfera.inno.local:7999/SUMD/new-frontend/commit/2a7c74f0f7491bd8a4ddac4de5c79ffb54907a40))
+
 # [1.19.0](https://git.sfera.inno.local:7999/SUMD/new-frontend/compare/v1.18.0...v1.19.0) (2026-02-24)
 
 
