@@ -30,7 +30,15 @@ import YearSelect from './components/YearSelect'
 import { UPDATE_USAGE_CONFIRMATION } from './mutations'
 import { GET_USAGE_CONFIRMATION } from './queries'
 import { styles as useStyles } from './styles'
-import { prepareData, canEdit, prepareFormData, getNow } from './utils'
+import {
+  prepareData,
+  canEdit,
+  prepareFormData,
+  getNow,
+  getChangedQuarters,
+  isChangedQuarterValid,
+  getUpdatedData
+} from './utils'
 
 import { withFetch } from '../../../../shared/FetchProvider'
 
@@ -68,48 +76,13 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
   useEffect(() => {
     if (!initialState) return
 
-    const hasChanges = JSON.stringify(initialState) !== JSON.stringify(state)
+    const changedQuarters = getChangedQuarters(state, initialState)
+    const hasChanges = changedQuarters.length > 0
 
     setIsUpdated(hasChanges)
     if (hasChanges) {
       setIsSaved(false)
-
-      const readyToSave = (() => {
-        let hasActiveQuarter = false
-        let hasErrors = false
-
-        Object.keys(state).forEach((year) => {
-          Object.keys(state[year]).forEach((quarter) => {
-            const item = state[year][quarter]
-            console.log('🐸 Pepe said >> Object.keys >> item:', item)
-
-            const hasAnyValue = item.CONFIRMATION_DATE || item.CONFIRMED || item.ARTIFACT_LINK
-
-            const hasDateDisabled = !editable || !canEdit(quarter, year) || Boolean(item?.CONFIRMATION_DATE)
-            console.log('🐸 Pepe said >> Object.keys >> hasDateDisabled:', hasDateDisabled)
-
-            if (hasAnyValue) {
-              hasActiveQuarter = true
-
-              if (!item.CONFIRMATION_DATE) {
-                hasErrors = true
-              }
-
-              if (item.CONFIRMED && !item.ARTIFACT_LINK) {
-                hasErrors = true
-              }
-
-              if (item.ARTIFACT_LINK && hasDateDisabled) {
-                hasErrors = false
-              }
-            }
-          })
-        })
-
-        return hasActiveQuarter && !hasErrors
-      })()
-
-      setIsReadyToSave(readyToSave)
+      setIsReadyToSave(changedQuarters.every(isChangedQuarterValid))
     } else {
       setIsReadyToSave(false)
     }
@@ -154,28 +127,7 @@ const UsageConfirmation = ({ model_id, model_alias, api, editable }) => {
   }
 
   const saveForm = async () => {
-    let updatedData = []
-    Object.keys(state).forEach((year) => {
-      Object.keys(state[year]).forEach((quarter) => {
-        const data = {
-          QUARTER: quarter,
-          CONFIRMATION_YEAR: Number(year)
-        }
-        if (state[year][quarter].ARTIFACT_LINK !== initialState[year][quarter].ARTIFACT_LINK) {
-          data.ARTIFACT_LINK = state[year][quarter].ARTIFACT_LINK
-        }
-        if (state[year][quarter].CONFIRMATION_DATE !== initialState[year][quarter].CONFIRMATION_DATE) {
-          data.CONFIRMATION_DATE = state[year][quarter].CONFIRMATION_DATE
-        }
-        if (state[year][quarter].CONFIRMED !== initialState[year][quarter].CONFIRMED) {
-          data.CONFIRMED = state[year][quarter].CONFIRMED
-        }
-
-        if (Object.keys(data).length > 2) {
-          updatedData.push(data)
-        }
-      })
-    })
+    let updatedData = getUpdatedData(state, initialState)
 
     if (updatedData.length) {
       setIsLoading(true)
