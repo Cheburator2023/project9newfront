@@ -48,6 +48,99 @@ const prepareData = (data) => {
 };
 
 /**
+ * Returns true when quarter data differs from initial state.
+ * @param {Object} currentQuarter
+ * @param {Object} initialQuarter
+ * @returns {boolean}
+ */
+const isQuarterChanged = (currentQuarter, initialQuarter) =>
+  currentQuarter.CONFIRMED !== initialQuarter.CONFIRMED ||
+  currentQuarter.ARTIFACT_LINK !== initialQuarter.ARTIFACT_LINK ||
+  currentQuarter.CONFIRMATION_DATE !== initialQuarter.CONFIRMATION_DATE;
+
+/**
+ * Collects changed quarters from the current form state.
+ * @param {Object} state
+ * @param {Object} initialState
+ * @returns {Array<Object>}
+ */
+const getChangedQuarters = (state, initialState) => {
+  const changedQuarters = [];
+
+  Object.keys(state).forEach((year) => {
+    Object.keys(state[year]).forEach((quarter) => {
+      const currentQuarter = state[year][quarter];
+      const initialQuarter = initialState[year][quarter];
+
+      if (isQuarterChanged(currentQuarter, initialQuarter)) {
+        changedQuarters.push({
+          year,
+          quarter,
+          currentQuarter,
+          initialQuarter
+        });
+      }
+    });
+  });
+
+  return changedQuarters;
+};
+
+/**
+ * Validates quarter edited in the current session.
+ * @param {Object} quarterData
+ * @returns {boolean}
+ */
+const isChangedQuarterValid = ({ currentQuarter }) => {
+  const hasAnyValue =
+    Boolean(currentQuarter.CONFIRMATION_DATE) ||
+    Boolean(currentQuarter.CONFIRMED) ||
+    Boolean(currentQuarter.ARTIFACT_LINK);
+
+  if (!hasAnyValue) {
+    return true;
+  }
+
+  if (!currentQuarter.CONFIRMATION_DATE) {
+    return false;
+  }
+
+  if (currentQuarter.CONFIRMED && !currentQuarter.ARTIFACT_LINK) {
+    return false;
+  }
+
+  return true;
+};
+
+/**
+ * Prepares payload with changed quarters only.
+ * @param {Object} state
+ * @param {Object} initialState
+ * @returns {Array<Object>}
+ */
+const getUpdatedData = (state, initialState) =>
+  getChangedQuarters(state, initialState).map(({ year, quarter, currentQuarter, initialQuarter }) => {
+    const data = {
+      QUARTER: quarter,
+      CONFIRMATION_YEAR: Number(year)
+    };
+
+    if (currentQuarter.ARTIFACT_LINK !== initialQuarter.ARTIFACT_LINK) {
+      data.ARTIFACT_LINK = currentQuarter.ARTIFACT_LINK;
+    }
+
+    if (currentQuarter.CONFIRMATION_DATE !== initialQuarter.CONFIRMATION_DATE) {
+      data.CONFIRMATION_DATE = currentQuarter.CONFIRMATION_DATE;
+    }
+
+    if (currentQuarter.CONFIRMED !== initialQuarter.CONFIRMED) {
+      data.CONFIRMED = currentQuarter.CONFIRMED;
+    }
+
+    return data;
+  });
+
+/**
  * Checks if a given date falls on a weekend.
  * @param {Date} date
  * @returns {boolean}
@@ -167,6 +260,9 @@ const convertToDateString = (dateString) => {
 export {
   getNow,
   prepareData,
+  getChangedQuarters,
+  isChangedQuarterValid,
+  getUpdatedData,
   canEdit,
   getStartOfQuarter,
   getEndOfQuarter,
